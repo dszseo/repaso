@@ -1,0 +1,8 @@
+{
+  "voz": "Leda",
+  "estilo": "Read this in a clear, natural Southern British English accent, like a friendly secondary-school English teacher speaking to 12-year-old learners: calm pace, clear words, natural intonation",
+  "frases": [
+    { "id": "m1", "texto": "Hello! This is how the listening exercises will sound." },
+    { "id": "m2", "texto": "Listen carefully, and play it again as many times as you need." }
+  ]
+}

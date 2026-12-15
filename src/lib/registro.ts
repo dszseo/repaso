@@ -1,0 +1,24 @@
+// Registro de lo que hace (en este dispositivo). Más adelante se sube al servidor.
+import type { Tipo } from './diagnostico'
+
+export interface Evento {
+  t: number
+  modulo: string
+  problema: string
+  /** fallo (tipo) o «bien» al acabar un problema */
+  tipo: Tipo | 'bien' | 'hecho'
+  /** fallos en ese problema (solo en «hecho») */
+  fallos?: number
+}
+
+const CLAVE = 'repaso.registro'
+
+export function leeRegistro(): Evento[] {
+  try { return JSON.parse(localStorage.getItem(CLAVE) || '[]') } catch { return [] }
+}
+
+export function apunta(e: Omit<Evento, 't'>) {
+  const todo = leeRegistro()
+  todo.push({ ...e, t: Date.now() })
+  localStorage.setItem(CLAVE, JSON.stringify(todo.slice(-5000)))
+}

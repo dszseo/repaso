@@ -1,0 +1,11 @@
+node_modules
+dist
+dev-dist
+*.local
+.DS_Store
+.vite
+revision/
+CLAUDE.md
+HISTORIAL.md
+PLAN.md
+herramientas/

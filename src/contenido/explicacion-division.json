@@ -1,0 +1,58 @@
+{
+  "voz": "Despina",
+  "estilo": "Como una profesora paciente que explica una cuenta a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Acento castellano peninsular: distingue la c y la z de la s, nada de seseo, entonación española",
+  "ejemplos": [
+    {
+      "id": "e1", "titulo": "Mover la coma y ponerla en el cociente", "a": "7,56", "b": "0,4",
+      "escenas": [
+        { "id": "e1-01", "vista": { "tipo": "titulo" }, "texto": "Vamos a ver cómo se hace una división con decimales. El truco es uno solo: antes de empezar, el divisor tiene que quedarse sin coma." },
+        { "id": "e1-02", "vista": { "tipo": "idea" }, "texto": "¿Y se le puede quitar la coma así, sin más? Sí, siempre que hagas lo mismo con el dividendo. Mira: seis entre tres es dos. Y sesenta entre treinta también es dos. Si multiplicas los dos números por lo mismo, el resultado no cambia." },
+        { "id": "e1-03", "vista": { "tipo": "mover", "fase": 0 }, "texto": "Nuestra división es siete coma cincuenta y seis entre cero coma cuatro. El divisor, cero coma cuatro, tiene una cifra detrás de la coma." },
+        { "id": "e1-04", "vista": { "tipo": "mover", "fase": 1 }, "texto": "Así que movemos la coma un lugar a la derecha. Cero coma cuatro se convierte en cuatro." },
+        { "id": "e1-05", "vista": { "tipo": "mover", "fase": 2 }, "texto": "En el dividendo, la coma también se mueve un lugar: siete coma cincuenta y seis pasa a ser setenta y cinco coma seis. El dividendo puede quedarse con coma, eso no importa. La que estorba es la del divisor." },
+        { "id": "e1-06", "vista": { "tipo": "cuenta", "n": 0 }, "texto": "Ahora ya dividimos setenta y cinco coma seis entre cuatro, como una división normal." },
+        { "id": "e1-07", "vista": { "tipo": "cuenta", "n": 1 }, "texto": "Empezamos por la izquierda. Cogemos el siete, porque en el siete ya cabe el cuatro." },
+        { "id": "e1-08", "vista": { "tipo": "cuenta", "n": 2 }, "texto": "¿Cuántas veces cabe el cuatro en el siete? Una. Escribimos un uno en el cociente." },
+        { "id": "e1-09", "vista": { "tipo": "cuenta", "n": 3 }, "texto": "Uno por cuatro, cuatro. De cuatro a siete van tres. Ese tres es el resto." },
+        { "id": "e1-10", "vista": { "tipo": "cuenta", "n": 4 }, "texto": "Bajamos la siguiente cifra, el cinco, y nos queda treinta y cinco." },
+        { "id": "e1-11", "vista": { "tipo": "cuenta", "n": 5 }, "texto": "El cuatro en el treinta y cinco cabe ocho veces, porque ocho por cuatro son treinta y dos. Nueve no, porque nueve por cuatro son treinta y seis, y nos pasaríamos." },
+        { "id": "e1-12", "vista": { "tipo": "cuenta", "n": 6 }, "texto": "De treinta y dos a treinta y cinco van tres. Otra vez resto tres." },
+        { "id": "e1-13", "vista": { "tipo": "cuenta", "n": 7 }, "texto": "Ahora bajamos el seis. Atención: el seis está detrás de la coma del dividendo." },
+        { "id": "e1-14", "vista": { "tipo": "cuenta", "n": 8 }, "texto": "Por eso, antes de escribir la siguiente cifra, ponemos la coma en el cociente. Aquí es donde más gente se equivoca: la coma va al cociente justo cuando bajas la primera cifra de detrás de la coma." },
+        { "id": "e1-15", "vista": { "tipo": "cuenta", "n": 9 }, "texto": "Treinta y seis entre cuatro, nueve. Nueve por cuatro, treinta y seis." },
+        { "id": "e1-16", "vista": { "tipo": "cuenta", "n": 10 }, "texto": "De treinta y seis a treinta y seis, cero. Resto cero y no quedan cifras: hemos terminado." },
+        { "id": "e1-17", "vista": { "tipo": "cuenta", "n": 10, "final": true }, "texto": "El resultado es dieciocho coma nueve. Y puedes comprobarlo: dieciocho coma nueve por cero coma cuatro da siete coma cincuenta y seis, justo lo que teníamos." }
+      ]
+    },
+    {
+      "id": "e2", "titulo": "Cuando al dividendo le faltan cifras", "a": "2,1", "b": "0,05",
+      "escenas": [
+        { "id": "e2-01", "vista": { "tipo": "mover", "fase": 0 }, "texto": "Otro caso que confunde mucho: dos coma uno entre cero coma cero cinco. El divisor tiene dos cifras detrás de la coma." },
+        { "id": "e2-02", "vista": { "tipo": "mover", "fase": 1 }, "texto": "Así que la coma se mueve dos lugares. Cero coma cero cinco se queda en cinco." },
+        { "id": "e2-03", "vista": { "tipo": "mover", "fase": 2 }, "texto": "Pero dos coma uno solo tiene una cifra detrás de la coma, y hay que moverla dos lugares. Cuando faltan cifras, se ponen ceros. Dos coma uno pasa a ser doscientos diez." },
+        { "id": "e2-04", "vista": { "tipo": "cuenta", "n": 0 }, "texto": "La cuenta queda así: doscientos diez entre cinco." },
+        { "id": "e2-05", "vista": { "tipo": "cuenta", "n": 1 }, "texto": "En el dos no cabe el cinco, así que cogemos dos cifras: veintiuno." },
+        { "id": "e2-06", "vista": { "tipo": "cuenta", "n": 2 }, "texto": "El cinco en el veintiuno cabe cuatro veces. Cuatro por cinco, veinte." },
+        { "id": "e2-07", "vista": { "tipo": "cuenta", "n": 3 }, "texto": "De veinte a veintiuno, uno." },
+        { "id": "e2-08", "vista": { "tipo": "cuenta", "n": 4 }, "texto": "Bajamos el cero y nos queda diez." },
+        { "id": "e2-09", "vista": { "tipo": "cuenta", "n": 5 }, "texto": "El cinco en el diez cabe dos veces." },
+        { "id": "e2-10", "vista": { "tipo": "cuenta", "n": 6 }, "texto": "Dos por cinco, diez. De diez a diez, cero. No quedan cifras." },
+        { "id": "e2-11", "vista": { "tipo": "cuenta", "n": 6, "final": true }, "texto": "El resultado es cuarenta y dos, sin coma, porque nunca hemos bajado una cifra de detrás de la coma." }
+      ]
+    },
+    {
+      "id": "e3", "titulo": "Cuando no cabe y hay que sacar decimales", "a": "3", "b": "4",
+      "escenas": [
+        { "id": "e3-01", "vista": { "tipo": "cuenta", "n": 0 }, "texto": "Último caso: tres entre cuatro. El divisor no tiene coma, así que no hay nada que mover." },
+        { "id": "e3-02", "vista": { "tipo": "cuenta", "n": 1 }, "texto": "Pero el tres es más pequeño que el cuatro: no cabe ni una vez. Escribimos un cero en el cociente y, detrás, la coma." },
+        { "id": "e3-03", "vista": { "tipo": "cuenta", "n": 2 }, "texto": "Ahora al tres le añadimos un cero, como si fuera tres coma cero. Nos queda treinta." },
+        { "id": "e3-04", "vista": { "tipo": "cuenta", "n": 3 }, "texto": "El cuatro en el treinta cabe siete veces. Siete por cuatro, veintiocho." },
+        { "id": "e3-05", "vista": { "tipo": "cuenta", "n": 4 }, "texto": "De veintiocho a treinta, dos." },
+        { "id": "e3-06", "vista": { "tipo": "cuenta", "n": 5 }, "texto": "Queda resto y ya no hay cifras que bajar. Cuando pasa esto, añadimos otro cero: veinte." },
+        { "id": "e3-07", "vista": { "tipo": "cuenta", "n": 6 }, "texto": "El cuatro en el veinte cabe cinco veces." },
+        { "id": "e3-08", "vista": { "tipo": "cuenta", "n": 7 }, "texto": "Cinco por cuatro, veinte. Resto cero." },
+        { "id": "e3-09", "vista": { "tipo": "cuenta", "n": 7, "final": true }, "texto": "Tres entre cuatro es cero coma setenta y cinco." }
+      ]
+    }
+  ]
+}

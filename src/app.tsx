@@ -1,0 +1,105 @@
+import { useEffect, useState } from 'preact/hooks'
+import { Explicacion } from './componentes/Explicacion'
+import { Practica } from './componentes/Practica'
+import { TEMARIO } from './contenido/temario'
+import { NIVELES } from './lib/generador'
+import { Informe } from './pantallas/Informe'
+import { MuestraIngles } from './pantallas/MuestraIngles'
+
+const ruta = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean)
+const ir = (r: string) => { location.hash = '/' + r }
+
+function Inicio() {
+  return (
+    <div>
+      <h2 class="saludo">¿Qué repasamos hoy?</h2>
+      <div class="rejilla">
+        {TEMARIO.map((a) => (
+          <a class="tarjeta asignatura" href={`#/${a.id}`} key={a.id}>
+            <span class="nombre">{a.nombre}</span>
+            <span class="suave">{a.modulos.filter((m) => m.listo).length ? a.modulos.filter((m) => m.listo).map((m) => m.titulo).join(' · ') : 'Muy pronto'}</span>
+          </a>
+        ))}
+      </div>
+      <a class="tarjeta sigue" href="#/mates/division">
+        <span class="suave">Para hoy</span>
+        <span class="nombre">Divisiones con decimales</span>
+      </a>
+    </div>
+  )
+}
+
+function Asignatura({ id }: { id: string }) {
+  const a = TEMARIO.find((x) => x.id === id)
+  if (!a) return <Inicio />
+  return (
+    <div>
+      <h2>{a.nombre}</h2>
+      {a.modulos.map((m) => m.listo ? (
+        <a class="tarjeta modulo" href={`#/${a.id}/${m.id}`} key={m.id}>
+          <span class="nombre">{m.titulo}</span>
+          <span class="suave">{m.texto}</span>
+        </a>
+      ) : (
+        <div class="tarjeta modulo apagado" key={m.id}>
+          <span class="nombre">{m.titulo}</span>
+          <span class="suave">Muy pronto</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Division({ sub, nivel }: { sub?: string; nivel?: string }) {
+  if (sub === 'explicacion') return <><h2>Cómo se divide con decimales</h2><Explicacion /></>
+  if (sub === 'practica') {
+    const n = Number(nivel) || 1
+    return <><h2>Practicar · {NIVELES[n - 1].titulo}</h2><Practica key={n} nivel={n} volver={() => ir('mates/division')} /></>
+  }
+  if (sub === 'coma') return <><h2>Solo mover la coma</h2><Practica nivel={2} soloComa volver={() => ir('mates/division')} /></>
+  return (
+    <div>
+      <h2>Divisiones con decimales</h2>
+      <a class="tarjeta modulo" href="#/mates/division/explicacion">
+        <span class="nombre">▶ Ver la explicación</span>
+        <span class="suave">Tres ejemplos, paso a paso y con voz. Puedes pararla y repetir cada paso.</span>
+      </a>
+      <h3>Practicar</h3>
+      {NIVELES.map((l) => (
+        <a class="tarjeta modulo" href={`#/mates/division/practica/${l.n}`} key={l.n}>
+          <span class="nombre">{l.titulo}</span>
+          <span class="suave">{l.texto}</span>
+        </a>
+      ))}
+      <a class="tarjeta modulo" href="#/mates/division/coma">
+        <span class="nombre">Solo mover la coma</span>
+        <span class="suave">Diez seguidas, solo el primer paso.</span>
+      </a>
+    </div>
+  )
+}
+
+export function App() {
+  const [r, setR] = useState(ruta())
+  useEffect(() => {
+    const f = () => { setR(ruta()); scrollTo(0, 0) }
+    addEventListener('hashchange', f)
+    return () => removeEventListener('hashchange', f)
+  }, [])
+  let cuerpo
+  if (r[0] === 'informe') cuerpo = <Informe />
+  else if (r[0] === 'muestra-ingles') cuerpo = <MuestraIngles />
+  else if (r[0] === 'mates' && r[1] === 'division') cuerpo = <Division sub={r[2]} nivel={r[3]} />
+  else if (r[0]) cuerpo = <Asignatura id={r[0]} />
+  else cuerpo = <Inicio />
+  const atras = r.length ? '#/' + r.slice(0, r[0] === 'mates' && r[2] === 'practica' ? 2 : r.length - 1).join('/') : null
+  return (
+    <div class="app">
+      <header>
+        {atras ? <a class="atras" href={atras}>← Volver</a> : <span />}
+        <a class="marca" href="#/">Repaso</a>
+      </header>
+      <main>{cuerpo}</main>
+    </div>
+  )
+}
