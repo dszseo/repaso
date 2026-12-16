@@ -91,5 +91,8 @@ export function empiezaSubidas() {
   addEventListener('repaso:apuntado', () => { clearTimeout(espera); espera = window.setTimeout(() => sube(), 3000) })
   setInterval(() => { if (document.visibilityState === 'visible') trae() }, 300_000)
   // al volver a la app (por ejemplo, tras usar el otro portátil) se pone al día
-  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sube(true); else trae() })
+  let ultimaTraida = 0
+  const traeSiToca = () => { if (Date.now() - ultimaTraida > 20_000) { ultimaTraida = Date.now(); trae() } }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sube(true); else traeSiToca() })
+  addEventListener('focus', traeSiToca)
 }
