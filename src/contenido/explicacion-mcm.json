@@ -1,0 +1,42 @@
+{
+  "voz": "Despina",
+  "estilo": "Como una profesora paciente que explica una cuenta a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Acento castellano peninsular: distingue la c y la z de la s, nada de seseo, entonación española",
+  "ejemplos": [
+    {
+      "id": "m1", "titulo": "Descomponer con la raya",
+      "escenas": [
+        { "id": "m1-01", "vista": { "tipo": "titulo", "texto": "40" }, "texto": "Vamos a repasar el mínimo común múltiplo y el máximo común divisor. Todo empieza por lo mismo: descomponer cada número en factores primos, con la raya, como hacéis en clase. Empezamos con el cuarenta." },
+        { "id": "m1-02", "vista": { "tipo": "tabla", "n": 40, "filas": 0 }, "texto": "Escribimos el cuarenta a la izquierda de la raya. Ahora buscamos el número primo más pequeño que lo divide. Los primos son dos, tres, cinco, siete, once, trece… El cuarenta acaba en cero, así que se puede dividir entre dos." },
+        { "id": "m1-03", "vista": { "tipo": "tabla", "n": 40, "filas": 1 }, "texto": "Ponemos el dos a la derecha de la raya. Cuarenta entre dos son veinte, y el veinte va debajo del cuarenta." },
+        { "id": "m1-04", "vista": { "tipo": "tabla", "n": 40, "filas": 2 }, "texto": "El veinte también es par: otra vez entre dos. Veinte entre dos, diez." },
+        { "id": "m1-05", "vista": { "tipo": "tabla", "n": 40, "filas": 3 }, "texto": "Diez entre dos, cinco." },
+        { "id": "m1-06", "vista": { "tipo": "tabla", "n": 40, "filas": 4 }, "texto": "El cinco ya no es par. ¿Entre tres? Tampoco. ¿Entre cinco? Sí: cinco entre cinco, uno. Cuando llegamos al uno, la tabla está terminada." },
+        { "id": "m1-07", "vista": { "tipo": "tabla", "n": 40, "filas": 4, "pot": true }, "texto": "Ahora lo escribimos con potencias. Mira la columna de la derecha: el dos sale tres veces, así que es dos al cubo. El cinco sale una vez, y no hace falta ponerle exponente. Cuarenta es igual a dos al cubo por cinco." },
+        { "id": "m1-08", "vista": { "tipo": "tabla", "n": 40, "filas": 4, "pot": true, "comprueba": true }, "texto": "Este paso es muy importante: cuenta bien cuántas veces sale cada número. Dos veces, al cuadrado; tres veces, al cubo. Y un truco para comprobarlo: dos al cubo son ocho, y ocho por cinco, cuarenta. Si al multiplicar te sale el número del principio, está bien." }
+      ]
+    },
+    {
+      "id": "m2", "titulo": "MCD y mcm",
+      "escenas": [
+        { "id": "m2-01", "vista": { "tipo": "potencias", "nums": [26, 18, 40] }, "texto": "Ahora calculamos el máximo común divisor y el mínimo común múltiplo de veintiséis, dieciocho y cuarenta, el ejemplo de tus apuntes. Primero, cada uno descompuesto: el veintiséis es dos por trece. El dieciocho es dos por tres al cuadrado. Y el cuarenta es dos al cubo por cinco." },
+        { "id": "m2-02", "vista": { "tipo": "potencias", "nums": [26, 18, 40], "marca": "mcd" }, "texto": "Para el máximo común divisor cogemos solo los factores comunes, los que están en todos los números, con el menor exponente. ¿Qué factor está en los tres? Solo el dos." },
+        { "id": "m2-03", "vista": { "tipo": "potencias", "nums": [26, 18, 40], "marca": "mcd", "resultado": true }, "texto": "El dos sale como dos, como dos y como dos al cubo. El menor exponente es uno. Así que el máximo común divisor es dos. El tres, el cinco y el trece no entran, porque no están en todos." },
+        { "id": "m2-04", "vista": { "tipo": "potencias", "nums": [26, 18, 40], "marca": "mcm" }, "texto": "Para el mínimo común múltiplo cogemos todos los factores, estén donde estén, con el mayor exponente. Es lo que tienes en tus apuntes: cojo todos los factores con mayor exponente." },
+        { "id": "m2-05", "vista": { "tipo": "potencias", "nums": [26, 18, 40], "marca": "mcm", "resultado": true }, "texto": "Del dos, el mayor es dos al cubo. Del tres, tres al cuadrado. Y el cinco y el trece, que solo salen una vez. El mínimo común múltiplo es dos al cubo, por tres al cuadrado, por cinco, por trece." },
+        { "id": "m2-06", "vista": { "tipo": "potencias", "nums": [26, 18, 40], "marca": "mcm", "resultado": true, "valor": true }, "texto": "Ojo con los exponentes: el dieciocho es dos por tres al cuadrado, no al cubo. Ahora multiplicamos: dos al cubo, ocho; tres al cuadrado, nueve. Ocho por nueve, setenta y dos. Por cinco, trescientos sesenta. Y por trece, cuatro mil seiscientos ochenta." },
+        { "id": "m2-07", "vista": { "tipo": "potencias", "nums": [25, 50, 12], "marca": "mcd", "resultado": true }, "texto": "¿Y si no hay ningún factor común? Mira veinticinco, cincuenta y doce: el doce no tiene ningún cinco, y el veinticinco no tiene ningún dos. No hay nada que esté en los tres, y entonces el máximo común divisor es uno." },
+        { "id": "m2-08", "vista": { "tipo": "resumen" }, "texto": "En resumen: máximo común divisor, los factores comunes con el menor exponente. Mínimo común múltiplo, todos los factores con el mayor exponente. Por eso el máximo común divisor siempre sale más pequeño que el mínimo común múltiplo." }
+      ]
+    },
+    {
+      "id": "m3", "titulo": "¿mcm o MCD en un problema?",
+      "escenas": [
+        { "id": "m3-01", "vista": { "tipo": "problema", "p": "hoja-10" }, "texto": "En los problemas, lo difícil es saber cuál de los dos hay que calcular. Mira este, de tu hoja: tres aviones salen cada tres, cada doce y cada dieciocho días. ¿Cada cuántos días saldrán a la vez?" },
+        { "id": "m3-02", "vista": { "tipo": "problema", "p": "hoja-10", "clave": true }, "texto": "Cuando algo se repite y te preguntan cuándo vuelve a coincidir, buscamos un múltiplo de todos, el más pequeño: el mínimo común múltiplo. El de tres, doce y dieciocho es treinta y seis. Saldrán juntos cada treinta y seis días." },
+        { "id": "m3-03", "vista": { "tipo": "problema", "p": "hoja-12" }, "texto": "Ahora este otro: repartir ciento ochenta libros, doscientos cuarenta juguetes y trescientas sesenta chocolatinas entre el mayor número posible de niños, sin que sobre nada." },
+        { "id": "m3-04", "vista": { "tipo": "problema", "p": "hoja-12", "clave": true }, "texto": "Cuando repartimos o cortamos en partes iguales, sin que sobre, y lo más grande posible, buscamos un divisor de todos, el mayor: el máximo común divisor. Aquí sale sesenta niños. Y cada uno recibe ciento ochenta entre sesenta, tres libros; cuatro juguetes y seis chocolatinas." },
+        { "id": "m3-05", "vista": { "tipo": "problema", "p": "hoja-12", "clave": true, "tabla": true }, "texto": "Y hazlo siempre como en clase: datos, operación y solución. Así no se te escapa nada de lo que pregunta el problema." }
+      ]
+    }
+  ]
+}

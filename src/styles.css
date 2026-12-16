@@ -133,3 +133,46 @@ button.cifra:hover { background: var(--acento-claro); }
   .cuaderno { font-size: 1.6rem; padding: 14px 16px; }
   .op { font-size: 1.6rem; }
 }
+
+/* mcm y MCD */
+.raya { display: inline-grid; font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 1.8rem; line-height: 1.5; }
+.raya.pequena { font-size: 1.2rem; }
+.raya-fila { display: grid; grid-template-columns: minmax(2.2em, auto) minmax(1.6em, auto); }
+.raya-n { text-align: right; padding-right: .35em; }
+.raya-p { border-left: 3px solid var(--texto); padding-left: .35em; color: var(--acento); font-weight: 600; }
+.raya-fila:last-child .raya-p.ultima { border-left-color: transparent; }
+.raya-fila.marca .raya-n { background: var(--resalta); border-radius: 4px; }
+.campo.en-raya { font-size: 1.4rem; padding: 0 6px; width: 3.2em; }
+.campo.exp { font-size: 1rem; padding: 0 4px; width: 2.2em; vertical-align: super; }
+.tablas { display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start; margin: 6px 0 10px; }
+.bloque-raya { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 10px 18px; }
+.potencia { font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 1.3rem; color: var(--acento); margin-top: 6px; }
+.potencias-campos .op, .elegir .op { font-size: 1.6rem; }
+.base-exp { display: inline-flex; align-items: flex-start; }
+.lista-potencias { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 10px; }
+.pequena-op { font-size: 1.3rem; }
+.ya { color: var(--bien); }
+.factor { display: inline-flex; align-items: flex-start; gap: 2px; }
+.factor .chip { font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 1.3rem; padding: 4px 12px; }
+.linea-pot { font-size: 1.8rem; }
+.cogido { background: var(--resalta); color: var(--acento); font-weight: 700; border-radius: 4px; padding: 0 2px; }
+.apagado-f { opacity: .35; }
+.pizarra.izquierda { align-items: stretch; text-align: left; }
+.enunciado-problema { font-size: 1.15rem; max-width: 760px; margin: 0 0 12px; }
+.dos-tres { border-collapse: collapse; width: 100%; max-width: 760px; background: var(--papel); margin-bottom: 10px; }
+.dos-tres th, .dos-tres td { border: 1px solid var(--linea); padding: 8px 12px; text-align: left; vertical-align: top; min-width: 120px; }
+.dos-tres th { color: var(--suave); font-weight: 600; font-size: .9rem; }
+
+/* movimiento suave en las explicaciones y la práctica (sin él si el sistema lo pide) */
+@keyframes entra { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes aparece { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes enciende { 0% { background: transparent; } 40% { background: #ffe07a; } 100% { background: var(--resalta); } }
+.raya-fila { animation: entra .45s ease both; }
+.potencia, .op.nueva, .nota-cuenta, .flecha, .linea-pot, .enunciado-problema, .dos-tres { animation: aparece .6s ease both; }
+.cogido { animation: enciende .8s ease both; }
+.apagado-f { transition: opacity .6s ease; }
+.raya.cuenta .raya-p:not(:empty) { animation: enciende 1s ease both; border-radius: 0 4px 4px 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@keyframes baja { from { opacity: 0; transform: translateY(-90px) scale(1.15); color: var(--acento); } to { opacity: 1; transform: none; } }
+.resultado-baja { animation: none; }
+.baja { display: inline-block; animation: baja .7s cubic-bezier(.2,.8,.3,1) both; }

@@ -6,6 +6,9 @@ import { NIVELES } from './lib/generador'
 import { Informe } from './pantallas/Informe'
 import { MuestraIngles } from './pantallas/MuestraIngles'
 import { Mecanografia } from './pantallas/Mecanografia'
+import { Mcm } from './pantallas/Mcm'
+import { Recuperacion } from './pantallas/Recuperacion'
+import { paraHoy } from './contenido/recuperacion'
 import { LECCIONES } from './contenido/mecanografia'
 import { leccionAbierta, leccionHecha } from './lib/mecanografia'
 
@@ -19,10 +22,24 @@ function leccionActual() {
   return l.textos ? l.titulo : `Lección ${i + 1} · ${l.titulo}`
 }
 
+function ParaHoy() {
+  const ph = paraHoy()
+  if (!ph) return null
+  const ruta = ph.dia?.ruta ?? ph.semana.ruta
+  return (
+    <a class="tarjeta sigue" href={ph.semana.listo ? `#/${ruta}` : '#/mates/recuperacion'}>
+      <span class="suave">Para hoy · recuperación de Mates</span>
+      <span class="nombre">{ph.dia ? ph.dia.texto : ph.semana.tema}</span>
+      <span class="suave">{ph.semana.tema} · unos 20-30 minutos</span>
+    </a>
+  )
+}
+
 function Inicio() {
   return (
     <div>
       <h2 class="saludo">¿Qué repasamos hoy?</h2>
+      <ParaHoy />
       <div class="rejilla">
         {TEMARIO.map((a) => (
           <a class="tarjeta asignatura" href={`#/${a.id}`} key={a.id}>
@@ -35,10 +52,6 @@ function Inicio() {
           <span class="suave">{leccionActual()}</span>
         </a>
       </div>
-      <a class="tarjeta sigue" href="#/mates/division">
-        <span class="suave">Para hoy</span>
-        <span class="nombre">Divisiones con decimales</span>
-      </a>
     </div>
   )
 }
@@ -107,6 +120,8 @@ export function App() {
   if (r[0] === 'informe') cuerpo = <Informe />
   else if (r[0] === 'muestra-ingles') cuerpo = <MuestraIngles />
   else if (r[0] === 'meca') cuerpo = <Mecanografia leccion={r[1]} ejercicio={r[2]} />
+  else if (r[0] === 'mates' && r[1] === 'mcm') cuerpo = <Mcm sub={r[2]} />
+  else if (r[0] === 'mates' && r[1] === 'recuperacion') cuerpo = <Recuperacion />
   else if (r[0] === 'mates' && r[1] === 'division') cuerpo = <Division sub={r[2]} nivel={r[3]} />
   else if (r[0]) cuerpo = <Asignatura id={r[0]} />
   else cuerpo = <Inicio />
