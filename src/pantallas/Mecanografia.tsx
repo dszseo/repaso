@@ -1,6 +1,7 @@
 // Mecanografía: lista de lecciones → lección (explicación y ejercicios) → ejercicio.
 import { Escribir } from '../componentes/Escribir'
 import { LECCIONES } from '../contenido/mecanografia'
+import { leeRegistro } from '../lib/registro'
 import { TODOS, abierto, ejerciciosDe, leccionAbierta, leccionHecha, leeProgreso } from '../lib/mecanografia'
 
 const ir = (r: string) => { location.hash = '/' + r }
@@ -27,6 +28,14 @@ export function Mecanografia({ leccion, ejercicio }: { leccion?: string; ejercic
 
   if (l) {
     const n = LECCIONES.indexOf(l) + 1
+    // último resultado de cada ejercicio (de cualquiera de los dos portátiles)
+    const ultimo = new Map<string, { ppm?: number; fallos?: number }>()
+    for (const ev of leeRegistro()) if (ev.modulo === 'meca' && ev.tipo === 'hecho') ultimo.set(ev.problema, { ppm: ev.datos?.ppm as number, fallos: ev.fallos })
+    const resultado = (id: string) => {
+      const u = ultimo.get(id)
+      if (!u || u.ppm == null) return ''
+      return ` · la última vez ${u.ppm} ppm, ${u.fallos === 1 ? '1 fallo' : `${u.fallos ?? 0} fallos`}`
+    }
     return (
       <div>
         <h2>{l.textos ? l.titulo : `Lección ${n} · ${l.titulo}`}</h2>
@@ -36,7 +45,7 @@ export function Mecanografia({ leccion, ejercicio }: { leccion?: string; ejercic
           return abierto(e.id, p) ? (
             <a class="tarjeta modulo fila" href={`#/meca/${l.id}/${e.id}`} key={e.id}>
               <span class="nombre">{e.titulo}</span>
-              <span class="suave">{ok ? 'Hecho ✓' : 'Empezar'}</span>
+              <span class="suave">{(ok ? 'Hecho ✓' : 'Empezar') + resultado(e.id)}</span>
             </a>
           ) : (
             <div class="tarjeta modulo fila apagado" key={e.id}>
