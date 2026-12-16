@@ -98,8 +98,10 @@ export function App() {
   const [r, setR] = useState(ruta())
   useEffect(() => {
     const f = () => { setR(ruta()); scrollTo(0, 0) }
+    const g = () => setR(ruta()) // progreso traído del otro portátil: repintar sin mover la página
     addEventListener('hashchange', f)
-    return () => removeEventListener('hashchange', f)
+    addEventListener('repaso:progreso', g)
+    return () => { removeEventListener('hashchange', f); removeEventListener('repaso:progreso', g) }
   }, [])
   let cuerpo
   if (r[0] === 'informe') cuerpo = <Informe />

@@ -115,6 +115,16 @@ export function aprueba(id: string) {
   localStorage.setItem(CLAVE, JSON.stringify(p))
 }
 
+/** Añade lo superado en otro portátil. Devuelve true si ha cambiado algo. */
+export function juntaProgreso(aprobados: string[]) {
+  const p = leeProgreso()
+  const nuevos = aprobados.filter((id) => !p.aprobados.includes(id) && TODOS.some((e) => e.id === id))
+  if (!nuevos.length) return false
+  p.aprobados.push(...nuevos)
+  localStorage.setItem(CLAVE, JSON.stringify(p))
+  return true
+}
+
 /** Abierto si es el primero o si el anterior está aprobado. */
 export function abierto(id: string, p = leeProgreso()) {
   const i = TODOS.findIndex((e) => e.id === id)

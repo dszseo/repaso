@@ -1,13 +1,13 @@
 // Sube el registro y el tiempo de uso al servidor, para preparar el resumen semanal.
 // La dirección y la clave llegan una vez con un enlace «#config=…» (el fragmento no sale del
 // navegador) y se quedan solo en este dispositivo. Sin configurar, todo sigue funcionando en local.
-import { leeProgreso } from './mecanografia'
+import { juntaProgreso, leeProgreso } from './mecanografia'
 import { leeRegistro, type Evento } from './registro'
 import { leeTiempos } from './tiempo'
 
 const CONFIG = 'repaso.config'
 const SUBIDO = 'repaso.subido'
-const PROGRESO_MECA = 'repaso.meca'
+const DISPOSITIVO = 'repaso.dispositivo'
 
 interface Config { url: string; clave: string }
 
@@ -32,7 +32,24 @@ export function leeConfigDeEnlace(): boolean {
   } catch { return false }
 }
 
-export const idDe = (e: Evento) => `${e.t}-${e.modulo}-${e.problema}-${e.tipo}`.replace(/[^A-Za-z0-9_.:~/-]/g, '_').slice(0, 160)
+/** Código al azar de este portátil (usa la app en dos): separa su tiempo de uso del del otro. */
+function dispositivo() {
+  let d = localStorage.getItem(DISPOSITIVO)
+  if (!d || !/^[a-z0-9]{4,24}$/.test(d)) {
+    d = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4)
+    localStorage.setItem(DISPOSITIVO, d)
+  }
+  return d
+}
+
+export const idDe = (e: Evento) => `${dispositivo()}-${e.t}-${e.modulo}-${e.problema}-${e.tipo}`.replace(/[^A-Za-z0-9_.:~/-]/g, '_').slice(0, 160)
+
+/** Junta lo superado en el otro portátil con lo de este. */
+function ponAlDia(estado: unknown) {
+  const ap = (estado as { meca?: { aprobados?: unknown } } | null)?.meca?.aprobados
+  if (Array.isArray(ap) && juntaProgreso(ap.filter((x): x is string => typeof x === 'string')))
+    dispatchEvent(new Event('repaso:progreso'))
+}
 
 let enMarcha = false
 
@@ -45,6 +62,7 @@ export async function sube(alSalir = false) {
     const eventos = leeRegistro().filter((e) => e.t > desde)
     const tiempos = Object.fromEntries(Object.entries(leeTiempos()).sort().slice(-15))
     const cuerpo = JSON.stringify({
+      dispositivo: dispositivo(),
       eventos: eventos.map((e) => ({ id: idDe(e), ...e })),
       tiempos,
       estado: { meca: leeProgreso() },
@@ -53,24 +71,20 @@ export async function sube(alSalir = false) {
       method: 'POST', headers: { 'X-Clave': c.clave, 'Content-Type': 'application/json' }, body: cuerpo,
       keepalive: alSalir && cuerpo.length < 60000,
     })
-    if (r.ok && eventos.length) localStorage.setItem(SUBIDO, String(Math.max(...eventos.map((e) => e.t))))
+    if (!r.ok) return
+    if (eventos.length) localStorage.setItem(SUBIDO, String(Math.max(...eventos.map((e) => e.t))))
+    if (!alSalir) ponAlDia((await r.json()).estado)
   } catch { /* sin conexión: ya subirá la próxima vez */ } finally { enMarcha = false }
 }
 
-/** Si en este navegador no hay progreso de mecanografía (se borró), lo recupera del servidor. */
+/** Al abrir la app, se pone al día con lo hecho en el otro portátil. */
 async function recuperaProgreso() {
   const c = config()
-  if (!c || leeProgreso().aprobados.length) return
+  if (!c) return
   try {
     const r = await fetch(c.url + '/estado', { headers: { 'X-Clave': c.clave } })
-    if (!r.ok) return
-    const { estado } = await r.json()
-    const ap = estado?.meca?.aprobados
-    if (Array.isArray(ap) && ap.length && !leeProgreso().aprobados.length) {
-      localStorage.setItem(PROGRESO_MECA, JSON.stringify({ aprobados: ap.filter((x: unknown) => typeof x === 'string') }))
-      dispatchEvent(new HashChangeEvent('hashchange'))
-    }
-  } catch { /* nada */ }
+    if (r.ok) ponAlDia((await r.json()).estado)
+  } catch { /* sin conexión: sigue con lo de este portátil */ }
 }
 
 export function empiezaSubidas() {
@@ -80,5 +94,6 @@ export function empiezaSubidas() {
   // al terminar (o dejar) un ejercicio, se sube a los pocos segundos
   let espera = 0
   addEventListener('repaso:apuntado', () => { clearTimeout(espera); espera = window.setTimeout(() => sube(), 3000) })
-  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sube(true) })
+  // al volver a la app (por ejemplo, tras usar el otro portátil) se pone al día
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sube(true); else recuperaProgreso() })
 }
