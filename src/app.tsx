@@ -5,9 +5,19 @@ import { TEMARIO } from './contenido/temario'
 import { NIVELES } from './lib/generador'
 import { Informe } from './pantallas/Informe'
 import { MuestraIngles } from './pantallas/MuestraIngles'
+import { Mecanografia } from './pantallas/Mecanografia'
+import { LECCIONES } from './contenido/mecanografia'
+import { leccionAbierta, leccionHecha } from './lib/mecanografia'
 
 const ruta = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean)
 const ir = (r: string) => { location.hash = '/' + r }
+
+function leccionActual() {
+  const i = LECCIONES.findIndex((l) => leccionAbierta(l) && !leccionHecha(l))
+  if (i < 0) return 'Todo hecho'
+  const l = LECCIONES[i]
+  return l.textos ? l.titulo : `Lección ${i + 1} · ${l.titulo}`
+}
 
 function Inicio() {
   return (
@@ -20,6 +30,10 @@ function Inicio() {
             <span class="suave">{a.modulos.filter((m) => m.listo).length ? a.modulos.filter((m) => m.listo).map((m) => m.titulo).join(' · ') : 'Muy pronto'}</span>
           </a>
         ))}
+        <a class="tarjeta asignatura" href="#/meca">
+          <span class="nombre">Mecanografía</span>
+          <span class="suave">{leccionActual()}</span>
+        </a>
       </div>
       <a class="tarjeta sigue" href="#/mates/division">
         <span class="suave">Para hoy</span>
@@ -90,6 +104,7 @@ export function App() {
   let cuerpo
   if (r[0] === 'informe') cuerpo = <Informe />
   else if (r[0] === 'muestra-ingles') cuerpo = <MuestraIngles />
+  else if (r[0] === 'meca') cuerpo = <Mecanografia leccion={r[1]} ejercicio={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'division') cuerpo = <Division sub={r[2]} nivel={r[3]} />
   else if (r[0]) cuerpo = <Asignatura id={r[0]} />
   else cuerpo = <Inicio />

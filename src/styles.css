@@ -36,7 +36,7 @@ h3 { font-size: 1.1rem; margin: 26px 0 10px; color: var(--suave); }
 .suave { color: var(--suave); font-size: .9rem; }
 .saludo { font-size: 1.7rem; margin-top: 24px; }
 
-.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
 .tarjeta { display: flex; flex-direction: column; gap: 4px; background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 18px 20px; margin-bottom: 12px; }
 a.tarjeta:hover { border-color: var(--acento); }
 .tarjeta .nombre { font-weight: 600; font-size: 1.1rem; }
@@ -107,6 +107,26 @@ button.cifra:hover { background: var(--acento-claro); }
 .tabla { border-collapse: collapse; width: 100%; background: var(--papel); }
 .tabla th, .tabla td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
 .lista-simple { color: var(--suave); }
+
+/* mecanografía */
+.titulo-meca { font-size: 1.2rem; margin: 4px 0 10px; }
+.explica-meca { max-width: 760px; margin: 0 0 18px; }
+.escribir { position: relative; }
+.captura { position: absolute; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; resize: none; }
+.texto-meca { position: relative; font-size: 1.5rem; line-height: 1.85; background: var(--papel); border: 1px solid var(--linea); border-radius: 14px;
+  padding: 12px 20px; max-height: calc(1.85em * 4 + 24px); overflow-y: auto; white-space: pre-wrap; word-break: normal; cursor: text; }
+.texto-meca span { border-radius: 3px; }
+.texto-meca .hecho { color: #7d8b91; }
+.texto-meca .mal { color: var(--mal); background: #fbe1d8; text-decoration: underline; }
+.texto-meca .cursor { background: var(--acento-claro); box-shadow: inset 0 -3px 0 var(--acento); }
+.texto-meca.sin-foco span { opacity: .45; }
+.aviso-foco { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--acento); font-weight: 600; }
+.teclado-manos { margin-top: 12px; }
+.teclado-manos svg { display: block; width: 100%; max-width: 840px; margin: 0 auto; font-family: 'Segoe UI', system-ui, sans-serif; }
+.guia-dedo { text-align: center; color: var(--suave); margin: 2px 0 0; min-height: 1.5em; }
+.fin-meca { margin-top: 14px; }
+.fin-meca .ppm { font-size: 1.3rem; margin-top: 0; }
+.fin-meca .ppm strong { font-size: 2rem; color: var(--acento); }
 
 @media (max-width: 600px) {
   :root { font-size: 16px; }

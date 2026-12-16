@@ -6,9 +6,11 @@ export interface Evento {
   modulo: string
   problema: string
   /** fallo (tipo) o «bien» al acabar un problema */
-  tipo: Tipo | 'bien' | 'hecho'
+  tipo: Tipo | 'bien' | 'hecho' | 'dejado'
   /** fallos en ese problema (solo en «hecho») */
   fallos?: number
+  /** detalle propio de cada módulo (mecanografía: tiempo, pulsaciones, letras falladas…) */
+  datos?: Record<string, unknown>
 }
 
 const CLAVE = 'repaso.registro'
