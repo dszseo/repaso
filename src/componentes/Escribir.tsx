@@ -1,6 +1,7 @@
 // Un ejercicio de mecanografía: copia el texto que ve. Si se equivoca, la letra queda en rojo
 // y sigue adelante. Sin reloj a la vista: al terminar, solo las pulsaciones por minuto y los fallos.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { clic, ponSonido, sonidoActivo } from '../lib/sonido'
 import { aprueba, maxFallos, ppm, textoDe, type Ejercicio } from '../lib/mecanografia'
 import { apunta } from '../lib/registro'
 import { pulsaciones } from '../lib/teclado'
@@ -21,6 +22,7 @@ export function Escribir({ ejercicio, siguiente, volver }: {
   const [destello, setDestello] = useState<Destello | null>(null)
   const [foco, setFoco] = useState(true)
   const [fin, setFin] = useState<Fin | null>(null)
+  const [sonido, setSonido] = useState(sonidoActivo())
   const area = useRef<HTMLTextAreaElement>(null)
   const caja = useRef<HTMLDivElement>(null)
   const ultimoCode = useRef('')
@@ -28,6 +30,7 @@ export function Escribir({ ejercicio, siguiente, volver }: {
   const tUlt = useRef(0)
   const falladas = useRef<Record<string, number>>({})
   const cambios = useRef<Record<string, number>>({})
+  const leido = useRef('') // lo ya leído de la caja de escritura (ver leeArea)
   const estado = useRef({ pos: 0, mal: new Set<number>(), texto, terminado: false })
   estado.current.texto = texto
 
@@ -49,6 +52,7 @@ export function Escribir({ ejercicio, siguiente, volver }: {
   const reinicia = () => {
     estado.current = { pos: 0, mal: new Set(), texto, terminado: false }
     falladas.current = {}; cambios.current = {}; t0.current = 0
+    leido.current = ''; if (area.current) area.current.value = ''
     setPos(0); setMal(new Set()); setPaso(0); setFin(null); setIntento((n) => n + 1)
   }
 
@@ -93,15 +97,26 @@ export function Escribir({ ejercicio, siguiente, volver }: {
     if (s.pos >= s.texto.length) termina()
   }
 
-  const leeArea = () => {
+  // Lo escrito se lee comparando con lo ya leído, no vaciando la caja en cada letra: los teclados
+  // de móvil y tablet «componen» la palabra y, si se la vacías a medias, la vuelven a mandar entera.
+  const leeArea = (componiendo = false) => {
     const a = area.current!
     const v = a.value
-    a.value = ''
-    for (const c of v) escribe(c)
+    let nuevo = v.startsWith(leido.current) ? v.slice(leido.current.length) : v.length > leido.current.length ? v.slice(leido.current.length) : ''
+    if (componiendo) {
+      // tilde de Windows a medio escribir («´» y luego la vocal): se espera a la letra completa
+      const k = [...nuevo].findIndex((c) => '´¨`^'.includes(c))
+      if (k >= 0) nuevo = [...nuevo].slice(0, k).join('')
+    }
+    leido.current += nuevo
+    if (v.length < leido.current.length) leido.current = v
+    for (const c of nuevo) escribe(c)
+    if (!componiendo && (v.length > 40 || v.endsWith(' ') || !v.length)) { a.value = ''; leido.current = '' }
   }
 
   const onKeyDown = (e: KeyboardEvent) => {
     ultimoCode.current = e.code
+    if (!e.repeat && !estado.current.terminado && !['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'Tab', 'Enter', 'Backspace', 'Escape'].includes(e.key)) clic()
     if (e.key === 'Tab' || e.key === 'Enter') { e.preventDefault(); return }
     if (e.key === 'Backspace') { e.preventDefault(); return } // los fallos se quedan: se sigue adelante
     if (e.key === 'Dead') {
@@ -111,7 +126,7 @@ export function Escribir({ ejercicio, siguiente, volver }: {
     }
   }
 
-  const onInput = (e: Event) => { if (!(e as InputEvent).isComposing) leeArea() }
+  const onInput = (e: Event) => leeArea((e as InputEvent).isComposing)
 
   const actual = texto[pos]
   const ps = actual ? pulsaciones(actual) : null
@@ -122,8 +137,12 @@ export function Escribir({ ejercicio, siguiente, volver }: {
   return (
     <div class="escribir" onClick={() => area.current?.focus()}>
       <textarea ref={area} class="captura" aria-label="Escribe aquí" autoCapitalize="off" autoComplete="off" spellcheck={false}
-        onKeyDown={onKeyDown} onInput={onInput} onCompositionEnd={leeArea}
+        onKeyDown={onKeyDown} onInput={onInput} onCompositionEnd={() => leeArea(false)} autoCorrect="off" {...{ writingsuggestions: "false" }}
         onFocus={() => setFoco(true)} onBlur={() => setFoco(false)} />
+      <div class="barra-meca">
+        <button class="chip pequeno" aria-pressed={sonido} title="Sonido al pulsar las teclas"
+          onClick={() => { ponSonido(!sonido); setSonido(!sonido) }}>{sonido ? '🔊 Sonido de teclas' : '🔇 Sin sonido'}</button>
+      </div>
       <div ref={caja} class={'texto-meca' + (foco || fin ? '' : ' sin-foco')}>
         {[...texto].map((c, i) => (
           <span key={i} class={i === pos && !fin ? 'cursor' : i < pos ? (mal.has(i) ? 'mal' : 'hecho') : ''}>{c}</span>

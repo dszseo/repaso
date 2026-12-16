@@ -116,8 +116,8 @@ button.cifra:hover { background: var(--acento-claro); }
 .texto-meca { position: relative; font-size: 1.5rem; line-height: 1.85; background: var(--papel); border: 1px solid var(--linea); border-radius: 14px;
   padding: 12px 20px; max-height: calc(1.85em * 4 + 24px); overflow-y: auto; white-space: pre-wrap; word-break: normal; cursor: text; }
 .texto-meca span { border-radius: 3px; }
-.texto-meca .hecho { color: #7d8b91; }
-.texto-meca .mal { color: var(--mal); background: #fbe1d8; text-decoration: underline; }
+.texto-meca .hecho { color: var(--bien); }
+.texto-meca .mal { color: #c0392b; background: #fbe1d8; text-decoration: underline; }
 .texto-meca .cursor { background: var(--acento-claro); box-shadow: inset 0 -3px 0 var(--acento); }
 .texto-meca.sin-foco span { opacity: .45; }
 .aviso-foco { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--acento); font-weight: 600; }
@@ -189,3 +189,6 @@ button.cifra:hover { background: var(--acento-claro); }
 .lista-notas li { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
 .nota-dicha { white-space: pre-wrap; margin-top: 4px; }
 .ok { color: var(--bien); }
+
+.barra-meca { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+.chip.pequeno { font-size: .85rem; padding: 4px 10px; }
