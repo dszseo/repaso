@@ -35,6 +35,7 @@ function Asignatura({ id }: { id: string }) {
   return (
     <div>
       <h2>{a.nombre}</h2>
+      {!a.modulos.length && <p class="suave">Aquí irán los temas según los vayas dando en clase.</p>}
       {a.modulos.map((m) => m.listo ? (
         <a class="tarjeta modulo" href={`#/${a.id}/${m.id}`} key={m.id}>
           <span class="nombre">{m.titulo}</span>

@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'Repaso',
         short_name: 'Repaso',
-        description: 'Repaso de Matemáticas e Inglés.',
+        description: 'Repaso de Matemáticas, Inglés y Lengua.',
         lang: 'es',
         dir: 'ltr',
         start_url: '.',

@@ -21,4 +21,9 @@ export const TEMARIO: Asignatura[] = [
       { id: 'listening', titulo: 'Listening', texto: '', listo: false },
     ],
   },
+  {
+    // Los temas se añaden según los vaya dando en clase.
+    id: 'lengua', nombre: 'Lengua',
+    modulos: [],
+  },
 ]

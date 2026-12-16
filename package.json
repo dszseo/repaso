@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Repaso de Matemáticas e Inglés (1.º ESO)",
+  "description": "Repaso de Matemáticas, Inglés y Lengua (1.º ESO)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
