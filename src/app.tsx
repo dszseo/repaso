@@ -8,6 +8,7 @@ import { MuestraIngles } from './pantallas/MuestraIngles'
 import { Mecanografia } from './pantallas/Mecanografia'
 import { Mcm } from './pantallas/Mcm'
 import { Recuperacion } from './pantallas/Recuperacion'
+import { Notas } from './pantallas/Notas'
 import { paraHoy } from './contenido/recuperacion'
 import { LECCIONES } from './contenido/mecanografia'
 import { leccionAbierta, leccionHecha } from './lib/mecanografia'
@@ -107,6 +108,8 @@ function Division({ sub, nivel }: { sub?: string; nivel?: string }) {
   )
 }
 
+let ultima: string[] = [] // la pantalla en la que estaba antes de abrir las notas
+
 export function App() {
   const [r, setR] = useState(ruta())
   useEffect(() => {
@@ -116,8 +119,10 @@ export function App() {
     addEventListener('repaso:progreso', g)
     return () => { removeEventListener('hashchange', f); removeEventListener('repaso:progreso', g) }
   }, [])
+  if (r[0] !== 'notas') ultima = r
   let cuerpo
-  if (r[0] === 'informe') cuerpo = <Informe />
+  if (r[0] === 'notas') cuerpo = <Notas desde={ultima} />
+  else if (r[0] === 'informe') cuerpo = <Informe />
   else if (r[0] === 'muestra-ingles') cuerpo = <MuestraIngles />
   else if (r[0] === 'meca') cuerpo = <Mecanografia leccion={r[1]} ejercicio={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'mcm') cuerpo = <Mcm sub={r[2]} />
@@ -125,12 +130,15 @@ export function App() {
   else if (r[0] === 'mates' && r[1] === 'division') cuerpo = <Division sub={r[2]} nivel={r[3]} />
   else if (r[0]) cuerpo = <Asignatura id={r[0]} />
   else cuerpo = <Inicio />
-  const atras = r.length ? '#/' + r.slice(0, r[0] === 'mates' && r[2] === 'practica' ? 2 : r.length - 1).join('/') : null
+  const atras = r[0] === 'notas' ? '#/' + ultima.join('/') : r.length ? '#/' + r.slice(0, r[0] === 'mates' && r[2] === 'practica' ? 2 : r.length - 1).join('/') : null
   return (
     <div class="app">
       <header>
         {atras ? <a class="atras" href={atras}>← Volver</a> : <span />}
-        <a class="marca" href="#/">Repaso</a>
+        <span class="cabecera-der">
+          {r[0] !== 'notas' && <a class="enlace-nota" href="#/notas" title="Algo no funciona, no entiendes algo o quieres practicar más">✉ Enviar una nota</a>}
+          <a class="marca" href="#/">Repaso</a>
+        </span>
       </header>
       <main>{cuerpo}</main>
     </div>

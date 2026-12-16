@@ -11,7 +11,7 @@ export interface Evento {
   modulo: string
   problema: string
   /** fallo (tipo) o «bien» al acabar un problema */
-  tipo: Tipo | TipoMcm | 'bien' | 'hecho' | 'dejado'
+  tipo: Tipo | TipoMcm | 'bien' | 'hecho' | 'dejado' | 'nota'
   /** fallos en ese problema (solo en «hecho») */
   fallos?: number
   /** detalle propio de cada módulo (mecanografía: tiempo, pulsaciones, letras falladas…) */
@@ -48,7 +48,7 @@ export function apunta(e: Omit<Evento, 't' | 'id'>) {
   ev.id = idDe(ev)
   todo.push(ev)
   guarda(todo)
-  if (e.tipo === 'hecho' || e.tipo === 'dejado') dispatchEvent(new Event('repaso:apuntado'))
+  if (e.tipo === 'hecho' || e.tipo === 'dejado' || e.tipo === 'nota') dispatchEvent(new Event('repaso:apuntado'))
 }
 
 /** Añade los eventos del otro portátil que aún no estén. Devuelve cuántos ha añadido. */

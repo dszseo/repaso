@@ -176,3 +176,16 @@ button.cifra:hover { background: var(--acento-claro); }
 @keyframes baja { from { opacity: 0; transform: translateY(-90px) scale(1.15); color: var(--acento); } to { opacity: 1; transform: none; } }
 .resultado-baja { animation: none; }
 .baja { display: inline-block; animation: baja .7s cubic-bezier(.2,.8,.3,1) both; }
+
+/* notas */
+.cabecera-der { display: flex; gap: 18px; align-items: center; }
+.enlace-nota { color: var(--suave); text-decoration: none; font-size: .95rem; }
+.enlace-nota:hover { color: var(--acento); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.sobre { display: block; margin: 6px 0 12px; }
+.nota-texto { width: 100%; max-width: 720px; font: inherit; font-size: 1.05rem; padding: 12px; border: 1px solid var(--linea); border-radius: 10px; background: var(--papel); resize: vertical; box-sizing: border-box; }
+.mensaje-corto { color: var(--bien); }
+.lista-notas { list-style: none; padding: 0; max-width: 720px; }
+.lista-notas li { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+.nota-dicha { white-space: pre-wrap; margin-top: 4px; }
+.ok { color: var(--bien); }

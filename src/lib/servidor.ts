@@ -2,7 +2,7 @@
 // La dirección y la clave llegan una vez con un enlace «#config=…» (el fragmento no sale del
 // navegador) y se quedan solo en este dispositivo. Sin configurar, todo sigue funcionando en local.
 import { juntaProgreso, leeProgreso } from './mecanografia'
-import { dispositivo, esMio, idDe, juntaRegistro, leeRegistro } from './registro'
+import { type Evento, dispositivo, esMio, idDe, juntaRegistro, leeRegistro } from './registro'
 import { leeTiempos } from './tiempo'
 
 const CONFIG = 'repaso.config'
@@ -17,6 +17,12 @@ function config(): Config | null {
     return c && typeof c.url === 'string' && typeof c.clave === 'string' ? c : null
   } catch { return null }
 }
+
+/** ¿Está configurado este ordenador para subir al servidor? */
+export const configurado = () => config() !== null
+
+/** ¿Ya está en el servidor? (lo del otro portátil, siempre) */
+export const enviado = (e: Evento) => !esMio(e) || e.t <= Number(localStorage.getItem(SUBIDO) || 0)
 
 /** Si la dirección trae «#config=…», la guarda y la quita de la barra. Devuelve true si la ha guardado. */
 export function leeConfigDeEnlace(): boolean {
@@ -60,7 +66,7 @@ export async function sube(alSalir = false) {
       keepalive: alSalir && cuerpo.length < 60000,
     })
     if (!r.ok) return
-    if (eventos.length) localStorage.setItem(SUBIDO, String(Math.max(...eventos.map((e) => e.t))))
+    if (eventos.length) { localStorage.setItem(SUBIDO, String(Math.max(...eventos.map((e) => e.t)))); dispatchEvent(new Event('repaso:subido')) }
     if (!alSalir) ponAlDia((await r.json()).estado)
   } catch { /* sin conexión: ya subirá la próxima vez */ } finally { enMarcha = false }
 }
