@@ -23,4 +23,5 @@ export function apunta(e: Omit<Evento, 't'>) {
   const todo = leeRegistro()
   todo.push({ ...e, t: Date.now() })
   localStorage.setItem(CLAVE, JSON.stringify(todo.slice(-5000)))
+  if (e.tipo === 'hecho' || e.tipo === 'dejado') dispatchEvent(new Event('repaso:apuntado'))
 }

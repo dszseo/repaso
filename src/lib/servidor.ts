@@ -77,5 +77,8 @@ export function empiezaSubidas() {
   recuperaProgreso()
   setTimeout(() => sube(), 5000)
   setInterval(() => sube(), 120_000)
+  // al terminar (o dejar) un ejercicio, se sube a los pocos segundos
+  let espera = 0
+  addEventListener('repaso:apuntado', () => { clearTimeout(espera); espera = window.setTimeout(() => sube(), 3000) })
   addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sube(true) })
 }
