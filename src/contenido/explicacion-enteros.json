@@ -1,0 +1,53 @@
+{
+  "voz": "Despina",
+  "estilo": "Como una profesora paciente que explica una cuenta a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Acento castellano peninsular: distingue la c y la z de la s, nada de seseo, entonación española",
+  "ejemplos": [
+    {
+      "id": "e1", "titulo": "Sumar y restar con signos",
+      "escenas": [
+        { "id": "e1-01", "vista": { "tipo": "lineas", "lineas": ["⟦−7⟧ + ⟦3⟧ = □−4"] }, "texto": "Con los números enteros hay que mirar siempre el signo de cada número. Piensa en dinero: menos siete es una deuda de siete euros. Si me dan tres, sigo debiendo cuatro. Menos siete más tres, menos cuatro." },
+        { "id": "e1-02", "vista": { "tipo": "lineas", "lineas": ["⟦−7⟧ − ⟦3⟧ = □−10", "⟦5⟧ − ⟦9⟧ = □−4"] }, "texto": "Si debo siete y gasto tres más, debo diez: menos siete menos tres, menos diez. Y si tengo cinco y gasto nueve, me quedo debiendo cuatro: cinco menos nueve, menos cuatro." },
+        { "id": "e1-03", "vista": { "tipo": "lineas", "lineas": ["−7 − 3 = −10", "−7 + 3 = −4"], "nota": "Mismo signo: se suman y se deja ese signo.  Distinto signo: se restan (el grande menos el pequeño) y se pone el signo del más grande." }, "texto": "La regla es esta. Si los dos números tienen el mismo signo, se suman y se deja ese signo. Si tienen signos distintos, se restan, el grande menos el pequeño, y se pone el signo del más grande, sin contar el signo. Entre siete y tres manda el siete, que es negativo." }
+      ]
+    },
+    {
+      "id": "e2", "titulo": "Quitar los dobles signos",
+      "escenas": [
+        { "id": "e2-01", "vista": { "tipo": "lineas", "lineas": ["14 ⟦− (−6)⟧ + (−6)"], "nota": "− (−) → +    + (−) → −    − (+) → −    + (+) → +" }, "texto": "En tus apuntes, lo primero que haces es quitar los dobles signos. Cuando hay dos signos seguidos, uno fuera del paréntesis y otro dentro, se juntan en uno solo. Signos iguales dan más; signos distintos dan menos." },
+        { "id": "e2-02", "vista": { "tipo": "lineas", "lineas": ["14 − (−6) + (−6)", "14 ⟦+ 6⟧ + (−6)"] }, "texto": "Menos y menos, signos iguales, dan más: menos, menos seis, se queda en más seis." },
+        { "id": "e2-03", "vista": { "tipo": "lineas", "lineas": ["14 − (−6) + (−6)", "14 + 6 ⟦− 6⟧"] }, "texto": "Más y menos, signos distintos, dan menos: más, menos seis, se queda en menos seis." },
+        { "id": "e2-04", "vista": { "tipo": "lineas", "lineas": ["14 − (−6) + (−6)", "14 + 6 − 6", "⟦20⟧ − 6 = □14"] }, "texto": "Y ahora ya es una suma y una resta normales: catorce más seis, veinte. Veinte menos seis, catorce." }
+      ]
+    },
+    {
+      "id": "e3", "titulo": "Multiplicar, dividir y potencias",
+      "escenas": [
+        { "id": "e3-01", "vista": { "tipo": "lineas", "lineas": ["(⟦−⟧3)·(⟦−⟧4) = □12", "(⟦−⟧3)·4 = □−12"], "nota": "+ · + = +    − · − = +    + · − = −    − · + = −" }, "texto": "Para multiplicar, primero los números y luego el signo, con la regla de los signos: signos iguales, más; signos distintos, menos. Menos tres por menos cuatro: doce, positivo. Menos tres por cuatro: menos doce." },
+        { "id": "e3-02", "vista": { "tipo": "lineas", "lineas": ["20 : (⟦−⟧5) = □−4", "(⟦−⟧18) : (⟦−⟧6) = □3"] }, "texto": "Para dividir, la regla es la misma. Veinte entre menos cinco, menos cuatro. Menos dieciocho entre menos seis, tres positivo." },
+        { "id": "e3-03", "vista": { "tipo": "lineas", "lineas": ["(−2)^⟦3⟧ = (−2)·(−2)·(−2) = □−8", "(−3)^⟦2⟧ = (−3)·(−3) = □9"] }, "texto": "En las potencias de un número negativo, multiplicamos una vez tras otra con la misma regla. Menos dos al cubo: menos dos, por menos dos, por menos dos, menos ocho. Menos tres al cuadrado, nueve. Si el exponente es par, sale positivo; si es impar, negativo." },
+        { "id": "e3-04", "vista": { "tipo": "lineas", "lineas": ["⟦(⟧−5⟦)⟧^2 = □25"], "nota": "Sin paréntesis es otra cosa: −5² = −25, porque el cuadrado es solo del 5." }, "texto": "Y un detalle muy importante: el paréntesis. Menos cinco, entre paréntesis, al cuadrado, es veinticinco. Pero si no escribes el paréntesis, el cuadrado es solo del cinco, y queda menos veinticinco. Cuando la base es negativa, escribe siempre el paréntesis." }
+      ]
+    },
+    {
+      "id": "e4", "titulo": "Una de tu ficha «más, menos»",
+      "escenas": [
+        { "id": "e4-01", "vista": { "tipo": "lineas", "lineas": ["12 + (−5)·[8 + (−9)]"] }, "texto": "Ahora una de tu ficha de más, menos, la que hiciste bien con los apuntes. Vamos a hacerla igual que en clase. Primero, los dobles signos." },
+        { "id": "e4-02", "vista": { "tipo": "lineas", "lineas": ["12 + (−5)·[8 + (−9)]", "12 ⟦− 5⟧·[8 ⟦− 9⟧]"] }, "texto": "Más y menos cinco, signos distintos: menos cinco. Y más y menos nueve: menos nueve." },
+        { "id": "e4-03", "vista": { "tipo": "lineas", "lineas": ["12 + (−5)·[8 + (−9)]", "12 − 5·[⟦8 − 9⟧]"], "orden": 0 }, "texto": "Después, el corchete: ocho menos nueve. El nueve es más grande y es negativo: menos uno." },
+        { "id": "e4-04", "vista": { "tipo": "lineas", "lineas": ["12 + (−5)·[8 + (−9)]", "12 − 5·[8 − 9]", "12 − 5·⟦(−1)⟧"], "orden": 0 }, "texto": "Escribimos el menos uno entre paréntesis, porque es negativo y va detrás de un signo." },
+        { "id": "e4-05", "vista": { "tipo": "lineas", "lineas": ["12 + (−5)·[8 + (−9)]", "12 − 5·[8 − 9]", "12 ⟦− 5·(−1)⟧", "12 ⟦+ 5⟧"], "orden": 2 }, "texto": "Ahora la multiplicación: menos cinco por menos uno. Signos iguales, más: más cinco. También puedes hacerlo en dos pasos: cinco por menos uno, menos cinco; y luego menos y menos, más. Da lo mismo." },
+        { "id": "e4-06", "vista": { "tipo": "lineas", "lineas": ["12 + (−5)·[8 + (−9)]", "12 − 5·[8 − 9]", "12 − 5·(−1)", "⟦12 + 5⟧ = □17"], "orden": 3 }, "texto": "Y al final, doce más cinco, diecisiete. Al recuadro." }
+      ]
+    },
+    {
+      "id": "e5", "titulo": "Un problema de tu hoja",
+      "escenas": [
+        { "id": "e5-01", "vista": { "tipo": "problema", "p": "hoja-p3", "pasos": 0 }, "texto": "Ahora un problema de tu hoja. En una estación de esquí hay catorce grados bajo cero a las ocho. Al mediodía sube diez grados, y a las siete de la tarde baja cinco. ¿Qué temperatura hay entonces?" },
+        { "id": "e5-02", "vista": { "tipo": "problema", "p": "hoja-p3", "pasos": 0, "datos": true }, "texto": "En los datos pasamos todo a números con signo. Bajo cero es negativo: menos catorce. Subir es más: más diez. Bajar es menos: menos cinco." },
+        { "id": "e5-03", "vista": { "tipo": "problema", "p": "hoja-p3", "pasos": 1, "datos": true }, "texto": "Al mediodía: menos catorce más diez. Signos distintos, restamos: catorce menos diez, cuatro, con el signo del catorce, que es negativo. Menos cuatro grados." },
+        { "id": "e5-04", "vista": { "tipo": "problema", "p": "hoja-p3", "pasos": 2, "datos": true }, "texto": "A las siete: menos cuatro menos cinco. Mismo signo, se suman: menos nueve." },
+        { "id": "e5-05", "vista": { "tipo": "problema", "p": "hoja-p3", "pasos": 2, "datos": true, "solucion": true }, "texto": "Solución: a las siete de la tarde hay nueve grados bajo cero, menos nueve grados." }
+      ]
+    }
+  ]
+}

@@ -30,7 +30,18 @@ export const SEMANAS: Semana[] = [
       { fecha: '2026-12-30', texto: 'Sin ayudas, como en el examen', ruta: 'mates/naturales/sin-ayuda' },
     ],
   },
-  { desde: '2026-12-31', hasta: '2027-01-06', tema: 'Números enteros: signos, operaciones combinadas y problemas', ruta: 'mates/enteros', listo: false },
+  {
+    desde: '2026-12-31', hasta: '2027-01-06', tema: 'Números enteros: signos, operaciones combinadas y problemas', ruta: 'mates/enteros', listo: true,
+    dias: [
+      { fecha: '2026-12-31', texto: 'Ver la explicación y sumar y restar con signos', ruta: 'mates/enteros/explicacion' },
+      { fecha: '2027-01-01', texto: 'Multiplicar, dividir y potencias con signos', ruta: 'mates/enteros/productos' },
+      { fecha: '2027-01-02', texto: 'Operaciones combinadas, paso a paso (tu ficha «más, menos»)', ruta: 'mates/enteros/paso-a-paso' },
+      { fecha: '2027-01-03', texto: 'Las de tu hoja', ruta: 'mates/enteros/hoja' },
+      { fecha: '2027-01-04', texto: 'Problemas', ruta: 'mates/enteros/problemas' },
+      { fecha: '2027-01-05', texto: 'Las de tu hoja otra vez', ruta: 'mates/enteros/hoja' },
+      { fecha: '2027-01-06', texto: 'Sin ayudas, como en el examen', ruta: 'mates/enteros/sin-ayuda' },
+    ],
+  },
   { desde: '2027-01-07', hasta: '2027-01-10', tema: 'Fracciones: común denominador, operaciones y problemas', ruta: 'mates/fracciones', listo: false },
   { desde: '2027-01-11', hasta: '2027-01-14', tema: 'Todo mezclado, lo que más falla y simulacro de examen', ruta: 'mates/recuperacion', listo: false },
 ]

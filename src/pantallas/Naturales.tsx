@@ -7,16 +7,22 @@ import { Reproductor, type EscenaR } from '../componentes/Reproductor'
 import guion from '../contenido/explicacion-naturales.json'
 import { COMBINADAS, MISMA_BASE, POTENCIAS, PROBLEMAS_NAT, RAICES, type ItemPot, type ProblemaNat } from '../contenido/naturales'
 import {
-  type Fallo, type Nodo, type TipoNat, aplica, busca, compruebaCuenta, idsDe, lee, posibles, resuelve, resultadoDe, sePuede, sup, texto, trozos,
+  type Fallo, type Nodo, type TipoNat, aplica, aplicaSignos, busca, esSignos, signoQueQueda, compruebaCuenta, idsDe, lee, posibles, resuelve, resultadoDe, sePuede, sup, texto, trozos,
 } from '../lib/combinadas'
 import { apunta, leeRegistro } from '../lib/registro'
 
 export const MODULO_NAT = 'naturales'
 type Msg = { clase: 'mal' | 'bien' | 'nota'; texto: string } | null
-const num = (s: string) => (/^\s*\d[\d.]*\s*$/.test(s) ? Number(s.replace(/\./g, '')) : NaN)
-const mezcla = <T,>(xs: T[]) => [...xs].sort(() => Math.random() - 0.5)
+/** Número escrito por ella: admite «−» o «-» delante y el punto de los miles. */
+export const num = (s: string) => {
+  const t = s.trim().replace(/^[−-]\s*/, '-')
+  return /^-?\d[\d.]*$/.test(t) ? Number(t.replace(/\./g, '')) : NaN
+}
+/** 1.200 / −5 (con el signo menos de verdad) */
+export const fmt = (n: number) => n.toLocaleString('es-ES').replace('-', '−')
+export const mezcla = <T,>(xs: T[]) => [...xs].sort(() => Math.random() - 0.5)
 /** «3·40−120:3» como se escribe a mano, con espacios alrededor de + y − */
-const bonita = (s: string) => texto(lee(s))
+export const bonita = (s: string) => texto(lee(s))
 
 // ======================= explicación =======================
 const ORDEN = [
@@ -26,7 +32,7 @@ const ORDEN = [
   'Sumas y restas, de izquierda a derecha',
 ]
 
-type Vista =
+export type Vista =
   | { tipo: 'lineas'; lineas: string[]; nota?: string; orden?: number }
   | { tipo: 'orden' }
   | { tipo: 'problema'; p: string; pasos: number; datos?: boolean; solucion?: boolean }
@@ -60,7 +66,7 @@ export function LineaMarcada({ s }: { s: string }) {
   return <>{dibuja(fuera)}{dentro.length > 0 && <span class="recuadro">{dibuja(dentro)}</span>}</>
 }
 
-function PanelOrden({ marca }: { marca?: number }) {
+export function PanelOrden({ marca }: { marca?: number }) {
   return (
     <ol class="orden-ops">
       {ORDEN.map((o, i) => <li key={o} class={marca === i ? 'amarillo' : marca !== undefined ? 'apagado-f' : ''}>{o}</li>)}
@@ -68,25 +74,25 @@ function PanelOrden({ marca }: { marca?: number }) {
   )
 }
 
-function TablaProblema({ pb, pasos, datos, solucion, ultimoMarcado = true }: { pb: ProblemaNat; pasos: number; datos?: boolean; solucion?: boolean; ultimoMarcado?: boolean }) {
+export function TablaProblema({ pb, pasos, datos, solucion, ultimoMarcado = true }: { pb: ProblemaNat; pasos: number; datos?: boolean; solucion?: boolean; ultimoMarcado?: boolean }) {
   return (
     <table class="dos-tres">
       <thead><tr><th>Datos</th><th>Operación</th><th>Solución</th></tr></thead>
       <tbody><tr>
         <td>{datos && pb.datos.map((d) => <div key={d}>{d}</div>)}</td>
         <td>{pb.pasos.slice(0, pasos).map((p, i) => (
-          <div key={i} class={'op-problema' + (ultimoMarcado && i === pasos - 1 && !solucion ? ' amarillo' : '')}>{bonita(p.cuenta)} = {p.resultado.toLocaleString('es-ES')} {p.unidad}</div>
+          <div key={i} class={'op-problema' + (ultimoMarcado && i === pasos - 1 && !solucion ? ' amarillo' : '')}>{bonita(p.cuenta)} = {fmt(p.resultado)} {p.unidad}</div>
         ))}</td>
-        <td>{solucion && pb.soluciones.map((x) => <div key={x.texto} class="amarillo">{x.respuesta.toLocaleString('es-ES')} {x.unidad}</div>)}</td>
+        <td>{solucion && pb.soluciones.map((x) => <div key={x.texto} class="amarillo">{fmt(x.respuesta)} {x.unidad}</div>)}</td>
       </tr></tbody>
     </table>
   )
 }
 
-function VistaNat({ v }: { v: Vista }) {
+export function VistaNat({ v, problemas = PROBLEMAS_NAT }: { v: Vista; problemas?: ProblemaNat[] }) {
   if (v.tipo === 'orden') return <div class="pizarra"><PanelOrden /></div>
   if (v.tipo === 'problema') {
-    const pb = PROBLEMAS_NAT.find((x) => x.id === v.p)!
+    const pb = problemas.find((x) => x.id === v.p)!
     return (
       <div class="pizarra izquierda">
         <p class="enunciado-problema">{pb.texto}</p>
@@ -112,22 +118,29 @@ export function ExplicacionNat() {
 }
 
 // ======================= utilidades de práctica =======================
-function Campo({ valor, set, alEnviar, etiqueta, ancho = 5, foco = true, desactivado = false }: {
-  valor: string; set: (s: string) => void; alEnviar: () => void; etiqueta: string; ancho?: number; foco?: boolean; desactivado?: boolean
+/** Con «negativos», un botón ± al lado (en el móvil el teclado de números no trae el menos). */
+export function Campo({ valor, set, alEnviar, etiqueta, ancho = 5, foco = true, desactivado = false, negativos = false }: {
+  valor: string; set: (s: string) => void; alEnviar: () => void; etiqueta: string; ancho?: number; foco?: boolean; desactivado?: boolean; negativos?: boolean
 }) {
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => { if (foco) ref.current?.focus() }, [foco])
-  return <input ref={ref} class="campo" inputMode="numeric" autoComplete="off" aria-label={etiqueta} size={ancho} value={valor} disabled={desactivado}
-    onInput={(e) => set((e.target as HTMLInputElement).value)} onKeyDown={(e) => { if (e.key === 'Enter') alEnviar() }} />
+  const cambia = () => { set(/^\s*[−-]/.test(valor) ? valor.replace(/^\s*[−-]\s*/, '') : '−' + valor); ref.current?.focus() }
+  return (
+    <>
+      {negativos && !desactivado && <button type="button" class="mas-menos" onClick={cambia} title="Cambiar el signo">±</button>}
+      <input ref={ref} class="campo" inputMode={negativos ? 'text' : 'numeric'} autoComplete="off" aria-label={etiqueta} size={ancho} value={valor} disabled={desactivado}
+        onInput={(e) => set((e.target as HTMLInputElement).value)} onKeyDown={(e) => { if (e.key === 'Enter') alEnviar() }} />
+    </>
+  )
 }
 
 /** Primer fallo: aviso. Segundo en el mismo paso: se le da la respuesta (revela) y sigue. */
-function useFallos(id: string) {
+export function useFallos(id: string, modulo = MODULO_NAT) {
   const [fallos, setFallos] = useState(0)
   const [intentos, setIntentos] = useState(0)
   const [msg, setMsg] = useState<Msg>(null)
   const falla = (f: Fallo, revela: () => void, revelado: string) => {
-    apunta({ modulo: MODULO_NAT, problema: id, tipo: f.tipo })
+    apunta({ modulo, problema: id, tipo: f.tipo })
     setFallos((k) => k + 1)
     if (intentos >= 1) { setMsg({ clase: 'mal', texto: `${f.texto} ${revelado}`.trim() }); setIntentos(0); revela() }
     else { setIntentos(1); setMsg({ clase: 'mal', texto: f.texto }) }
@@ -157,14 +170,15 @@ function DibujaLinea({ arbol, marcados, tocar, pista }: { arbol: Nodo; marcados?
   )
 }
 
-export function PasoCombinada({ c, alAcabar, modo }: { c: { id: string; expr: string }; alAcabar: (f: number) => void; modo: string }) {
+export function PasoCombinada({ c, alAcabar, modo, modulo = MODULO_NAT }: { c: { id: string; expr: string }; alAcabar: (f: number) => void; modo: string; modulo?: string }) {
   const inicial = useMemo(() => lee(c.expr), [c.expr])
   const [lineas, setLineas] = useState<Linea[]>([{ arbol: inicial }])
   const [elegido, setElegido] = useState<number | null>(null)
   const [v, setV] = useState('')
   const [pista, setPista] = useState<number | undefined>()
   const [fallosOrden, setFallosOrden] = useState(0)
-  const F = useFallos(c.id)
+  const F = useFallos(c.id, modulo)
+  const negativos = modulo !== MODULO_NAT
   const actual = lineas[lineas.length - 1].arbol
   const terminado = actual.k === 'num'
 
@@ -172,10 +186,22 @@ export function PasoCombinada({ c, alAcabar, modo }: { c: { id: string; expr: st
     if (elegido !== null) { setElegido(null); setV('') }
     const r = sePuede(actual, id)
     if (r.ok) { setElegido(id); setPista(undefined); setFallosOrden(0); F.acierta(null); return }
-    apunta({ modulo: MODULO_NAT, problema: c.id, tipo: r.fallo.tipo })
+    apunta({ modulo, problema: c.id, tipo: r.fallo.tipo })
     F.setMsg({ clase: 'mal', texto: r.fallo.texto + (fallosOrden >= 1 ? ' Toca la que está en amarillo.' : '') })
-    if (fallosOrden >= 1) setPista(posibles(actual)[0]?.id)
+    if (fallosOrden >= 1) setPista((posibles(actual).find(esSignos) ?? posibles(actual)[0])?.id)
     setFallosOrden((k) => k + 1)
+  }
+  const sigueSignos = () => {
+    const { arbol, nuevoId } = aplicaSignos(actual, elegido!)
+    setLineas([...lineas, { arbol, nuevo: nuevoId }])
+    setElegido(null); setV('')
+  }
+  const eligeSigno = (sg: '+' | '−') => {
+    const n = busca(actual, elegido!)!
+    const bien = signoQueQueda(n)
+    if (sg === bien) { F.acierta(null); sigueSignos(); return }
+    const fuera = (n as { op: string }).op, dentro = (n as { b: { v: number } }).b.v < 0 ? '−' : '+'
+    F.falla({ tipo: 'dobles_signos', texto: `${fuera} y ${dentro}: ${fuera === dentro ? 'signos iguales dan +' : 'signos distintos dan −'}.` }, sigueSignos, '')
   }
   const sigue = (valor: number) => {
     const { arbol, nuevoId } = aplica(actual, elegido!, valor)
@@ -188,10 +214,10 @@ export function PasoCombinada({ c, alAcabar, modo }: { c: { id: string; expr: st
     if (isNaN(x)) { F.setMsg({ clase: 'nota', texto: 'Escribe el resultado con un número.' }); return }
     const r = compruebaCuenta(n, x)
     if (r.ok) { F.acierta(null); sigue(x) }
-    else F.falla(r.fallo, () => sigue(resultadoDe(n)), `Es ${resultadoDe(n)}.`)
+    else F.falla(r.fallo, () => sigue(resultadoDe(n)), `Es ${fmt(resultadoDe(n))}.`)
   }
   const fallosTotal = F.fallos + 0
-  const termina = () => { apunta({ modulo: MODULO_NAT, problema: c.id, tipo: 'hecho', fallos: fallosTotal, datos: { modo } }); alAcabar(fallosTotal) }
+  const termina = () => { apunta({ modulo, problema: c.id, tipo: 'hecho', fallos: fallosTotal, datos: { modo } }); alAcabar(fallosTotal) }
   const nElegido = elegido !== null ? busca(actual, elegido) : null
 
   return (
@@ -202,22 +228,32 @@ export function PasoCombinada({ c, alAcabar, modo }: { c: { id: string; expr: st
         ))}
         <div class="op linea-nat actual">
           {terminado
-            ? <span class="recuadro amarillo">{(actual as { v: number }).v}</span>
+            ? <span class="recuadro amarillo">{fmt((actual as { v: number }).v)}</span>
             : <DibujaLinea arbol={actual} tocar={toca} pista={pista}
-              marcados={new Set([...(nElegido ? idsDe(nElegido) : []), ...(lineas[lineas.length - 1].nuevo !== undefined && !nElegido ? [lineas[lineas.length - 1].nuevo!] : [])])} />}
+              marcados={new Set([...(nElegido ? (esSignos(nElegido) ? [nElegido.id, (nElegido as { b: Nodo }).b.id] : idsDe(nElegido)) : []), ...(lineas[lineas.length - 1].nuevo !== undefined && !nElegido ? [lineas[lineas.length - 1].nuevo!] : [])])} />}
         </div>
       </div>
       {!terminado && elegido === null && (
         <div class="tarea">
-          <p>¿Qué operación va primero? <strong>Tócala</strong> (el signo, el exponente o la raíz).</p>
+          <p>¿Qué operación va primero? <strong>Tócala</strong> (el signo, el exponente o la raíz).{negativos && ' Si hay dos signos seguidos, como − (−7), toca el de fuera para juntarlos.'}</p>
           <PanelOrden />
         </div>
       )}
-      {nElegido && (
+      {nElegido && esSignos(nElegido) && (
+        <div class="tarea">
+          <p>Junta los dos signos en uno:</p>
+          <div class="fila-campos">
+            <span class="op"><span class="amarillo">{(nElegido as { op: string }).op} {trozos((nElegido as { b: Nodo }).b, false)[0].t}</span> →</span>
+            {(['+', '−'] as const).map((sg) => <button key={sg} class="op-boton" onClick={() => eligeSigno(sg)}>{sg} {Math.abs((nElegido as { b: { v: number } }).b.v)}</button>)}
+            <button onClick={() => { setElegido(null); setV('') }}>Elegir otra</button>
+          </div>
+        </div>
+      )}
+      {nElegido && !esSignos(nElegido) && (
         <div class="tarea">
           <div class="fila-campos">
             <span class="op"><span class="amarillo">{texto(nElegido)}</span> =</span>
-            <Campo valor={v} set={setV} alEnviar={comprueba} etiqueta="Resultado" ancho={6} />
+            <Campo valor={v} set={setV} alEnviar={comprueba} etiqueta="Resultado" ancho={6} negativos={negativos} />
             <button class="principal" onClick={comprueba}>Comprobar</button>
             <button onClick={() => { setElegido(null); setV('') }}>Elegir otra</button>
           </div>
@@ -226,7 +262,7 @@ export function PasoCombinada({ c, alAcabar, modo }: { c: { id: string; expr: st
       {F.msg && <p class={'mensaje ' + F.msg.clase} role="status">{F.msg.texto}</p>}
       {terminado && (
         <div class="tarea">
-          <p class="mensaje bien">Resultado: {(actual as { v: number }).v}</p>
+          <p class="mensaje bien">Resultado: {fmt((actual as { v: number }).v)}</p>
           <button class="principal" autoFocus onClick={termina}>Siguiente</button>
         </div>
       )}
@@ -235,7 +271,7 @@ export function PasoCombinada({ c, alAcabar, modo }: { c: { id: string; expr: st
 }
 
 /** Sin ayudas: lo hace en el cuaderno y escribe el resultado. */
-export function SinAyudaComb({ c, alAcabar }: { c: { id: string; expr: string }; alAcabar: (f: number) => void }) {
+export function SinAyudaComb({ c, alAcabar, modulo = MODULO_NAT }: { c: { id: string; expr: string }; alAcabar: (f: number) => void; modulo?: string }) {
   const sol = useMemo(() => resuelve(c.expr, true), [c.expr])
   const [v, setV] = useState('')
   const [hecho, setHecho] = useState<null | boolean>(null)
@@ -243,7 +279,7 @@ export function SinAyudaComb({ c, alAcabar }: { c: { id: string; expr: string };
     const x = num(v)
     if (isNaN(x)) return
     const ok = x === sol.valor
-    if (!ok) apunta({ modulo: MODULO_NAT, problema: c.id, tipo: 'sin_ayuda', datos: { puso: x } })
+    if (!ok) apunta({ modulo, problema: c.id, tipo: 'sin_ayuda', datos: { puso: x } })
     setHecho(ok)
   }
   return (
@@ -252,14 +288,14 @@ export function SinAyudaComb({ c, alAcabar }: { c: { id: string; expr: string };
       <p class="suave">Hazlo en tu cuaderno, línea a línea, y escribe aquí el resultado.</p>
       <div class="fila-campos">
         <span class="op">=</span>
-        <Campo valor={v} set={setV} alEnviar={comprueba} etiqueta="Resultado" ancho={6} desactivado={hecho !== null} />
+        <Campo valor={v} set={setV} alEnviar={comprueba} etiqueta="Resultado" ancho={6} desactivado={hecho !== null} negativos={modulo !== MODULO_NAT} />
         {hecho === null && <button class="principal" onClick={comprueba}>Comprobar</button>}
       </div>
       {hecho !== null && (
         <div class="tarea">
-          <p class={'mensaje ' + (hecho ? 'bien' : 'mal')}>{hecho ? '¡Bien!' : `El resultado es ${sol.valor}. Compara con tu cuaderno para ver en qué línea cambia:`}</p>
+          <p class={'mensaje ' + (hecho ? 'bien' : 'mal')}>{hecho ? '¡Bien!' : `El resultado es ${fmt(sol.valor)}. Compara con tu cuaderno para ver en qué línea cambia:`}</p>
           {!hecho && <div class="cuaderno-nat pequena">{sol.lineas.map((l, i) => <div key={i} class="op linea-nat pasada">{l}</div>)}</div>}
-          <button class="principal" autoFocus onClick={() => { apunta({ modulo: MODULO_NAT, problema: c.id, tipo: 'hecho', fallos: hecho ? 0 : 1, datos: { modo: 'sin-ayuda' } }); alAcabar(hecho ? 0 : 1) }}>Siguiente</button>
+          <button class="principal" autoFocus onClick={() => { apunta({ modulo, problema: c.id, tipo: 'hecho', fallos: hecho ? 0 : 1, datos: { modo: 'sin-ayuda' } }); alAcabar(hecho ? 0 : 1) }}>Siguiente</button>
         </div>
       )}
     </div>
@@ -318,8 +354,8 @@ export function UnaPotencia({ it, alAcabar }: { it: ItemPot; alAcabar: (f: numbe
 }
 
 // ======================= problemas =======================
-export function UnProblemaNat({ pb, alAcabar }: { pb: ProblemaNat; alAcabar: (f: number) => void }) {
-  const F = useFallos(pb.id)
+export function UnProblemaNat({ pb, alAcabar, modulo = MODULO_NAT }: { pb: ProblemaNat; alAcabar: (f: number) => void; modulo?: string }) {
+  const F = useFallos(pb.id, modulo)
   const [paso, setPaso] = useState(0)
   const [fase, setFase] = useState<'cuenta' | 'resultado' | 'fin'>('cuenta')
   const [v, setV] = useState('')
@@ -336,12 +372,12 @@ export function UnProblemaNat({ pb, alAcabar }: { pb: ProblemaNat; alAcabar: (f:
   const comprueba = () => {
     const x = num(v)
     if (isNaN(x)) { F.setMsg({ clase: 'nota', texto: 'Escribe el resultado con un número.' }); return }
-    if (x === p.resultado) { F.acierta({ clase: 'bien', texto: `${bonita(p.cuenta)} = ${p.resultado.toLocaleString('es-ES')} ${p.unidad}` }); avanza(); return }
+    if (x === p.resultado) { F.acierta({ clase: 'bien', texto: `${bonita(p.cuenta)} = ${fmt(p.resultado)} ${p.unidad}` }); avanza(); return }
     const n = lee(p.cuenta)
     const r = n.k === 'op' && n.a.k === 'num' && n.b.k === 'num' ? compruebaCuenta(n, x) : null
-    F.falla({ tipo: 'problema_cuenta', texto: r && !r.ok ? r.fallo.texto : `${bonita(p.cuenta)} no da ${x}.` }, avanza, `Es ${p.resultado.toLocaleString('es-ES')}.`)
+    F.falla({ tipo: 'problema_cuenta', texto: r && !r.ok ? r.fallo.texto : `${bonita(p.cuenta)} no da ${x}.` }, avanza, `Es ${fmt(p.resultado)}.`)
   }
-  const terminar = () => { apunta({ modulo: MODULO_NAT, problema: pb.id, tipo: 'hecho', fallos: F.fallos, datos: { modo: 'problema' } }); alAcabar(F.fallos) }
+  const terminar = () => { apunta({ modulo, problema: pb.id, tipo: 'hecho', fallos: F.fallos, datos: { modo: 'problema' } }); alAcabar(F.fallos) }
   return (
     <div class="problema">
       <p class="enunciado-problema">{pb.texto}</p>
@@ -357,7 +393,7 @@ export function UnProblemaNat({ pb, alAcabar }: { pb: ProblemaNat; alAcabar: (f:
           <p>{p.pregunta}</p>
           <div class="fila-campos">
             <span class="op"><span class="amarillo">{bonita(p.cuenta)}</span> =</span>
-            <Campo valor={v} set={setV} alEnviar={comprueba} etiqueta="Resultado" ancho={7} />
+            <Campo valor={v} set={setV} alEnviar={comprueba} etiqueta="Resultado" ancho={7} negativos={modulo !== MODULO_NAT} />
             <span>{p.unidad}</span>
             <button class="principal" onClick={comprueba}>Comprobar</button>
           </div>
@@ -366,7 +402,7 @@ export function UnProblemaNat({ pb, alAcabar }: { pb: ProblemaNat; alAcabar: (f:
       {F.msg && <p class={'mensaje ' + F.msg.clase} role="status">{F.msg.texto}</p>}
       {fase === 'fin' && (
         <div class="tarea">
-          <p class="mensaje bien">Solución: {pb.soluciones.map((s) => `${s.respuesta.toLocaleString('es-ES')} ${s.unidad}`).join(' · ')}. Vuelve a leer la pregunta: ¿contesta a lo que pide?</p>
+          <p class="mensaje bien">Solución: {pb.soluciones.map((s) => `${fmt(s.respuesta)} ${s.unidad}`).join(' · ')}. Vuelve a leer la pregunta: ¿contesta a lo que pide?</p>
           <button class="principal" autoFocus onClick={terminar}>Siguiente</button>
         </div>
       )}
@@ -374,12 +410,12 @@ export function UnProblemaNat({ pb, alAcabar }: { pb: ProblemaNat; alAcabar: (f:
   )
 }
 
-export function ProblemaSinAyuda({ pb, alAcabar }: { pb: ProblemaNat; alAcabar: (f: number) => void }) {
+export function ProblemaSinAyuda({ pb, alAcabar, modulo = MODULO_NAT }: { pb: ProblemaNat; alAcabar: (f: number) => void; modulo?: string }) {
   const [vs, setVs] = useState(pb.soluciones.map(() => ''))
   const [hecho, setHecho] = useState<boolean[] | null>(null)
   const comprueba = () => {
     const r = pb.soluciones.map((s, i) => num(vs[i]) === s.respuesta)
-    r.forEach((ok) => { if (!ok) apunta({ modulo: MODULO_NAT, problema: pb.id, tipo: 'problema_solucion' }) })
+    r.forEach((ok) => { if (!ok) apunta({ modulo, problema: pb.id, tipo: 'problema_solucion' }) })
     setHecho(r)
   }
   const fallos = hecho ? hecho.filter((x) => !x).length : 0
@@ -390,7 +426,7 @@ export function ProblemaSinAyuda({ pb, alAcabar }: { pb: ProblemaNat; alAcabar: 
       {pb.soluciones.map((s, i) => (
         <div class="fila-campos" key={s.texto} style={{ marginBottom: '8px' }}>
           <span>{s.texto}</span>
-          <Campo valor={vs[i]} set={(x) => { const c = [...vs]; c[i] = x; setVs(c) }} alEnviar={comprueba} etiqueta={s.texto} ancho={7} foco={i === 0} desactivado={!!hecho} />
+          <Campo valor={vs[i]} set={(x) => { const c = [...vs]; c[i] = x; setVs(c) }} alEnviar={comprueba} etiqueta={s.texto} ancho={7} foco={i === 0} desactivado={!!hecho} negativos={modulo !== MODULO_NAT} />
           <span>{s.unidad}</span>
         </div>
       ))}
@@ -399,7 +435,7 @@ export function ProblemaSinAyuda({ pb, alAcabar }: { pb: ProblemaNat; alAcabar: 
         <div class="tarea">
           <p class={'mensaje ' + (fallos ? 'mal' : 'bien')}>{fallos ? 'No todo está bien. Así se hace:' : '¡Bien!'}</p>
           {fallos > 0 && <TablaProblema pb={pb} pasos={pb.pasos.length} datos solucion ultimoMarcado={false} />}
-          <button class="principal" autoFocus onClick={() => { apunta({ modulo: MODULO_NAT, problema: pb.id, tipo: 'hecho', fallos, datos: { modo: 'sin-ayuda' } }); alAcabar(fallos) }}>Siguiente</button>
+          <button class="principal" autoFocus onClick={() => { apunta({ modulo, problema: pb.id, tipo: 'hecho', fallos, datos: { modo: 'sin-ayuda' } }); alAcabar(fallos) }}>Siguiente</button>
         </div>
       )}
     </div>

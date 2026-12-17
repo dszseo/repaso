@@ -218,3 +218,4 @@ button.cifra:hover { background: var(--acento-claro); }
 .exp-campo { display: inline-block; vertical-align: super; margin-left: 2px; }
 .exp-campo .campo { font-size: 1rem; padding: 0 4px; width: 2.6em; }
 @media (max-width: 600px) { .linea-nat { font-size: 1.35rem; white-space: normal; } }
+.mas-menos { font-size: 1.3rem; padding: 2px 12px; font-weight: 700; }

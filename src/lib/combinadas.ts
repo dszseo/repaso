@@ -3,10 +3,11 @@
 // divisiones de izquierda a derecha → sumas y restas de izquierda a derecha.
 // La expresión se guarda como árbol; una operación «se puede hacer» cuando sus dos partes ya son
 // números y además, si es una suma o resta, no queda nada más fuerte en su mismo paréntesis.
+// Enteros: «a − (−7)» es un doble signo; se quita primero (como en su ficha «más, menos»): a + 7.
 
 export type Op = '+' | '−' | '·' | ':'
 export type Nodo =
-  | { k: 'num'; v: number; id: number }
+  | { k: 'num'; v: number; id: number; mas?: boolean } // mas: escrito «(+8)»
   | { k: 'op'; op: Op; a: Nodo; b: Nodo; id: number }
   | { k: 'pot'; base: Nodo; exp: number; id: number }
   | { k: 'raiz'; a: Nodo; id: number }
@@ -16,7 +17,8 @@ let contador = 0
 const nuevo = () => ++contador
 
 // ---------- leer ----------
-/** Lee «3·40−120:3−(30+20)», con ^ para los exponentes (2^3) y √ para las raíces. */
+/** Lee «3·40−120:3−(30+20)», con ^ para los exponentes (2^3) y √ para las raíces.
+ *  Enteros: «(−5)», «(+8)», un signo al principio («−4−3·5», «[−30+…]») y el producto sin punto «2(5−2)». */
 export function lee(s: string): Nodo {
   const t = s.replace(/\s+/g, '').replace(/-/g, '−').replace(/[*x×]/g, '·').replace(/\//g, ':')
   let i = 0
@@ -35,6 +37,7 @@ export function lee(s: string): Nodo {
       const cierra = c === '(' ? ')' : ']'
       if (ver() !== cierra) throw new Error(`Falta «${cierra}» en «${s}»`)
       i++
+      if (a.k === 'num') return a // «(−5)» o «(+8)» es un número, no un paréntesis por resolver
       return { k: 'grupo', cierra, a, id: nuevo() }
     }
     if (c === '√') { i++; return { k: 'raiz', a: primario(), id: nuevo() } }
@@ -47,11 +50,27 @@ export function lee(s: string): Nodo {
   }
   const producto = (): Nodo => {
     let a = potencia()
-    while (ver() === '·' || ver() === ':') { const op = ver() as Op; i++; a = { k: 'op', op, a, b: potencia(), id: nuevo() } }
-    return a
+    for (;;) {
+      if (ver() === '·' || ver() === ':') { const op = ver() as Op; i++; a = { k: 'op', op, a, b: potencia(), id: nuevo() } }
+      else if (ver() === '(' || ver() === '[') a = { k: 'op', op: '·', a, b: potencia(), id: nuevo() } // 2(5−2)
+      else return a
+    }
   }
   const suma = (): Nodo => {
-    let a = producto()
+    let a: Nodo
+    if (ver() === '−' || ver() === '+') {
+      // signo al principio: solo delante de un número («−4», «(+8)»)
+      const signo = ver(); i++
+      if (!/\d/.test(ver() ?? '')) throw new Error(`Signo suelto en «${s}»`)
+      const n: Nodo = { k: 'num', v: signo === '−' ? -numero() : numero(), id: nuevo(), ...(signo === '+' ? { mas: true } : {}) }
+      if (ver() === '^') throw new Error(`«−3^2» es ambiguo: escribe (−3)^2 en «${s}»`)
+      a = n
+      for (;;) {
+        if (ver() === '·' || ver() === ':') { const op = ver() as Op; i++; a = { k: 'op', op, a, b: potencia(), id: nuevo() } }
+        else if (ver() === '(' || ver() === '[') a = { k: 'op', op: '·', a, b: potencia(), id: nuevo() }
+        else break
+      }
+    } else a = producto()
     while (ver() === '+' || ver() === '−') { const op = ver() as Op; i++; a = { k: 'op', op, a, b: producto(), id: nuevo() } }
     return a
   }
@@ -114,7 +133,14 @@ function nivelDe(raiz: Nodo, id: number): Nodo[] | null {
   return prueba(raiz)
 }
 
-const esNum = (n: Nodo): n is { k: 'num'; v: number; id: number } => n.k === 'num'
+const esNum = (n: Nodo): n is { k: 'num'; v: number; id: number; mas?: boolean } => n.k === 'num'
+/** «a − (−7)», «a + (−5)», «a − (+8)»: dos signos seguidos que se juntan en uno. */
+export const esSignos = (n: Nodo) => n.k === 'op' && (n.op === '+' || n.op === '−') && n.b.k === 'num' && (n.b.v < 0 || !!n.b.mas)
+/** El signo que queda al juntar los dos. */
+export const signoQueQueda = (n: Nodo): '+' | '−' => {
+  const o = (n as { op: Op }).op, neg = (n as { b: { v: number } }).b.v < 0
+  return (o === '−') === neg ? '+' : '−'
+}
 const aditiva = (n: Nodo) => n.k === 'op' && (n.op === '+' || n.op === '−')
 const multiplicativa = (n: Nodo) => n.k === 'op' && (n.op === '·' || n.op === ':')
 const NOMBRE_OP: Record<Op, string> = { '+': 'la suma', '−': 'la resta', '·': 'la multiplicación', ':': 'la división' }
@@ -126,6 +152,7 @@ export type TipoNat =
   | 'potencia_por_exponente' | 'calculo_potencia' | 'raiz_entre_dos' | 'calculo_raiz'
   | 'misma_base_producto' | 'misma_base_cociente_divide' | 'misma_base_cociente_suma' | 'misma_base_otro'
   | 'sin_ayuda' | 'problema_operacion' | 'problema_cuenta' | 'problema_solucion'
+  | 'dobles_signos' | 'signo_suma' | 'signo_producto' | 'signo_potencia'
 
 export const ETIQUETAS_NAT: Record<TipoNat, string> = {
   orden_parentesis: 'Orden: hace algo de fuera antes de resolver el paréntesis o corchete',
@@ -148,6 +175,10 @@ export const ETIQUETAS_NAT: Record<TipoNat, string> = {
   problema_operacion: 'Problema: no sabe qué cuenta hay que hacer',
   problema_cuenta: 'Problema: elige bien la cuenta pero la calcula mal',
   problema_solucion: 'Problema: sin ayudas, la solución mal',
+  dobles_signos: 'Enteros: junta mal los dos signos (− (−) es +, + (−) es −)',
+  signo_suma: 'Enteros: suma o resta bien el número pero se equivoca de signo',
+  signo_producto: 'Enteros: multiplica o divide bien pero se equivoca de signo (regla de los signos)',
+  signo_potencia: 'Enteros: potencia de un negativo con el signo mal (par +, impar −)',
 }
 
 export interface Fallo { tipo: TipoNat; texto: string }
@@ -158,6 +189,7 @@ const muestra = (n: Nodo): string => texto(n)
 export function sePuede(raiz: Nodo, id: number): { ok: true } | { ok: false; fallo: Fallo } {
   const n = busca(raiz, id)
   if (!n || n.k === 'num' || n.k === 'grupo') return { ok: false, fallo: { tipo: 'orden_parentesis', texto: 'Toca un signo de operación.' } }
+  if (esSignos(n)) return { ok: true } // los dobles signos se pueden quitar siempre (en clase, lo primero)
   const hijos = n.k === 'op' ? [n.a, n.b] : n.k === 'pot' ? [n.base] : [n.a]
   const grupo = hijos.find((h) => h.k === 'grupo')
   if (grupo) return { ok: false, fallo: { tipo: 'orden_parentesis', texto: `Primero hay que resolver lo de dentro del ${grupo.k === 'grupo' && grupo.cierra === ']' ? 'corchete' : 'paréntesis'}: ${muestra(grupo)}.` } }
@@ -201,11 +233,20 @@ export function posibles(raiz: Nodo): Nodo[] {
 export function compruebaCuenta(n: Nodo, x: number): { ok: true } | { ok: false; fallo: Fallo } {
   const bien = resultadoDe(n)
   if (x === bien) return { ok: true }
+  const ver = (v: number) => (v < 0 ? `(−${-v})` : String(v))
+  if (bien !== 0 && x === -bien) {
+    if (n.k === 'pot') { const b = (n.base as { v: number }).v; return { ok: false, fallo: { tipo: 'signo_potencia', texto: `El número está bien, pero el signo no. ${ver(b)}${sup(n.exp)}: con exponente ${n.exp % 2 ? 'impar el resultado conserva el signo de la base' : 'par el resultado es positivo'}.` } } }
+    if (n.k === 'op') {
+      const a = (n.a as { v: number }).v, b = (n.b as { v: number }).v
+      if (n.op === '·' || n.op === ':') return { ok: false, fallo: { tipo: 'signo_producto', texto: `El número está bien, pero el signo no. Regla de los signos: ${a < 0 ? '−' : '+'} ${n.op} ${b < 0 ? '−' : '+'} da ${(a < 0) === (b < 0) ? '+' : '−'}.` } }
+      return { ok: false, fallo: { tipo: 'signo_suma', texto: `El número está bien, pero el signo no. Piensa en deudas: ${a < 0 ? `debes ${-a}` : `tienes ${a}`} y ${n.op === '+' ? (b < 0 ? `debes ${-b} más` : `te dan ${b}`) : (b < 0 ? `te quitan una deuda de ${-b}` : `gastas ${b}`)}.` } }
+    }
+  }
   if (n.k === 'pot') {
     const b = (n.base as { v: number }).v
-    const veces = Array(n.exp).fill(b).join('·')
-    if (x === b * n.exp) return { ok: false, fallo: { tipo: 'potencia_por_exponente', texto: `${b}${sup(n.exp)} no es ${b} · ${n.exp}. El exponente dice cuántas veces se repite el ${b}: ${veces}.` } }
-    return { ok: false, fallo: { tipo: 'calculo_potencia', texto: `${b}${sup(n.exp)} = ${veces}. Hazlo con calma, de dos en dos.` } }
+    const veces = Array(n.exp).fill(ver(b)).join('·')
+    if (x === b * n.exp) return { ok: false, fallo: { tipo: 'potencia_por_exponente', texto: `${ver(b)}${sup(n.exp)} no es ${ver(b)} · ${n.exp}. El exponente dice cuántas veces se repite el ${b}: ${veces}.` } }
+    return { ok: false, fallo: { tipo: 'calculo_potencia', texto: `${ver(b)}${sup(n.exp)} = ${veces}. Hazlo con calma, de dos en dos.` } }
   }
   if (n.k === 'raiz') {
     const v = (n.a as { v: number }).v
@@ -215,8 +256,8 @@ export function compruebaCuenta(n: Nodo, x: number): { ok: true } | { ok: false;
   if (n.k === 'op') {
     const a = (n.a as { v: number }).v, b = (n.b as { v: number }).v
     const tipo = ({ '+': 'calculo_suma', '−': 'calculo_resta', '·': 'calculo_mult', ':': 'calculo_div' } as const)[n.op]
-    const extra = n.op === ':' ? ` Comprueba: ${x} · ${b} = ${x * b}, no ${a}.` : n.op === '−' ? ` Comprueba: ${x} + ${b} = ${x + b}, no ${a}.` : ''
-    return { ok: false, fallo: { tipo, texto: `${a} ${n.op} ${b} no da ${x}.${extra}` } }
+    const extra = n.op === ':' ? ` Comprueba: ${ver(x)} · ${ver(b)} = ${x * b}, no ${a}.` : n.op === '−' && a >= 0 && b >= 0 && x >= 0 ? ` Comprueba: ${x} + ${b} = ${x + b}, no ${a}.` : ''
+    return { ok: false, fallo: { tipo, texto: `${a < 0 ? `−${-a}` : a} ${n.op} ${ver(b)} no da ${x}.${extra}` } }
   }
   return { ok: false, fallo: { tipo: 'calculo_suma', texto: 'Revisa la cuenta.' } }
 }
@@ -236,18 +277,35 @@ export function aplica(raiz: Nodo, id: number, v: number): { arbol: Nodo; nuevoI
   return { arbol: r(raiz), nuevoId: nid }
 }
 
+/** Junta los dos signos: «a − (−7)» → «a + 7». El valor no cambia. */
+export function aplicaSignos(raiz: Nodo, id: number): { arbol: Nodo; nuevoId: number } {
+  const nid = nuevo()
+  const r = (n: Nodo): Nodo => {
+    if (n.id === id && n.k === 'op') return { ...n, op: signoQueQueda(n), b: { k: 'num', v: Math.abs((n.b as { v: number }).v), id: nid } }
+    if (n.k === 'num') return n
+    if (n.k === 'op') return { ...n, a: r(n.a), b: r(n.b) }
+    if (n.k === 'pot') return { ...n, base: r(n.base) }
+    return { ...n, a: r(n.a) }
+  }
+  return { arbol: r(raiz), nuevoId: nid }
+}
+
 // ---------- escribir ----------
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹'
 export const sup = (e: number) => String(e).split('').map((c) => SUP[+c]).join('')
 
 export interface Trozo { t: string; id?: number; sup?: boolean; op?: boolean }
 /** Trozos para dibujar: cada signo lleva el id de su operación (para tocarlo). */
-export function trozos(n: Nodo): Trozo[] {
-  if (n.k === 'num') return [{ t: String(n.v), id: n.id }]
-  if (n.k === 'grupo') return [{ t: n.cierra === ')' ? '(' : '[' }, ...trozos(n.a), { t: n.cierra }]
-  if (n.k === 'raiz') return [{ t: '√', id: n.id, op: true }, ...trozos(n.a)]
-  if (n.k === 'pot') return [...trozos(n.base), { t: String(n.exp), id: n.id, sup: true, op: true }]
-  return [...trozos(n.a), { t: ` ${n.op} `, id: n.id, op: true }, ...trozos(n.b)]
+/** «inicio»: lo primero de la expresión o de un paréntesis; ahí un negativo va sin paréntesis (−4 − 3·5). */
+export function trozos(n: Nodo, inicio = true): Trozo[] {
+  if (n.k === 'num') {
+    if (n.v < 0) return [{ t: inicio ? `−${-n.v}` : `(−${-n.v})`, id: n.id }]
+    return [{ t: n.mas ? `(+${n.v})` : String(n.v), id: n.id }]
+  }
+  if (n.k === 'grupo') return [{ t: n.cierra === ')' ? '(' : '[' }, ...trozos(n.a, true), { t: n.cierra }]
+  if (n.k === 'raiz') return [{ t: '√', id: n.id, op: true }, ...trozos(n.a, false)]
+  if (n.k === 'pot') return [...trozos(n.base, false), { t: String(n.exp), id: n.id, sup: true, op: true }]
+  return [...trozos(n.a, inicio), { t: ` ${n.op} `, id: n.id, op: true }, ...trozos(n.b, false)]
 }
 export const texto = (n: Nodo) => trozos(n).map((x) => (x.sup ? sup(Number(x.t)) : x.t)).join('')
 
@@ -267,7 +325,10 @@ export function resuelve(s: string, deGolpe = false): { lineas: string[]; valor:
   for (let guarda = 0; a.k !== 'num' && guarda < 100; guarda++) {
     const ps = posibles(a)
     if (!ps.length) throw new Error('Atascado en ' + texto(a))
-    for (const p of deGolpe ? ps : ps.slice(0, 1)) a = aplica(a, p.id, resultadoDe(p)).arbol
+    // primero los dobles signos, como en su ficha
+    const signos = ps.filter(esSignos)
+    const toca = signos.length ? signos : ps
+    for (const p of deGolpe ? toca : toca.slice(0, 1)) a = esSignos(p) ? aplicaSignos(a, p.id).arbol : aplica(a, p.id, resultadoDe(p)).arbol
     lineas.push(texto(a))
   }
   return { lineas, valor: (a as { v: number }).v }

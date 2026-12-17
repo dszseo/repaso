@@ -2,7 +2,7 @@
 // y otras del mismo tipo; los 3 problemas de su hoja y otros parecidos. Todo comprobado en
 // tests/naturales.test.ts (cada paso da un número natural y cada división es exacta).
 
-export interface Combinada { id: string; origen: 'hoja' | 'nuevo'; expr: string }
+export interface Combinada { id: string; origen: 'hoja' | 'apuntes' | 'nuevo'; expr: string }
 
 /** «^» es el exponente y «√» la raíz, como en lib/combinadas.ts */
 export const COMBINADAS: Combinada[] = [
