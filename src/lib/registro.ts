@@ -3,6 +3,7 @@
 // así los resultados se ven en los dos y el resumen semanal sale de todo.
 import type { Tipo } from './diagnostico'
 import type { TipoMcm } from './mcm'
+import type { TipoNat } from './combinadas'
 
 export interface Evento {
   /** único entre los dos portátiles: dispositivo-hora-módulo-problema-tipo */
@@ -11,7 +12,7 @@ export interface Evento {
   modulo: string
   problema: string
   /** fallo (tipo) o «bien» al acabar un problema */
-  tipo: Tipo | TipoMcm | 'bien' | 'hecho' | 'dejado' | 'nota'
+  tipo: Tipo | TipoMcm | TipoNat | 'bien' | 'hecho' | 'dejado' | 'nota'
   /** fallos en ese problema (solo en «hecho») */
   fallos?: number
   /** detalle propio de cada módulo (mecanografía: tiempo, pulsaciones, letras falladas…) */

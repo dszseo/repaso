@@ -192,3 +192,29 @@ button.cifra:hover { background: var(--acento-claro); }
 
 .barra-meca { display: flex; justify-content: flex-end; margin-bottom: 6px; }
 .chip.pequeno { font-size: .85rem; padding: 4px 10px; }
+
+/* resaltado en amarillo: lo que hay que mirar en cada momento (explicaciones y práctica) */
+@keyframes enciende-fuerte { 0% { background: transparent; box-shadow: none; } 40% { background: #ffd23f; } 100% { background: #ffe680; } }
+.amarillo { background: #ffe680; border-radius: 4px; box-shadow: 0 0 0 2px #ffe680; animation: enciende-fuerte .8s ease both; }
+.recuadro { display: inline-block; border: 3px solid var(--acento); border-radius: 6px; padding: 0 .25em; margin-left: .1em; }
+.lineas-nat, .cuaderno-nat { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.cuaderno-nat { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 20px; margin-bottom: 8px; }
+.cuaderno-nat.pequena .linea-nat { font-size: 1.15rem; }
+.linea-nat { font-size: 1.7rem; white-space: normal; overflow-wrap: anywhere; }
+.linea-nat.pasada { font-size: 1.3rem; color: var(--suave); }
+.linea-nat.actual { animation: aparece .6s ease both; }
+.linea-nat sup { font-size: .6em; }
+.nota-ojo { font-size: 1.1rem; color: var(--mal); background: #fbeae4; border-radius: 10px; padding: 6px 14px; }
+.orden-ops { margin: 4px 0 0; padding-left: 1.4em; font-size: 1rem; color: var(--texto); }
+.orden-ops li { padding: 1px 6px; margin: 2px 0; }
+.toca-op { font-family: inherit; font-size: inherit; line-height: 1.1; padding: 0 .3em; margin: 0 .12em; border: 2px dashed #9fb4bb; border-radius: 8px; background: #f3f8f9; color: var(--acento); font-weight: 700; vertical-align: baseline; }
+.toca-op.exp { padding: 0 .15em; font-size: .9em; vertical-align: super; }
+.toca-op.exp sup { font-size: .7em; }
+.toca-op:hover { background: var(--acento-claro); border-color: var(--acento); }
+.toca-op.amarillo { border-style: solid; border-color: #d4a800; }
+.pista { outline: 3px solid #d4a800; }
+.op-problema { font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 1rem; padding: 1px 4px; margin: 2px 0; }
+.op-boton { font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 1.3rem; min-width: 7em; }
+.exp-campo { display: inline-block; vertical-align: super; margin-left: 2px; }
+.exp-campo .campo { font-size: 1rem; padding: 0 4px; width: 2.6em; }
+@media (max-width: 600px) { .linea-nat { font-size: 1.35rem; white-space: normal; } }

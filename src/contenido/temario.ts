@@ -8,7 +8,7 @@ export const TEMARIO: Asignatura[] = [
     modulos: [
       { id: 'recuperacion', titulo: 'Recuperación del 15 de enero', texto: 'El plan día a día: mcm y MCD, naturales, enteros y fracciones.', listo: true },
       { id: 'mcm', titulo: 'mcm y MCD', texto: 'Descomponer con la raya, MCD, mcm y problemas.', listo: true },
-      { id: 'naturales', titulo: 'Números naturales', texto: 'Operaciones combinadas, potencias, raíces y problemas.', listo: false },
+      { id: 'naturales', titulo: 'Números naturales', texto: 'Operaciones combinadas, potencias, raíces y problemas.', listo: true },
       { id: 'enteros', titulo: 'Números enteros', texto: 'Signos, paréntesis y orden de las operaciones.', listo: false },
       { id: 'fracciones', titulo: 'Fracciones', texto: 'Común denominador, operaciones y problemas.', listo: false },
       { id: 'division', titulo: 'Divisiones con decimales', texto: 'Mover la coma, la coma en el cociente y cuándo añadir ceros.', listo: true },

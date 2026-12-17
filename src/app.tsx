@@ -7,6 +7,7 @@ import { Informe } from './pantallas/Informe'
 import { MuestraIngles } from './pantallas/MuestraIngles'
 import { Mecanografia } from './pantallas/Mecanografia'
 import { Mcm } from './pantallas/Mcm'
+import { Naturales } from './pantallas/Naturales'
 import { Recuperacion } from './pantallas/Recuperacion'
 import { Notas } from './pantallas/Notas'
 import { paraHoy } from './contenido/recuperacion'
@@ -126,6 +127,7 @@ export function App() {
   else if (r[0] === 'muestra-ingles') cuerpo = <MuestraIngles />
   else if (r[0] === 'meca') cuerpo = <Mecanografia leccion={r[1]} ejercicio={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'mcm') cuerpo = <Mcm sub={r[2]} />
+  else if (r[0] === 'mates' && r[1] === 'naturales') cuerpo = <Naturales sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'recuperacion') cuerpo = <Recuperacion />
   else if (r[0] === 'mates' && r[1] === 'division') cuerpo = <Division sub={r[2]} nivel={r[3]} />
   else if (r[0]) cuerpo = <Asignatura id={r[0]} />

@@ -1,0 +1,431 @@
+{
+  "voz": "Despina",
+  "estilo": "Como una profesora paciente que explica una cuenta a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Acento castellano peninsular: distingue la c y la z de la s, nada de seseo, entonación española",
+  "ejemplos": [
+    {
+      "id": "n1",
+      "titulo": "El orden de las operaciones",
+      "escenas": [
+        {
+          "id": "n1-01",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "50 − 3·(4 + 2) + 12 : 4"
+            ]
+          },
+          "texto": "Vamos a repasar las operaciones combinadas. Aquí hay sumas, una resta, una multiplicación, una división y un paréntesis. Si cada uno las hiciera en el orden que quisiera, saldría un resultado distinto cada vez. Por eso hay un orden, y siempre es el mismo."
+        },
+        {
+          "id": "n1-02",
+          "vista": {
+            "tipo": "orden"
+          },
+          "texto": "Primero, los paréntesis y los corchetes, de dentro afuera. Segundo, las potencias y las raíces. Tercero, las multiplicaciones y las divisiones, de izquierda a derecha. Y al final, las sumas y las restas, también de izquierda a derecha."
+        },
+        {
+          "id": "n1-03",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "50 − 3·⟦(4 + 2)⟧ + 12 : 4"
+            ],
+            "orden": 0
+          },
+          "texto": "Empezamos por el paréntesis, el que está en amarillo: cuatro más dos, seis."
+        },
+        {
+          "id": "n1-04",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "50 − 3·(4 + 2) + 12 : 4",
+              "50 − 3·⟦6⟧ + 12 : 4"
+            ],
+            "orden": 0
+          },
+          "texto": "Y como hacéis en clase, escribimos otra vez toda la operación en la línea de abajo: el seis va donde estaba el paréntesis, y todo lo demás se copia igual."
+        },
+        {
+          "id": "n1-05",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "50 − 3·(4 + 2) + 12 : 4",
+              "50 − ⟦3·6⟧ + ⟦12 : 4⟧"
+            ],
+            "orden": 2
+          },
+          "texto": "Ya no quedan paréntesis, ni potencias. Ahora tocan las multiplicaciones y las divisiones: tres por seis, dieciocho. Y doce entre cuatro, tres."
+        },
+        {
+          "id": "n1-06",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "50 − 3·(4 + 2) + 12 : 4",
+              "50 − 3·6 + 12 : 4",
+              "50 − ⟦18⟧ + ⟦3⟧"
+            ],
+            "orden": 2
+          },
+          "texto": "Lo escribimos todo otra vez: cincuenta, menos dieciocho, más tres."
+        },
+        {
+          "id": "n1-07",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "50 − 3·(4 + 2) + 12 : 4",
+              "50 − 3·6 + 12 : 4",
+              "⟦50 − 18⟧ + 3"
+            ],
+            "orden": 3
+          },
+          "texto": "Solo quedan sumas y restas, y se hacen de izquierda a derecha, en el orden en que aparecen. Primero, cincuenta menos dieciocho, treinta y dos."
+        },
+        {
+          "id": "n1-08",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "50 − 3·(4 + 2) + 12 : 4",
+              "50 − 3·6 + 12 : 4",
+              "50 − 18 + 3",
+              "⟦32⟧ + 3 = □35"
+            ],
+            "orden": 3
+          },
+          "texto": "Y treinta y dos más tres, treinta y cinco. El resultado lo metemos en un recuadro, como en tu cuaderno."
+        },
+        {
+          "id": "n1-09",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "50 − ⟦3·6⟧ + 3"
+            ],
+            "nota": "Bien: 3·6 = 18 y luego 50 − 18.  Mal: 50 − 3 = 47 y luego 47·6."
+          },
+          "texto": "Un fallo muy típico es hacer las cuentas en el orden en que se leen: cincuenta menos tres, y luego por seis. Así sale otro número, y está mal. La multiplicación va siempre antes que la resta, aunque esté más a la derecha."
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "titulo": "Corchetes: de dentro afuera",
+      "escenas": [
+        {
+          "id": "n2-01",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2·[15 − (1 + 2)·4]"
+            ],
+            "orden": 0
+          },
+          "texto": "Cuando hay un paréntesis dentro de un corchete, se empieza por el de dentro, el paréntesis. Y luego seguimos hacia fuera."
+        },
+        {
+          "id": "n2-02",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2·[15 − ⟦(1 + 2)⟧·4]"
+            ],
+            "orden": 0
+          },
+          "texto": "Uno más dos son tres."
+        },
+        {
+          "id": "n2-03",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2·[15 − (1 + 2)·4]",
+              "2·[15 − ⟦3⟧·4]"
+            ],
+            "orden": 0
+          },
+          "texto": "Escribimos todo otra vez, con el tres en su sitio. El corchete sigue ahí, porque todavía tiene cuentas dentro."
+        },
+        {
+          "id": "n2-04",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2·[15 − (1 + 2)·4]",
+              "2·[15 − ⟦3·4⟧]"
+            ],
+            "orden": 2
+          },
+          "texto": "Ahora trabajamos dentro del corchete. Hay una resta y una multiplicación: primero la multiplicación. Tres por cuatro, doce."
+        },
+        {
+          "id": "n2-05",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2·[15 − (1 + 2)·4]",
+              "2·[15 − 3·4]",
+              "2·[⟦15 − 12⟧]"
+            ],
+            "orden": 3
+          },
+          "texto": "Quince menos doce, tres."
+        },
+        {
+          "id": "n2-06",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2·[15 − (1 + 2)·4]",
+              "2·[15 − 3·4]",
+              "2·[15 − 12]",
+              "2·⟦3⟧ = □6"
+            ]
+          },
+          "texto": "Cuando dentro del corchete ya solo queda un número, el corchete se quita. Dos por tres, seis. Este es el resultado."
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "titulo": "Potencias y raíces",
+      "escenas": [
+        {
+          "id": "n3-01",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "3^⟦2⟧ = 3·3 = □9"
+            ],
+            "nota": "3² no es 3·2 = 6"
+          },
+          "texto": "Una potencia es multiplicar el mismo número varias veces. Fíjate en el número pequeño de arriba, el exponente, que está en amarillo: dice cuántas veces se repite el tres. Tres al cuadrado es tres por tres, nueve. No es tres por dos."
+        },
+        {
+          "id": "n3-02",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2^⟦3⟧ = 2·2·2 = □8",
+              "5^⟦2⟧ = 5·5 = □25",
+              "10^⟦3⟧ = 10·10·10 = □1000"
+            ]
+          },
+          "texto": "Dos al cubo es dos por dos por dos: ocho. Cinco al cuadrado, cinco por cinco, veinticinco. Y diez al cubo, diez por diez por diez, mil."
+        },
+        {
+          "id": "n3-03",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "⟦√49⟧ = □7",
+              "7·7 = 49"
+            ]
+          },
+          "texto": "La raíz cuadrada es al revés: buscamos qué número, multiplicado por sí mismo, da el de dentro. La raíz de cuarenta y nueve es siete, porque siete por siete es cuarenta y nueve."
+        },
+        {
+          "id": "n3-04",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "⟦√64⟧ = □8",
+              "8·8 = 64"
+            ],
+            "nota": "√64 no es 64 : 2 = 32"
+          },
+          "texto": "Ojo: la raíz no es dividir entre dos. La raíz de sesenta y cuatro no es treinta y dos, es ocho, porque ocho por ocho, sesenta y cuatro. Siempre puedes comprobarlo multiplicando."
+        },
+        {
+          "id": "n3-05",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2^2·⟦(10 − 7)⟧^2 + √36"
+            ],
+            "orden": 0
+          },
+          "texto": "Ahora todo junto. Primero, el paréntesis: diez menos siete, tres."
+        },
+        {
+          "id": "n3-06",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2^2·(10 − 7)^2 + √36",
+              "2^2·⟦3⟧^2 + √36"
+            ],
+            "orden": 0
+          },
+          "texto": "Mira bien: el cuadrado que estaba fuera del paréntesis no desaparece. Ahora es tres al cuadrado."
+        },
+        {
+          "id": "n3-07",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2^2·(10 − 7)^2 + √36",
+              "⟦2^2⟧·⟦3^2⟧ + ⟦√36⟧"
+            ],
+            "orden": 1
+          },
+          "texto": "Después, las potencias y la raíz, antes de multiplicar: dos al cuadrado, cuatro. Tres al cuadrado, nueve. Y la raíz de treinta y seis, seis."
+        },
+        {
+          "id": "n3-08",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2^2·(10 − 7)^2 + √36",
+              "2^2·3^2 + √36",
+              "⟦4·9⟧ + 6"
+            ],
+            "orden": 2
+          },
+          "texto": "Luego la multiplicación: cuatro por nueve, treinta y seis."
+        },
+        {
+          "id": "n3-09",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2^2·(10 − 7)^2 + √36",
+              "2^2·3^2 + √36",
+              "4·9 + 6",
+              "⟦36 + 6⟧ = □42"
+            ],
+            "orden": 3
+          },
+          "texto": "Y al final, la suma: treinta y seis más seis, cuarenta y dos."
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "titulo": "Potencias de la misma base",
+      "escenas": [
+        {
+          "id": "n4-01",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2^3·2^4 = 2^⟦(3+4)⟧ = □2^7"
+            ]
+          },
+          "texto": "Cuando multiplicamos potencias que tienen la misma base, la base se queda igual y los exponentes se suman. Dos al cubo por dos a la cuarta: tres más cuatro, siete. Dos a la séptima."
+        },
+        {
+          "id": "n4-02",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2^3·2^4 = (2·2·2)·(2·2·2·2) = 2^7"
+            ]
+          },
+          "texto": "¿Por qué se suman? Si lo escribimos entero, hay tres doses y luego cuatro doses más. En total, siete doses."
+        },
+        {
+          "id": "n4-03",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "2^8 : 2^2 = 2^⟦(8−2)⟧ = □2^6"
+            ],
+            "nota": "Ni 2⁴ (dividir los exponentes) ni 2¹⁰ (sumarlos): se restan."
+          },
+          "texto": "Al dividir, la base también se queda igual, pero los exponentes se restan. Dos a la octava entre dos al cuadrado: ocho menos dos, seis. Dos a la sexta. Los exponentes no se dividen."
+        },
+        {
+          "id": "n4-04",
+          "vista": {
+            "tipo": "lineas",
+            "lineas": [
+              "3^4·3^7·3 = 3^⟦(4+7+1)⟧ = □3^12",
+              "10^6 : 10 = 10^⟦(6−1)⟧ = □10^5"
+            ]
+          },
+          "texto": "Y si un número no lleva exponente, es que tiene un uno. Tres elevado a cuatro, por tres elevado a siete, por tres: cuatro más siete más uno, doce. Diez elevado a seis, entre diez: seis menos uno, cinco."
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "titulo": "Un problema de tu hoja",
+      "escenas": [
+        {
+          "id": "n5-01",
+          "vista": {
+            "tipo": "problema",
+            "p": "hoja-1",
+            "pasos": 0
+          },
+          "texto": "Ahora un problema de tu hoja. En un vivero tienen dieciocho cajas de cincuenta rosas. ¿Cuántas cajas iguales les faltan para cubrir un pedido de cien docenas de rosas?"
+        },
+        {
+          "id": "n5-02",
+          "vista": {
+            "tipo": "problema",
+            "p": "hoja-1",
+            "pasos": 0,
+            "datos": true
+          },
+          "texto": "Primero, los datos, como en clase. Dieciocho cajas de cincuenta rosas. Un pedido de cien docenas. Y una docena son doce."
+        },
+        {
+          "id": "n5-03",
+          "vista": {
+            "tipo": "problema",
+            "p": "hoja-1",
+            "pasos": 1,
+            "datos": true
+          },
+          "texto": "El pedido viene en docenas y las cajas en rosas. Primero lo pasamos todo a rosas: cien docenas son cien por doce, mil doscientas rosas."
+        },
+        {
+          "id": "n5-04",
+          "vista": {
+            "tipo": "problema",
+            "p": "hoja-1",
+            "pasos": 2,
+            "datos": true
+          },
+          "texto": "Las rosas que ya tienen: dieciocho cajas de cincuenta, dieciocho por cincuenta, novecientas."
+        },
+        {
+          "id": "n5-05",
+          "vista": {
+            "tipo": "problema",
+            "p": "hoja-1",
+            "pasos": 3,
+            "datos": true
+          },
+          "texto": "Así que les faltan mil doscientas menos novecientas: trescientas rosas."
+        },
+        {
+          "id": "n5-06",
+          "vista": {
+            "tipo": "problema",
+            "p": "hoja-1",
+            "pasos": 4,
+            "datos": true
+          },
+          "texto": "Pero el problema pregunta cajas, no rosas. Trescientas rosas, en cajas de cincuenta, son trescientas entre cincuenta: seis cajas."
+        },
+        {
+          "id": "n5-07",
+          "vista": {
+            "tipo": "problema",
+            "p": "hoja-1",
+            "pasos": 4,
+            "datos": true,
+            "solucion": true
+          },
+          "texto": "Y la solución, con su unidad: les faltan seis cajas. Antes de terminar, vuelve a leer la pregunta y comprueba que contestas a lo que te pide."
+        }
+      ]
+    }
+  ]
+}
