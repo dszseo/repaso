@@ -1,0 +1,118 @@
+// Una tanda de ejercicios en la que se puede saltar de uno a otro (lo pidió el usuario el 20/12:
+// si tiene dudas con el 3, que pueda dejarlo para verlo con él y seguir con los demás).
+// Arriba, un botón por ejercicio: el que está haciendo, los que ya ha hecho (✓) y los que faltan.
+// Los que ya ha abierto siguen montados (ocultos), así al volver los encuentra como los dejó.
+// La tanda se guarda en el navegador: si sale y vuelve más tarde, le salen los mismos ejercicios.
+import type { ComponentChildren } from 'preact'
+import { useRef, useState } from 'preact/hooks'
+import { apunta, type Evento } from '../lib/registro'
+
+interface Guardada<T> { lista: T[]; hechos: Record<number, number>; t: number }
+const PREFIJO = 'repaso.tanda.'
+const CADUCA = 14 * 24 * 3600 * 1000
+
+function lee<T>(clave: string): Guardada<T> | null {
+  try {
+    const g = JSON.parse(localStorage.getItem(PREFIJO + clave) ?? 'null') as Guardada<T> | null
+    if (!g || !Array.isArray(g.lista) || !g.lista.length || Date.now() - g.t > CADUCA) return null
+    if (Object.keys(g.hechos ?? {}).length >= g.lista.length) return null // ya terminada: una nueva
+    return g
+  } catch { return null }
+}
+const guarda = <T,>(clave: string, g: Guardada<T>) => { try { localStorage.setItem(PREFIJO + clave, JSON.stringify(g)) } catch { /* sin sitio: sigue sin guardar */ } }
+
+/** Para el «hecho» del final de cada ejercicio: si vuelve a él y pulsa otra vez «Siguiente», no se apunta dos veces. */
+export function useApuntaHecho() {
+  const ya = useRef(false)
+  return (e: Omit<Evento, 't'>) => { if (!ya.current) { ya.current = true; apunta(e) } }
+}
+
+export function Tanda<T>({ clave, nueva, idDe, pinta, volver, textoOtra = 'Otra vez', tituloFin = 'Terminado' }: {
+  /** módulo y modo: con ella se guarda la tanda */
+  clave: string
+  nueva: () => T[]
+  idDe: (x: T) => string
+  pinta: (x: T, alAcabar: (fallos: number) => void) => ComponentChildren
+  volver: () => void
+  textoOtra?: string
+  tituloFin?: string
+}) {
+  const [g, setG] = useState<Guardada<T>>(() => {
+    const vieja = lee<T>(clave)
+    if (vieja) return vieja
+    const n = { lista: nueva(), hechos: {}, t: Date.now() }
+    guarda(clave, n)
+    return n
+  })
+  const primeroSinHacer = (h: Record<number, number>, desde = 0) => {
+    for (let j = 0; j < g.lista.length; j++) { const i = (desde + j) % g.lista.length; if (h[i] === undefined) return i }
+    return -1
+  }
+  /** índice a la vista; −1 = la pantalla de «Terminado» */
+  const [k, setK] = useState(() => primeroSinHacer(g.hechos))
+  const [abiertos, setAbiertos] = useState<Set<number>>(() => new Set(k >= 0 ? [k] : []))
+  // cambia cada vez que empieza una tanda nueva, para que no se reutilicen los ejercicios de la anterior
+  const [ronda, setRonda] = useState(0)
+
+  const ir = (i: number) => {
+    setK(i)
+    if (i >= 0) setAbiertos((a) => (a.has(i) ? a : new Set([...a, i])))
+    scrollTo(0, 0)
+  }
+  const acaba = (i: number) => (fallos: number) => {
+    const hechos = g.hechos[i] === undefined ? { ...g.hechos, [i]: fallos } : g.hechos
+    const n = { ...g, hechos, t: Date.now() }
+    setG(n); guarda(clave, n)
+    ir(primeroSinHacer(hechos, i + 1))
+  }
+  const otra = () => {
+    const n = { lista: nueva(), hechos: {}, t: Date.now() }
+    setG(n); guarda(clave, n); setRonda((r) => r + 1); setAbiertos(new Set([0])); setK(0); scrollTo(0, 0)
+  }
+
+  const total = g.lista.length
+  const hechos = Object.keys(g.hechos).length
+  const sinFallos = Object.values(g.hechos).filter((f) => f === 0).length
+  const quedan = total - hechos
+
+  return (
+    <div>
+      <nav class="saltos" aria-label="Ejercicios de esta tanda">
+        {g.lista.map((x, i) => {
+          const hecho = g.hechos[i] !== undefined
+          return (
+            <button key={ronda + '-' + i} type="button" onClick={() => ir(i)} aria-current={i === k ? 'step' : undefined}
+              class={'salto' + (i === k ? ' actual' : '') + (hecho ? ' hecho' : '')} title={hecho ? 'Hecho: puedes volver a verlo' : 'Sin hacer'}
+              aria-label={`Ejercicio ${i + 1}${hecho ? ', hecho' : ''}`} data-id={idDe(x)}>
+              {i + 1}{hecho && <span class="marca-hecho" aria-hidden="true">✓</span>}
+            </button>
+          )
+        })}
+      </nav>
+      {k >= 0 && <p class="progreso">Ejercicio {k + 1} de {total}{quedan > 0 && hechos > 0 ? ` · te quedan ${quedan}` : ''}. Puedes saltar a otro tocando su número.</p>}
+
+      {k < 0 && (
+        <div class="tarea fin-tanda">
+          <h2>{tituloFin}</h2>
+          <p>{sinFallos} de {total} sin ningún fallo. Toca un número de arriba para volver a ver un ejercicio.</p>
+          <div class="fila-campos">
+            <button class="principal" onClick={otra}>{textoOtra}</button>
+            <button onClick={volver}>Volver</button>
+          </div>
+        </div>
+      )}
+
+      {g.lista.map((x, i) => abiertos.has(i) && (
+        <div key={ronda + '-' + i + '-' + idDe(x)} hidden={i !== k}>
+          {pinta(x, acaba(i))}
+        </div>
+      ))}
+
+      {k >= 0 && (
+        <p class="pie-tanda">
+          <button type="button" class="enlace" onClick={() => { if (confirm('¿Empezar una tanda nueva? Los ejercicios de esta que no has hecho se cambian por otros.')) otra() }}>Empezar otra tanda</button>
+        </p>
+      )}
+    </div>
+  )
+}

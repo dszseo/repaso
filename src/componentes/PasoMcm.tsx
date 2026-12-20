@@ -7,6 +7,7 @@ import {
   factores, mcd, mcm, menorPrimo, primosDe, valor,
 } from '../lib/mcm'
 import { apunta } from '../lib/registro'
+import { useApuntaHecho } from './Tanda'
 import { TablaRaya, type FilaRaya } from './TablaRaya'
 
 export const MODULO_MCM = 'mcm'
@@ -28,6 +29,7 @@ function Entrada({ valor, set, alEnviar, etiqueta, ancho = 4, foco = false, clas
 export function PasoMcm({ nums, id, alAcabar, soloDescomponer = false }: {
   nums: number[]; id: string; alAcabar: (fallos: number) => void; soloDescomponer?: boolean
 }) {
+  const apuntaHecho = useApuntaHecho()
   const fs: Factores[] = nums.map(factores)
   const [fase, setFase] = useState<Fase>({ k: 'tabla', i: 0 })
   const [filas, setFilas] = useState<{ n: number; p?: number }[]>([{ n: nums[0] }]) // tabla del número actual
@@ -114,7 +116,7 @@ export function PasoMcm({ nums, id, alAcabar, soloDescomponer = false }: {
     else falla(r.fallo, sigue, `${escribe(f)} = ${valor(f)}.`)
   }
 
-  const termina = () => { apunta({ modulo: MODULO_MCM, problema: id, tipo: 'hecho', fallos, datos: { modo: soloDescomponer ? 'descomponer' : 'paso-a-paso' } }); alAcabar(fallos) }
+  const termina = () => { apuntaHecho({ modulo: MODULO_MCM, problema: id, tipo: 'hecho', fallos, datos: { modo: soloDescomponer ? 'descomponer' : 'paso-a-paso' } }); alAcabar(fallos) }
 
   // ---- dibujo
   const conPotencias = (i: number) => potHechas[i]

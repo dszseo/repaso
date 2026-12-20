@@ -1,8 +1,8 @@
 // mcm y MCD (recuperación de la 1.ª evaluación): explicación con voz, práctica paso a paso,
 // los ejercicios de su hoja y sus apuntes, sin ayudas, y problemas.
-import { useState } from 'preact/hooks'
 import { PasoMcm } from '../componentes/PasoMcm'
 import { SinAyuda, UnProblema } from '../componentes/ProblemaMcm'
+import { Tanda } from '../componentes/Tanda'
 import { Reproductor, type EscenaR } from '../componentes/Reproductor'
 import { TablaRaya } from '../componentes/TablaRaya'
 import guion from '../contenido/explicacion-mcm.json'
@@ -114,28 +114,11 @@ function nuevaTanda(modo: Modo): Item[] {
 }
 
 export function TandaMcm({ modo, volver }: { modo: Modo; volver: () => void }) {
-  const [lista, setLista] = useState(() => nuevaTanda(modo))
-  const [k, setK] = useState(0)
-  const [sinFallos, setSinFallos] = useState(0)
-  if (k >= lista.length) return (
-    <div class="tarea fin-tanda">
-      <h2>Terminado</h2>
-      <p>{sinFallos} de {lista.length} sin ningún fallo.</p>
-      <div class="fila-campos">
-        <button class="principal" onClick={() => { setLista(nuevaTanda(modo)); setK(0); setSinFallos(0) }}>Otra vez</button>
-        <button onClick={volver}>Volver</button>
-      </div>
-    </div>
-  )
-  const it = lista[k]
-  const sigue = (f: number) => { if (!f) setSinFallos((s) => s + 1); setK(k + 1); scrollTo(0, 0) }
   return (
-    <div>
-      <p class="progreso">{k + 1} de {lista.length}</p>
-      {it.problema ? <UnProblema key={it.id + k} pb={PROBLEMAS_MCM.find((p) => p.id === it.problema)!} alAcabar={sigue} />
-        : modo === 'sin-ayuda' ? <SinAyuda key={it.id + k} nums={it.nums!} id={it.id} alAcabar={sigue} />
-          : <PasoMcm key={it.id + k} nums={it.nums!} id={it.id} soloDescomponer={modo === 'descomponer'} alAcabar={sigue} />}
-    </div>
+    <Tanda clave={'mcm/' + modo} nueva={() => nuevaTanda(modo)} idDe={(it) => it.id} volver={volver}
+      pinta={(it, sigue) => it.problema ? <UnProblema pb={PROBLEMAS_MCM.find((p) => p.id === it.problema)!} alAcabar={sigue} />
+        : modo === 'sin-ayuda' ? <SinAyuda nums={it.nums!} id={it.id} alAcabar={sigue} />
+          : <PasoMcm nums={it.nums!} id={it.id} soloDescomponer={modo === 'descomponer'} alAcabar={sigue} />} />
   )
 }
 

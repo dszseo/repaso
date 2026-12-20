@@ -5,6 +5,7 @@ import { type Fallo, type Siguiente, correctoSiguiente, diagCociente, diagGrupo,
 import { type Problema, tanda, tandaComa } from '../lib/generador'
 import { apunta } from '../lib/registro'
 import { Cuaderno } from './Cuaderno'
+import { Tanda, useApuntaHecho } from './Tanda'
 
 const MODULO = 'division-decimales'
 type Fase = 'mover' | 'grupo' | 'q' | 'r' | 'prod' | 'sig' | 'fin'
@@ -35,6 +36,7 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
   const [t2, setT2] = useState('')
   const [marcada, setMarcada] = useState<number | null>(null)
   const id = `${fmt(p.a)}:${fmt(p.b)}`
+  const apuntaHecho = useApuntaHecho()
 
   const limpia = () => { setT1(''); setT2(''); setIntentos(0) }
   const falla = (f: Fallo | Fallo[], alRevelar: () => void, revelado: string) => {
@@ -207,7 +209,7 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
       {fase === 'fin' && (
         <div class="tarea">
           <p class="resultado">{soloComa ? `${fmt(p.a)} : ${fmt(p.b)} → ${fmt(mv.D)} : ${mv.d}` : `${fmt(p.a)} : ${fmt(p.b)} = ${c.cociente}`}</p>
-          <button class="principal" autoFocus onClick={() => { apunta({ modulo: soloComa ? MODULO + '-coma' : MODULO, problema: id, tipo: 'hecho', fallos }); alAcabar(fallos) }}>Siguiente</button>
+          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo: soloComa ? MODULO + '-coma' : MODULO, problema: id, tipo: 'hecho', fallos }); alAcabar(fallos) }}>Siguiente</button>
         </div>
       )}
     </div>
@@ -215,25 +217,9 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
 }
 
 export function Practica({ nivel, soloComa = false, volver }: { nivel: number; soloComa?: boolean; volver: () => void }) {
-  const [lista, setLista] = useState<Problema[]>(() => (soloComa ? tandaComa(10) : tanda(nivel, 5)))
-  const [k, setK] = useState(0)
-  const [sinFallos, setSinFallos] = useState(0)
-  if (k >= lista.length) {
-    return (
-      <div class="tarea fin-tanda">
-        <h2>Tanda terminada</h2>
-        <p>{sinFallos} de {lista.length} sin ningún fallo.</p>
-        <div class="fila-campos">
-          <button class="principal" onClick={() => { setLista(soloComa ? tandaComa(10) : tanda(nivel, 5)); setK(0); setSinFallos(0) }}>Otra tanda</button>
-          <button onClick={volver}>Volver</button>
-        </div>
-      </div>
-    )
-  }
   return (
-    <div>
-      <p class="progreso">{k + 1} de {lista.length}</p>
-      <UnaDivision key={lista[k].id + k} p={lista[k]} soloComa={soloComa} alAcabar={(f) => { if (f === 0) setSinFallos((s) => s + 1); setK(k + 1) }} />
-    </div>
+    <Tanda clave={soloComa ? 'division/coma' : 'division/' + nivel} nueva={() => (soloComa ? tandaComa(10) : tanda(nivel, 5))}
+      idDe={(p) => p.id} volver={volver} textoOtra="Otra tanda" tituloFin="Tanda terminada"
+      pinta={(p, sigue) => <UnaDivision p={p} soloComa={soloComa} alAcabar={sigue} />} />
   )
 }

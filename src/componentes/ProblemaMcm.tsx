@@ -4,6 +4,7 @@ import { useState } from 'preact/hooks'
 import type { ProblemaMcm } from '../contenido/mcm-problemas'
 import { escribe, factores, mcd, mcm, valor, type TipoMcm } from '../lib/mcm'
 import { apunta } from '../lib/registro'
+import { useApuntaHecho } from './Tanda'
 import { MODULO_MCM, PasoMcm } from './PasoMcm'
 
 type Fase = 'tipo' | 'datos' | 'resultado' | 'tabla' | 'preguntas' | 'fin'
@@ -11,6 +12,7 @@ type Msg = { clase: 'mal' | 'bien' | 'nota'; texto: string } | null
 const num = (s: string) => (/^\s*[\d.]+\s*$/.test(s) ? Number(s.replace(/\./g, '')) : NaN)
 
 export function UnProblema({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (fallos: number) => void }) {
+  const apuntaHecho = useApuntaHecho()
   const fs = pb.nums.map(factores)
   const f = pb.tipo === 'mcd' ? mcd(fs) : mcm(fs)
   const res = valor(f)
@@ -57,7 +59,7 @@ export function UnProblema({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (fallo
     else falla('problema_pregunta', `No es ${x}. El ${NOM} (${res}) son los ${pb.significa}: piensa qué te pregunta y qué cuenta tienes que hacer con él.`, sigue, `Son ${q.respuesta} ${q.unidad}.`)
   }
 
-  const terminar = () => { apunta({ modulo: MODULO_MCM, problema: pb.id, tipo: 'hecho', fallos, datos: { modo: 'problema' } }); alAcabar(fallos) }
+  const terminar = () => { apuntaHecho({ modulo: MODULO_MCM, problema: pb.id, tipo: 'hecho', fallos, datos: { modo: 'problema' } }); alAcabar(fallos) }
 
   return (
     <div class="problema">
@@ -122,6 +124,7 @@ export function UnProblema({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (fallo
 
 /** Sin ayudas, como en el examen: escribe el MCD y el mcm directamente. */
 export function SinAyuda({ nums, id, alAcabar }: { nums: number[]; id: string; alAcabar: (fallos: number) => void }) {
+  const apuntaHecho = useApuntaHecho()
   const fs = nums.map(factores)
   const bien = { mcd: valor(mcd(fs)), mcm: valor(mcm(fs)) }
   const [a, setA] = useState(''); const [b, setB] = useState('')
@@ -151,7 +154,7 @@ export function SinAyuda({ nums, id, alAcabar }: { nums: number[]; id: string; a
             {hecho.mcm ? 'mcm bien.' : `El mcm es ${escribe(mcm(fs))} = ${bien.mcm}.`}
           </p>
           {fallos > 0 && <p class="suave">{nums.map((n, i) => `${n} = ${escribe(fs[i])}`).join(' · ')}</p>}
-          <button class="principal" autoFocus onClick={() => { apunta({ modulo: MODULO_MCM, problema: id, tipo: 'hecho', fallos, datos: { modo: 'sin-ayuda' } }); alAcabar(fallos) }}>Siguiente</button>
+          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo: MODULO_MCM, problema: id, tipo: 'hecho', fallos, datos: { modo: 'sin-ayuda' } }); alAcabar(fallos) }}>Siguiente</button>
         </div>
       )}
     </div>

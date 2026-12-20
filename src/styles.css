@@ -91,6 +91,15 @@ button.cifra:hover { background: var(--acento-claro); }
 
 /* práctica */
 .progreso { color: var(--suave); margin: 0 0 6px; }
+.saltos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.saltos .salto { position: relative; min-width: 46px; padding: 8px 12px; font-weight: 600; border-radius: 10px; }
+.saltos .salto.hecho { background: #e5f3ea; border-color: #9fcfb0; color: var(--bien); }
+.saltos .salto.actual { background: var(--acento); border-color: var(--acento); color: #fff; }
+.saltos .marca-hecho { font-size: .75em; margin-left: 3px; }
+.pie-tanda { margin-top: 28px; }
+button.enlace { background: none; border: none; padding: 4px 0; color: var(--suave); text-decoration: underline; }
+button.enlace:hover { color: var(--acento); }
+[hidden] { display: none !important; }
 .enunciado { margin-bottom: 14px; display: flex; align-items: baseline; flex-wrap: wrap; }
 .tarea { margin: 16px 0; }
 .tarea p { margin: 0 0 10px; }

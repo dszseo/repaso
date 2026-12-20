@@ -1,12 +1,12 @@
 // Números enteros (recuperación de la 1.ª evaluación). Mismo método que naturales y, como en su
 // ficha «más, menos», primero se quitan los dobles signos. Lo que hay que mirar, en amarillo.
 import { useMemo, useState } from 'preact/hooks'
+import { Tanda, useApuntaHecho } from '../componentes/Tanda'
 import { Reproductor } from '../componentes/Reproductor'
 import { COMBINADAS_ENT, PRODUCTOS_ENT, PROBLEMAS_ENT, SUMAS_ENT } from '../contenido/enteros'
 import guion from '../contenido/explicacion-enteros.json'
 import { type Fallo, compruebaCuenta, cuenta, esSignos, lee, valorDe } from '../lib/combinadas'
 import { leeRegistro } from '../lib/registro'
-import { apunta } from '../lib/registro'
 import {
   Campo, PasoCombinada, ProblemaSinAyuda, SinAyudaComb, UnProblemaNat, VistaNat, type Vista, bonita, fmt, mezcla, num, useFallos,
 } from './Naturales'
@@ -23,6 +23,7 @@ export function ExplicacionEnt() {
 export function UnaCuentaEnt({ expr, alAcabar }: { expr: string; alAcabar: (f: number) => void }) {
   const id = 'c-' + expr
   const F = useFallos(id, MODULO_ENT)
+  const apuntaHecho = useApuntaHecho()
   const n = useMemo(() => lee(expr), [expr])
   const bien = valorDe(n)
   const [v, setV] = useState('')
@@ -46,7 +47,7 @@ export function UnaCuentaEnt({ expr, alAcabar }: { expr: string; alAcabar: (f: n
     F.falla(f, () => setFin(true), `Es ${fmt(bien)}.`)
   }
   const siguiente = () => {
-    apunta({ modulo: MODULO_ENT, problema: id, tipo: 'hecho', fallos: F.fallos, datos: { modo: /[·:^]/.test(expr) ? 'productos' : 'sumas' } })
+    apuntaHecho({ modulo: MODULO_ENT, problema: id, tipo: 'hecho', fallos: F.fallos, datos: { modo: /[·:^]/.test(expr) ? 'productos' : 'sumas' } })
     alAcabar(F.fallos)
   }
   return (
@@ -98,31 +99,14 @@ function nuevaTanda(modo: Modo): Item[] {
 }
 
 function TandaEnt({ modo, volver }: { modo: Modo; volver: () => void }) {
-  const [lista, setLista] = useState(() => nuevaTanda(modo))
-  const [k, setK] = useState(0)
-  const [sinFallos, setSinFallos] = useState(0)
-  if (k >= lista.length) return (
-    <div class="tarea fin-tanda">
-      <h2>Terminado</h2>
-      <p>{sinFallos} de {lista.length} sin ningún fallo.</p>
-      <div class="fila-campos">
-        <button class="principal" onClick={() => { setLista(nuevaTanda(modo)); setK(0); setSinFallos(0) }}>Otra vez</button>
-        <button onClick={volver}>Volver</button>
-      </div>
-    </div>
-  )
-  const it = lista[k]
-  const sigue = (f: number) => { if (!f) setSinFallos((s) => s + 1); setK(k + 1); scrollTo(0, 0) }
-  const clave = k + '-' + (it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : it.expr)
   const M = MODULO_ENT
   return (
-    <div>
-      <p class="progreso">{k + 1} de {lista.length}</p>
-      {it.k === 'cuenta' ? <UnaCuentaEnt key={clave} expr={it.expr} alAcabar={sigue} />
-        : it.k === 'prob' ? (modo === 'sin-ayuda' ? <ProblemaSinAyuda key={clave} pb={it.pb} alAcabar={sigue} modulo={M} /> : <UnProblemaNat key={clave} pb={it.pb} alAcabar={sigue} modulo={M} />)
-          : modo === 'sin-ayuda' ? <SinAyudaComb key={clave} c={it.c} alAcabar={sigue} modulo={M} />
-            : <PasoCombinada key={clave} c={it.c} alAcabar={sigue} modo={modo === 'paso-a-paso' ? 'combinadas' : modo} modulo={M} />}
-    </div>
+    <Tanda clave={'enteros/' + modo} nueva={() => nuevaTanda(modo)} volver={volver}
+      idDe={(it) => it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : it.expr}
+      pinta={(it, sigue) => it.k === 'cuenta' ? <UnaCuentaEnt expr={it.expr} alAcabar={sigue} />
+        : it.k === 'prob' ? (modo === 'sin-ayuda' ? <ProblemaSinAyuda pb={it.pb} alAcabar={sigue} modulo={M} /> : <UnProblemaNat pb={it.pb} alAcabar={sigue} modulo={M} />)
+          : modo === 'sin-ayuda' ? <SinAyudaComb c={it.c} alAcabar={sigue} modulo={M} />
+            : <PasoCombinada c={it.c} alAcabar={sigue} modo={modo === 'paso-a-paso' ? 'combinadas' : modo} modulo={M} />} />
   )
 }
 
