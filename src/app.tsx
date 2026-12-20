@@ -11,7 +11,9 @@ import { Naturales } from './pantallas/Naturales'
 import { Enteros } from './pantallas/Enteros'
 import { Recuperacion } from './pantallas/Recuperacion'
 import { Notas } from './pantallas/Notas'
+import { Palabra } from './pantallas/Palabra'
 import { paraHoy } from './contenido/recuperacion'
+import { lenguaHoy } from './contenido/plan-lengua'
 import { LECCIONES } from './contenido/mecanografia'
 import { leccionAbierta, leccionHecha } from './lib/mecanografia'
 
@@ -38,11 +40,24 @@ function ParaHoy() {
   )
 }
 
+function LenguaHoy() {
+  const d = lenguaHoy()
+  if (!d) return null
+  return (
+    <a class="tarjeta sigue" href={`#/${d.ruta}`}>
+      <span class="suave">Para hoy · Lengua, después de Mates</span>
+      <span class="nombre">{d.texto}</span>
+      <span class="suave">{d.tema} · unos 10-15 minutos</span>
+    </a>
+  )
+}
+
 function Inicio() {
   return (
     <div>
       <h2 class="saludo">¿Qué repasamos hoy?</h2>
       <ParaHoy />
+      <LenguaHoy />
       <div class="rejilla">
         {TEMARIO.map((a) => (
           <a class="tarjeta asignatura" href={`#/${a.id}`} key={a.id}>
@@ -131,6 +146,7 @@ export function App() {
   else if (r[0] === 'mates' && r[1] === 'naturales') cuerpo = <Naturales sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'enteros') cuerpo = <Enteros sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'recuperacion') cuerpo = <Recuperacion />
+  else if (r[0] === 'lengua' && r[1] === 'palabra') cuerpo = <Palabra sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'division') cuerpo = <Division sub={r[2]} nivel={r[3]} />
   else if (r[0]) cuerpo = <Asignatura id={r[0]} />
   else cuerpo = <Inicio />

@@ -1,0 +1,49 @@
+{
+  "voz": "Despina",
+  "estilo": "Como una profesora paciente que explica la lección a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Cuando deletrea un trozo de palabra, lo pronuncia despacio y separado. Acento castellano peninsular: distingue la c y la z de la s, nada de seseo, entonación española",
+  "ejemplos": [
+    {
+      "id": "p1", "titulo": "Lexema y morfemas",
+      "escenas": [
+        { "id": "p1-01", "vista": { "tipo": "lineas", "lineas": ["⟦En⟧ ⟦el⟧ ⟦diccionario,⟧ ⟦todas⟧ ⟦las⟧ ⟦palabras⟧ ⟦juegan⟧ ⟦al⟧ ⟦escondite⟧ ⟦con⟧ ⟦uno.⟧"], "nota": "11 palabras" }, "texto": "La palabra es la unidad básica de la lengua que tiene significado. La reconocemos porque, al hablar, va separada por pausas, y al escribir, por espacios en blanco. Esta frase de tu libro tiene once palabras." },
+        { "id": "p1-02", "vista": { "tipo": "palabra", "trozos": [["gatitos", "L"]], "sinColor": true }, "texto": "Pero las palabras se pueden partir en trozos más pequeños. Fíjate en la palabra gatitos." },
+        { "id": "p1-03", "vista": { "tipo": "palabra", "trozos": [["gat", "L"], ["it", "D"], ["o", "F"], ["s", "F"]], "marca": [0], "nombres": [0] }, "texto": "Gat es el lexema, la raíz de la palabra. Aporta el significado léxico, el que buscamos en el diccionario: un felino doméstico, el que caza ratones." },
+        { "id": "p1-04", "vista": { "tipo": "palabra", "trozos": [["gat", "L"], ["it", "D"], ["o", "F"], ["s", "F"]], "marca": [1, 2, 3], "nombres": [0, 1, 2, 3], "general": true }, "texto": "Lo que se añade a la raíz son los morfemas, y sirven para precisar el significado del lexema. It dice que son pequeños; o, que es masculino; y s, que son varios. Gatitos tiene un lexema y tres morfemas." },
+        { "id": "p1-05", "vista": { "tipo": "lineas", "lineas": ["⟦LEXEMA⟧ → la raíz: el significado del diccionario", "⟦MORFEMA⟧ → se añade a la raíz: precisa el significado"] }, "texto": "Resumiendo: el lexema es la raíz y lleva el significado. Los morfemas se pegan al lexema y precisan ese significado." }
+      ]
+    },
+    {
+      "id": "p2", "titulo": "Morfemas flexivos",
+      "escenas": [
+        { "id": "p2-01", "vista": { "tipo": "lineas", "lineas": ["chic⟦o⟧ · chic⟦a⟧", "estudiante · estudiante⟦s⟧"], "nota": "Género: masculino o femenino.  Número: singular o plural." }, "texto": "Hay dos clases de morfemas: flexivos y derivativos. Empezamos por los flexivos. Tienen significado gramatical: en los sustantivos y en los adjetivos dicen el género, masculino o femenino, y el número, singular o plural. Chico, chica. Estudiante, estudiantes." },
+        { "id": "p2-02", "vista": { "tipo": "lineas", "lineas": ["clar⟦ísim⟧o", "list⟦ísim⟧as"], "nota": "En los adjetivos, también el grado." }, "texto": "En los adjetivos, además, pueden decir el grado. Clarísimo, listísimas: el morfema ísim dice que es muy claro, muy listas." },
+        { "id": "p2-03", "vista": { "tipo": "lineas", "lineas": ["am⟦as⟧ · am⟦amos⟧ · am⟦áis⟧ · am⟦an⟧", "camin⟦ábamos⟧"], "nota": "Desinencias verbales: tiempo, modo, aspecto, persona y número." }, "texto": "En los verbos, los morfemas flexivos se llaman desinencias verbales. Dicen el tiempo, el modo, el aspecto, la persona y el número. Amas, amamos, amáis, aman: es el mismo verbo, lo que cambia es la desinencia." },
+        { "id": "p2-04", "vista": { "tipo": "lineas", "lineas": ["niñ⟦o⟧ → niñ⟦a⟧ → niñ⟦a⟧⟦s⟧"], "nota": "Es la misma palabra, con variaciones: los flexivos NO forman palabras nuevas." }, "texto": "Fíjate en una cosa: los morfemas flexivos expresan las variaciones de una misma palabra. Niño, niña, niñas: sigue siendo la misma palabra. No forman palabras nuevas." }
+      ]
+    },
+    {
+      "id": "p3", "titulo": "Morfemas derivativos",
+      "escenas": [
+        { "id": "p3-01", "vista": { "tipo": "lineas", "lineas": ["⟦in⟧capaz · ⟦des⟧hacer · ⟦super⟧hombre · ⟦pre⟧temporada"], "nota": "Prefijos: van DELANTE del lexema." }, "texto": "Los morfemas derivativos sirven para crear palabras nuevas o para añadir matices. Los que crean palabras nuevas se llaman lexicalizadores. Si van delante del lexema, se llaman prefijos: incapaz, deshacer, superhombre, pretemporada." },
+        { "id": "p3-02", "vista": { "tipo": "lineas", "lineas": ["coch⟦ero⟧ · patin⟦aje⟧ · cre⟦ación⟧", "verdad⟦ero⟧ · real⟦izar⟧ · lenta⟦mente⟧"], "nota": "Sufijos: van DETRÁS del lexema." }, "texto": "Si van detrás del lexema, se llaman sufijos: cochero, patinaje, creación. Con ellos se forman sustantivos, adjetivos, verbos y adverbios: verdadero, realizar, lentamente." },
+        { "id": "p3-03", "vista": { "tipo": "lineas", "lineas": ["tip⟦azo⟧ → aumentativo", "tip⟦ito⟧ → diminutivo", "tip⟦ejo⟧ → despectivo"], "nota": "Apreciativos: un matiz expresivo, positivo o negativo." }, "texto": "Los otros morfemas derivativos son los apreciativos: no crean una palabra nueva, aportan un matiz expresivo, positivo o negativo. Hay tres: aumentativos, diminutivos y despectivos. Tipazo, tipito, tipejo." },
+        { "id": "p3-04", "vista": { "tipo": "lineas", "lineas": ["golp⟦azo⟧ · libr⟦ote⟧ · patad⟦ón⟧ · forz⟦udo⟧"], "nota": "Aumentativos: potencian el tamaño, la intensidad o la importancia." }, "texto": "Los aumentativos potencian el significado del lexema: resaltan su tamaño, su intensidad o su importancia. Golpazo, librote, patadón, forzudo." },
+        { "id": "p3-05", "vista": { "tipo": "lineas", "lineas": ["pat⟦ito⟧ · muchach⟦ico⟧ · chiqu⟦illo⟧ · pequeñ⟦ín⟧"], "nota": "Diminutivos: reducen el tamaño, la intensidad o la importancia." }, "texto": "Los diminutivos hacen lo contrario: limitan el significado, reducen el tamaño, la intensidad o la importancia. Patito, muchachico, chiquillo, pequeñín." },
+        { "id": "p3-06", "vista": { "tipo": "lineas", "lineas": ["flac⟦ucho⟧ · papel⟦ajo⟧ · bast⟦orro⟧ · tip⟦arraco⟧"], "nota": "Despectivos: desdén y falta de estima." }, "texto": "Y los despectivos sirven para mostrar desdén, falta de estima por algo. Flacucho, papelajo, bastorro, tiparraco." },
+        { "id": "p3-07", "vista": { "tipo": "palabra", "trozos": [["gat", "L"], ["it", "D"], ["o", "F"], ["s", "F"]], "marca": [1], "nombres": [0, 1, 2, 3] }, "texto": "Ahora ya puedes ponerle nombre a cada trozo de gatitos. Gat, el lexema. It, un diminutivo, que es un morfema derivativo apreciativo. Y o y s, morfemas flexivos de género y de número." }
+      ]
+    },
+    {
+      "id": "p4", "titulo": "Simples, derivadas y compuestas",
+      "escenas": [
+        { "id": "p4-01", "vista": { "tipo": "formas", "hasta": 1, "marca": 0 }, "texto": "Según su forma, las palabras pueden ser simples, derivadas o compuestas. Una palabra simple, o primitiva, es un lexema solo, con su morfema flexivo si lo lleva: árbol, ramas, hojas. Tú lo tienes apuntado así: lex más eme efe." },
+        { "id": "p4-02", "vista": { "tipo": "formas", "hasta": 2, "marca": 1 }, "texto": "Una palabra derivada lleva, además, un morfema derivativo: arboleda, ramaje, frutería. Lex más eme de, y eme efe si lo tiene." },
+        { "id": "p4-03", "vista": { "tipo": "formas", "hasta": 3, "marca": 2 }, "texto": "Y una palabra compuesta junta dos lexemas: media y noche, boca y calle, saca y corchos, bien y estar. Lex más lex, y eme efe si lo tiene." },
+        { "id": "p4-04", "vista": { "tipo": "culto", "palabra": "biologia" }, "texto": "Muchas palabras se han formado juntando lexemas tomados del griego o del latín: son los compuestos cultos, muy habituales en las palabras de ciencias. Biología: bio, del griego, significa vida, y logía, ciencia. La biología es la ciencia que trata de los seres vivos." },
+        { "id": "p4-05", "vista": { "tipo": "culto", "palabra": "apicultura" }, "texto": "Apicultura: apicula, del latín, significa abeja, y cultura, cuidado o cría. La apicultura es el arte de criar abejas para aprovechar sus productos." },
+        { "id": "p4-06", "vista": { "tipo": "raices" }, "texto": "Tu libro trae una lista de raíces que conviene saberse. Del griego: biblio, libro; bio, vida; cracia, como en democracia, gobierno; demo, pueblo; eco, casa; grafo, escritura; itis, inflamación; y logía, ciencia. Del latín: cida, que mata, y fero, que lleva o contiene." },
+        { "id": "p4-07", "vista": { "tipo": "familia" }, "texto": "Y por último, la familia léxica: el conjunto de palabras que comparten el mismo lexema. Con flor: florero, florista, floral, florecer. Ojo, lo que cuenta es el lexema, no que se parezcan: pantalón empieza por pan, pero no es de la familia de pan." }
+      ]
+    }
+  ]
+}

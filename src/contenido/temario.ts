@@ -24,8 +24,13 @@ export const TEMARIO: Asignatura[] = [
     ],
   },
   {
-    // Los temas se añaden según los vaya dando en clase.
+    // Recuperación de la 1.ª evaluación (medida de refuerzo): Lengua 1 y 2 y Literatura 1 y 2 de su libro (Radix).
     id: 'lengua', nombre: 'Lengua',
-    modulos: [],
+    modulos: [
+      { id: 'palabra', titulo: 'La palabra', texto: 'Lexema y morfemas, simples, derivadas y compuestas, familia léxica y compuestos cultos.', listo: true },
+      { id: 'comunicacion', titulo: 'La comunicación y las lenguas de España', texto: '', listo: false },
+      { id: 'literatura', titulo: 'Qué es la literatura: verso, géneros y figuras', texto: '', listo: false },
+      { id: 'narracion', titulo: 'La narración', texto: '', listo: false },
+    ],
   },
 ]

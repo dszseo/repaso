@@ -228,3 +228,43 @@ button.enlace:hover { color: var(--acento); }
 .exp-campo .campo { font-size: 1rem; padding: 0 4px; width: 2.6em; }
 @media (max-width: 600px) { .linea-nat { font-size: 1.35rem; white-space: normal; } }
 .mas-menos { font-size: 1.3rem; padding: 2px 12px; font-weight: 700; }
+
+/* lengua: la palabra */
+.trozos, .nombrar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.trozo-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.trozo { font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 2rem; padding: 4px 14px; border-radius: 10px; border: 2px solid #c9d1d0; background: var(--papel); }
+.trozo.lex { background: #f6d2c2; border-color: #e3a98f; }
+.trozo.morf { background: #cdd8f3; border-color: #9fb4e6; }
+.trozo.mal-trozo { border-color: var(--mal); }
+.trozo-nombre { font-size: .95rem; color: var(--suave); min-height: 1.2em; }
+.nombrar select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid #c9d1d0; background: var(--papel); }
+.corta { display: flex; align-items: stretch; justify-content: center; flex-wrap: wrap; margin: 18px 0; font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 2.4rem; }
+.corta .letra { padding: 4px 2px; }
+.corta .hueco { width: 22px; padding: 0; border: none; background: transparent; border-radius: 6px; position: relative; }
+.corta .hueco::after { content: ''; position: absolute; left: 50%; top: 12%; bottom: 12%; border-left: 2px dashed #c9d1d0; }
+.corta .hueco:hover { background: var(--acento-claro); }
+.corta .hueco.cortado::after { border-left: 4px solid var(--mal); top: 0; bottom: 0; }
+.ejercicio-pal .enunciado-pal { font-size: 1.1rem; margin-bottom: 14px; }
+.palabra-grande { font-size: 2.2rem; margin: 6px 0 4px; }
+.opciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.opcion { text-align: left; }
+.opcion.acierto { background: #e5f3ea; border-color: var(--bien); color: var(--bien); opacity: 1; }
+.opcion.descartada { text-decoration: line-through; }
+.definicion { margin: 8px 0; padding: 14px 18px; background: var(--papel); border-left: 4px solid var(--acento); border-radius: 8px; font-size: 1.1rem; }
+.linea-pal { font-size: 1.7rem; }
+.formas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.forma { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 12px; text-align: center; }
+.forma.marcada { border-color: #d4a800; }
+.forma-titulo { font-weight: 700; margin-bottom: 6px; }
+.forma-formula { font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 1.2rem; margin-bottom: 8px; display: inline-block; padding: 0 4px; }
+.forma-ej { color: var(--suave); }
+.culto { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.culto-partes { display: flex; gap: 18px; align-items: center; }
+.culto-partes > div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.raices { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.raices-tabla { width: auto; min-width: 260px; }
+.familia { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.familia-lista { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.corta { flex-wrap: nowrap; overflow-x: auto; }
+.nombrar select { max-width: 200px; }
+@media (max-width: 640px) { .formas { grid-template-columns: 1fr; } .corta { font-size: 1.45rem; justify-content: flex-start; } .corta .hueco { width: 14px; } .corta .letra { padding: 4px 1px; } .trozo { font-size: 1.5rem; padding: 3px 10px; } }
