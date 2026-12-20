@@ -1,0 +1,565 @@
+{
+ "voz": "Despina",
+ "estilo": "Como una profesora paciente que explica la lección a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Cuando cuenta sílabas, las pronuncia despacio y separadas. Cuando lee un verso, lo dice con naturalidad, sin cantarlo. Acento castellano peninsular: distingue la c y la z de la s, nada de seseo, entonación española",
+ "ejemplos": [
+  {
+   "id": "l1",
+   "titulo": "Qué es la literatura",
+   "escenas": [
+    {
+     "id": "l1-01",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "1",
+        "El conjunto de obras literarias."
+       ],
+       [
+        "2",
+        "Un acto de comunicación."
+       ],
+       [
+        "3",
+        "Una forma de expresión elaborada que se aparta del lenguaje común, por ejemplo, usando el verso."
+       ],
+       [
+        "4",
+        "Un tipo de texto que pretende crear belleza y sorprender al lector por la extrañeza de su forma, usando figuras literarias."
+       ]
+      ],
+      "titulo": "¿Qué es la literatura?"
+     },
+     "texto": "Tu libro dice que la literatura es cuatro cosas. El conjunto de las obras literarias. Un acto de comunicación. Una forma de expresión elaborada, que se aparta del lenguaje común, por ejemplo, usando el verso. Y un tipo de texto que pretende crear belleza y sorprender al lector por la extrañeza de su forma, usando figuras literarias."
+    },
+    {
+     "id": "l1-02",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Oral",
+        "En los orígenes, las obras se recitaban o se cantaban."
+       ],
+       [
+        "",
+        "Obras anónimas, transmitidas por bardos y juglares."
+       ],
+       [
+        "",
+        "Tradicionales, con variantes; siglos más tarde las recogieron los copistas."
+       ],
+       [
+        "",
+        "En verso y con figuras literarias, como las repeticiones."
+       ]
+      ],
+      "marca": [
+       0
+      ],
+      "titulo": "¿Cuál es el canal de transmisión?"
+     },
+     "texto": "¿Cómo llegan las obras al público? En los orígenes, de forma oral: se recitaban o se cantaban. Eran anónimas y las transmitían los bardos y los juglares. Como pasaban de boca en boca, tenían variantes, y siglos más tarde las recogieron los copistas. Iban en verso y con figuras literarias, como las repeticiones."
+    },
+    {
+     "id": "l1-03",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Escrito",
+        "Desde el 3500 a. C.: en barro, papiro y pergamino."
+       ],
+       [
+        "",
+        "Desde el siglo XV, con la imprenta: de forma impresa y masiva, en libros."
+       ],
+       [
+        "",
+        "Autor individual, lengua culta y elaborada, sin variantes."
+       ]
+      ],
+      "marca": [
+       0
+      ],
+      "titulo": "¿Cuál es el canal de transmisión?"
+     },
+     "texto": "Desde el año tres mil quinientos antes de Cristo, las obras también se transmiten por escrito: en barro, en papiro, en pergamino… y desde el siglo quince, con la imprenta, de forma impresa y masiva, en libros. Las obras escritas tienen un autor individual, usan una lengua culta y elaborada, y no tienen variantes."
+    },
+    {
+     "id": "l1-04",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Prosa",
+        "Discurso lineal del habla espontánea. Ocupa todo el renglón."
+       ],
+       [
+        "Verso",
+        "Conjunto de palabras organizadas con efecto rítmico: medida, rima y acentos. No ocupa todo el renglón."
+       ]
+      ],
+      "titulo": "¿Cuál es la forma del mensaje?"
+     },
+     "texto": "El mensaje puede ir en prosa o en verso. La prosa es el discurso lineal del habla espontánea, y ocupa todo el renglón. El verso es un conjunto de palabras organizadas con efecto rítmico: medida, rima y acentos. Y no ocupa todo el renglón."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "titulo": "Cómo se miden los versos",
+   "escenas": [
+    {
+     "id": "l2-01",
+     "vista": {
+      "tipo": "verso",
+      "texto": "Verde que te quiero verde",
+      "muestra": "silabas",
+      "autor": "Federico García Lorca"
+     },
+     "texto": "Para medir un verso, contamos sus sílabas. Verde que te quiero verde, de Lorca: ver, de, que, te, quie, ro, ver, de. Ocho sílabas."
+    },
+    {
+     "id": "l2-02",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Aguda",
+        "+1"
+       ],
+       [
+        "Llana",
+        "igual"
+       ],
+       [
+        "Esdrújula",
+        "−1"
+       ]
+      ],
+      "titulo": "Regla general (obligatoria): mira la última palabra"
+     },
+     "texto": "Después se aplica la regla general, que es obligatoria. Se mira la última palabra del verso. Si es llana, se queda igual. Si es aguda, se suma una sílaba. Y si es esdrújula, se resta una. Verde es llana, así que el verso tiene ocho sílabas."
+    },
+    {
+     "id": "l2-03",
+     "vista": {
+      "tipo": "verso",
+      "texto": "un velero bergantín",
+      "muestra": "regla",
+      "autor": "José de Espronceda"
+     },
+     "texto": "Un velero bergantín, de Espronceda. Un, ve, le, ro, ber, gan, tín: siete sílabas. Pero bergantín es aguda, así que sumamos una: ocho."
+    },
+    {
+     "id": "l2-04",
+     "vista": {
+      "tipo": "verso",
+      "texto": "la luz de los relámpagos",
+      "muestra": "regla"
+     },
+     "texto": "Y al revés: la luz de los relámpagos. Contamos sílaba a sílaba: la, luz, de, los, re, lám, pa, gos. Ocho. Relámpagos es esdrújula: restamos una, y quedan siete."
+    },
+    {
+     "id": "l2-05",
+     "vista": {
+      "tipo": "verso",
+      "texto": "viento en popa a toda vela",
+      "muestra": "sinalefa",
+      "autor": "José de Espronceda"
+     },
+     "texto": "Además de la regla, hay licencias, que son optativas. La más importante es la sinalefa: la vocal final de una palabra se une en una sola sílaba con la vocal inicial de la siguiente. Viento en popa a toda vela: to y en se cuentan juntas, y pa y a también. Ocho sílabas."
+    },
+    {
+     "id": "l2-06",
+     "vista": {
+      "tipo": "verso",
+      "texto": "se hace camino al andar",
+      "muestra": "regla",
+      "autor": "Antonio Machado"
+     },
+     "texto": "La hache no suena, así que no impide la sinalefa. Se hace camino al andar, de Machado: se y ha van juntas, y no y al, también. Quedan siete, y andar es aguda: ocho. En los ejercicios, haz siempre la sinalefa cuando una palabra acabe en vocal y la siguiente empiece por vocal o por hache."
+    },
+    {
+     "id": "l2-07",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Sinalefa",
+        "vocal final + vocal inicial de la siguiente, en 1 sílaba: te‿has ido"
+       ],
+       [
+        "Sinéresis",
+        "un hiato se une en 1 sílaba: tra-en → traen"
+       ],
+       [
+        "Diéresis",
+        "un diptongo se separa en 2 sílabas: rui-do → ru-i-do"
+       ]
+      ],
+      "marca": [
+       1,
+       2
+      ],
+      "titulo": "Licencias (optativas)"
+     },
+     "texto": "Las otras dos licencias son la sinéresis y la diéresis. La sinéresis une en una sílaba dos vocales que forman un hiato: traen se cuenta como una sola sílaba, y no como dos, tra, en. Y la diéresis hace lo contrario: separa un diptongo en dos sílabas: ruido se cuenta como tres, ru, i, do, y no como dos."
+    },
+    {
+     "id": "l2-08",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Arte menor (a)",
+        "bisílabo 2 · trisílabo 3 · tetrasílabo 4 · pentasílabo 5 · hexasílabo 6 · heptasílabo 7 · octosílabo 8"
+       ],
+       [
+        "Arte mayor (A)",
+        "eneasílabo 9 · decasílabo 10 · endecasílabo 11 · dodecasílabo 12 · alejandrino 14"
+       ]
+      ],
+      "titulo": "Según el número de sílabas"
+     },
+     "texto": "Según el número de sílabas, los versos de hasta ocho son de arte menor y se marcan con letra minúscula: bisílabo, trisílabo, tetrasílabo, pentasílabo, hexasílabo, heptasílabo y octosílabo. Los de nueve o más son de arte mayor y se marcan con mayúscula: eneasílabo, decasílabo, endecasílabo, dodecasílabo, y el alejandrino, que tiene catorce."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "titulo": "La rima y las estrofas",
+   "escenas": [
+    {
+     "id": "l3-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "r⟦osa⟧ · l⟦osa⟧ → consonante",
+       "r⟦o⟧s⟦a⟧ · b⟦o⟧ls⟦a⟧ → asonante"
+      ]
+     },
+     "texto": "La rima es la coincidencia, parcial o total, de sonidos a partir de la última vocal acentuada. Si coinciden las vocales y las consonantes, es consonante: rosa, losa. Si solo coinciden las vocales, es asonante: rosa, bolsa."
+    },
+    {
+     "id": "l3-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "r⟦osa⟧ · ros⟦al⟧ → no riman"
+      ],
+      "nota": "Desde la última vocal ACENTUADA"
+     },
+     "texto": "Ojo, se cuenta desde la última vocal acentuada. Rosa y rosal no riman: en rosa, la acentuada es la o, y queda osa; en rosal, es la a, y queda al. Los versos que no riman con ninguno se llaman versos sueltos."
+    },
+    {
+     "id": "l3-03",
+     "vista": {
+      "tipo": "estrofa",
+      "id": "redondilla",
+      "letras": true
+     },
+     "texto": "Para dar el esquema de una estrofa, se pone a cada verso su número de sílabas y una letra, la misma para los que riman entre sí, en minúscula si es de arte menor y en mayúscula si es de arte mayor. Los que no riman llevan una raya. Esta redondilla de Sor Juana Inés de la Cruz es: ocho a, ocho be, ocho be, ocho a."
+    },
+    {
+     "id": "l3-04",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Pareado",
+        "AA / aa"
+       ],
+       [
+        "Terceto",
+        "A–A (arte mayor)"
+       ],
+       [
+        "Soleá",
+        "a–a (arte menor)"
+       ]
+      ],
+      "titulo": "Estrofa: dos o más versos con forma fija"
+     },
+     "texto": "Una estrofa es un conjunto de dos o más versos con forma fija. De dos versos, el pareado: los dos riman. De tres, el terceto, de arte mayor, y la soleá, de arte menor: en los dos riman el primero y el tercero."
+    },
+    {
+     "id": "l3-05",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Cuarteto",
+        "ABBA"
+       ],
+       [
+        "Redondilla",
+        "abba"
+       ],
+       [
+        "Serventesio",
+        "ABAB"
+       ],
+       [
+        "Cuarteta",
+        "abab"
+       ],
+       [
+        "Copla",
+        "–a–a"
+       ]
+      ],
+      "titulo": "Estrofas de cuatro versos"
+     },
+     "texto": "De cuatro versos hay cinco, y se parecen mucho. Cuarteto, A, be, be, A, y redondilla, a, be, be, a: riman igual, pero el cuarteto es de arte mayor y la redondilla de arte menor. Lo mismo pasa con el serventesio, de arte mayor, y la cuarteta, de arte menor, con la rima cruzada. Y en la copla solo riman el segundo y el cuarto."
+    },
+    {
+     "id": "l3-06",
+     "vista": {
+      "tipo": "estrofa",
+      "id": "romance",
+      "letras": true
+     },
+     "texto": "Por último, dos poemas. El soneto es un poema estrófico: dos cuartetos y dos tercetos. Y el romance es un poema no estrófico, una serie de versos octosílabos, sin un número fijo, con rima en los pares. Como el Romance sonámbulo de Lorca: ramas rima con montaña."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "titulo": "Los géneros",
+   "escenas": [
+    {
+     "id": "l4-01",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Lírica",
+        "1.ª persona: expresión de los sentimientos del poeta."
+       ],
+       [
+        "Canción",
+        "tema amoroso"
+       ],
+       [
+        "Elegía",
+        "tema funerario"
+       ],
+       [
+        "Oda",
+        "alabanza"
+       ]
+      ],
+      "marca": [
+       0
+      ]
+     },
+     "texto": "Las obras literarias se clasifican por géneros y subgéneros. La lírica está en primera persona: expresa los sentimientos del poeta. Sus subgéneros son la canción, de tema amoroso; la elegía, de tema funerario; y la oda, que es una alabanza."
+    },
+    {
+     "id": "l4-02",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Épica (narrativa)",
+        "Lo que les sucede a unos personajes en un tiempo y un lugar, contado por un narrador."
+       ],
+       [
+        "Mito",
+        "dioses; explica el origen del mundo y de los pueblos"
+       ],
+       [
+        "Epopeya",
+        "hazañas de héroes no históricos: Aquiles, Ulises"
+       ],
+       [
+        "Leyenda",
+        "hechos reales mezclados con elementos ficticios o fantásticos"
+       ],
+       [
+        "Cantar de gesta",
+        "hazaña de héroes medievales: el Cid"
+       ],
+       [
+        "Cuento tradicional",
+        "breve, con un final sorprendente y didáctico"
+       ]
+      ],
+      "marca": [
+       0
+      ],
+      "titulo": "Relatos orales"
+     },
+     "texto": "La épica, o narrativa, es el relato de lo que les sucede a unos personajes en un tiempo y un lugar determinados, contado por un narrador. Los relatos orales son el mito, protagonizado por dioses, que explica el origen del mundo y de los pueblos; la epopeya, con hazañas de héroes no históricos, como Aquiles o Ulises; la leyenda, que mezcla hechos reales con elementos ficticios o fantásticos; el cantar de gesta, con la hazaña de un héroe medieval, como el Cid; y el cuento tradicional, un relato breve con un final sorprendente y didáctico."
+    },
+    {
+     "id": "l4-03",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Novela",
+        "relato extenso con personajes complejos"
+       ],
+       [
+        "Cuento moderno",
+        "relato escrito por un autor"
+       ]
+      ],
+      "titulo": "Relatos escritos"
+     },
+     "texto": "Y los relatos escritos son la novela, un relato extenso con personajes complejos, y el cuento moderno."
+    },
+    {
+     "id": "l4-04",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Dramática (teatro)",
+        "Diálogo directo entre personajes, sin narrador."
+       ],
+       [
+        "Tragedia",
+        "conmover: reyes y nobles, víctimas de sus pasiones y de un destino fatal"
+       ],
+       [
+        "Comedia",
+        "hacer reír y corregir, mostrando los defectos y vicios humanos"
+       ],
+       [
+        "Drama",
+        "mezcla de tragedia y comedia"
+       ]
+      ],
+      "marca": [
+       0
+      ]
+     },
+     "texto": "La dramática, el teatro, es diálogo directo entre personajes, sin narrador. La tragedia busca conmover al público, para que controle sus instintos, mostrando a reyes y nobles víctimas de sus pasiones y de un destino fatal. La comedia quiere hacer reír al público y corregirlo, mostrando los defectos y vicios humanos más comunes. Y el drama mezcla tragedia y comedia."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "titulo": "Las figuras literarias",
+   "escenas": [
+    {
+     "id": "l5-01",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Aliteración",
+        "repetición de sonidos: Tres tristes tigres"
+       ],
+       [
+        "Onomatopeya",
+        "imitación de sonidos: El tic-tac del reloj"
+       ],
+       [
+        "Anáfora",
+        "repetición al comienzo de cada verso o frase: Por ti la tarde, / por ti la luna"
+       ]
+      ],
+      "titulo": "1. De repetición y acumulación"
+     },
+     "texto": "Las figuras literarias son de tres grupos. El primero, de repetición y acumulación. La aliteración repite sonidos: tres tristes tigres. La onomatopeya imita sonidos: el tic tac del reloj. Y la anáfora repite una palabra al comienzo de cada verso o de cada frase: por ti la tarde, por ti la luna."
+    },
+    {
+     "id": "l5-02",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Paralelismo",
+        "se repite la misma estructura: Unos van a la escuela, otros van al trabajo"
+       ],
+       [
+        "Polisíndeton",
+        "repetición de conjunciones (y, ni, o): Ni come, ni bebe, ni duerme"
+       ],
+       [
+        "Enumeración",
+        "relación de elementos: Pan, leche, huevos y café"
+       ]
+      ],
+      "titulo": "1. De repetición y acumulación"
+     },
+     "texto": "El paralelismo repite la misma estructura en grupos de palabras: unos van a la escuela, otros van al trabajo. El polisíndeton repite las conjunciones y, ni, o: ni come, ni bebe, ni duerme. Y la enumeración es una relación de elementos: pan, leche, huevos y café."
+    },
+    {
+     "id": "l5-03",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Antítesis",
+        "palabras de significado opuesto: Subir o bajar"
+       ],
+       [
+        "Hipérbole",
+        "exageración: Esperé siglos"
+       ],
+       [
+        "Personificación",
+        "cualidades humanas en objetos y animales: El viento susurra"
+       ],
+       [
+        "Hipérbaton",
+        "se altera el orden lógico de las palabras: Miedo me das"
+       ]
+      ],
+      "titulo": "2. Juegos con la lógica"
+     },
+     "texto": "El segundo grupo son los juegos con la lógica. La antítesis junta palabras con significados opuestos: subir o bajar. La hipérbole es una exageración: esperé siglos. La personificación da cualidades humanas a objetos y animales: el viento susurra. Y el hipérbaton altera el orden lógico y gramatical de las palabras: miedo me das, en vez de me das miedo."
+    },
+    {
+     "id": "l5-04",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Comparación",
+        "A es como B: Tus dientes son como perlas"
+       ],
+       [
+        "Metáfora",
+        "R = I: Tus dientes son perlas"
+       ]
+      ],
+      "titulo": "3. Tropos"
+     },
+     "texto": "El tercer grupo son los tropos, que dan a las cosas nombres imaginarios. En la comparación, un objeto real se parece a otro imaginario, y se dice con ser o parecer y con como o cual: tus dientes son como perlas. En la metáfora desaparece el como: el objeto real se identifica con el imaginario: tus dientes son perlas."
+    },
+    {
+     "id": "l5-05",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "Metonimia",
+        "nombrar una cosa con el nombre de otra cercana a ella"
+       ],
+       [
+        "",
+        "He visto un Goya (= un cuadro de Goya)"
+       ],
+       [
+        "",
+        "Respeta mis canas (= mi vejez)"
+       ]
+      ],
+      "marca": [
+       0
+      ],
+      "titulo": "3. Tropos"
+     },
+     "texto": "Y la metonimia nombra una cosa con el nombre de otra con la que tiene relación de cercanía, o de efecto y causa. He visto un Goya: un cuadro de Goya. Respeta mis canas: respeta mi vejez."
+    }
+   ]
+  }
+ ]
+}

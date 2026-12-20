@@ -29,7 +29,7 @@ export const TEMARIO: Asignatura[] = [
     modulos: [
       { id: 'palabra', titulo: 'La palabra', texto: 'Lexema y morfemas, simples, derivadas y compuestas, familia léxica y compuestos cultos.', listo: true },
       { id: 'comunicacion', titulo: 'La comunicación y las lenguas de España', texto: '', listo: false },
-      { id: 'literatura', titulo: 'Qué es la literatura: verso, géneros y figuras', texto: '', listo: false },
+      { id: 'literatura', titulo: 'Qué es la literatura', texto: 'Medir versos, rima y estrofas, géneros y subgéneros y figuras literarias.', listo: true },
       { id: 'narracion', titulo: 'La narración', texto: '', listo: false },
     ],
   },
