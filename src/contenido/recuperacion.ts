@@ -42,8 +42,24 @@ export const SEMANAS: Semana[] = [
       { fecha: '2027-01-06', texto: 'Sin ayudas, como en el examen', ruta: 'mates/enteros/sin-ayuda' },
     ],
   },
-  { desde: '2027-01-07', hasta: '2027-01-10', tema: 'Fracciones: común denominador, operaciones y problemas', ruta: 'mates/fracciones', listo: false },
-  { desde: '2027-01-11', hasta: '2027-01-14', tema: 'Todo mezclado, lo que más falla y simulacro de examen', ruta: 'mates/recuperacion', listo: false },
+  {
+    desde: '2027-01-07', hasta: '2027-01-10', tema: 'Fracciones: común denominador, operaciones y problemas', ruta: 'mates/fracciones', listo: true,
+    dias: [
+      { fecha: '2027-01-07', texto: 'Ver la explicación y sumar y restar fracciones', ruta: 'mates/fracciones/explicacion' },
+      { fecha: '2027-01-08', texto: 'Multiplicar y dividir (en cruz) y luego sumar y restar otra vez', ruta: 'mates/fracciones/productos' },
+      { fecha: '2027-01-09', texto: 'Operaciones combinadas paso a paso y las de tu hoja', ruta: 'mates/fracciones/paso-a-paso' },
+      { fecha: '2027-01-10', texto: 'Problemas y, si te da tiempo, las de tu hoja', ruta: 'mates/fracciones/problemas' },
+    ],
+  },
+  {
+    desde: '2027-01-11', hasta: '2027-01-14', tema: 'Todo mezclado, lo que más falla y simulacro de examen', ruta: 'mates/final', listo: true,
+    dias: [
+      { fecha: '2027-01-11', texto: 'Lo que más te falla', ruta: 'mates/final/falla' },
+      { fecha: '2027-01-12', texto: 'Todo mezclado', ruta: 'mates/final/mezcla' },
+      { fecha: '2027-01-13', texto: 'Simulacro de examen', ruta: 'mates/final/simulacro' },
+      { fecha: '2027-01-14', texto: 'Lo que más te falla, con lo del simulacro', ruta: 'mates/final/falla' },
+    ],
+  },
 ]
 
 export const hoyISO = () => {

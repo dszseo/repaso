@@ -9,6 +9,8 @@ import { Mecanografia } from './pantallas/Mecanografia'
 import { Mcm } from './pantallas/Mcm'
 import { Naturales } from './pantallas/Naturales'
 import { Enteros } from './pantallas/Enteros'
+import { Fracciones } from './pantallas/Fracciones'
+import { RepasoFinal } from './pantallas/RepasoFinal'
 import { Recuperacion } from './pantallas/Recuperacion'
 import { Notas } from './pantallas/Notas'
 import { Palabra } from './pantallas/Palabra'
@@ -148,6 +150,8 @@ export function App() {
   else if (r[0] === 'mates' && r[1] === 'mcm') cuerpo = <Mcm sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'naturales') cuerpo = <Naturales sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'enteros') cuerpo = <Enteros sub={r[2]} />
+  else if (r[0] === 'mates' && r[1] === 'fracciones') cuerpo = <Fracciones sub={r[2]} />
+  else if (r[0] === 'mates' && r[1] === 'final') cuerpo = <RepasoFinal sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'recuperacion') cuerpo = <Recuperacion />
   else if (r[0] === 'lengua' && r[1] === 'palabra') cuerpo = <Palabra sub={r[2]} />
   else if (r[0] === 'lengua' && r[1] === 'literatura') cuerpo = <Literatura sub={r[2]} />

@@ -8,6 +8,7 @@ import type { TipoPalabra } from './palabras'
 import type { TipoLit } from './versos'
 import type { TipoCom } from './comunicacion'
 import type { TipoNar } from './narracion'
+import type { TipoFr } from './fracciones'
 
 export interface Evento {
   /** único entre los dos portátiles: dispositivo-hora-módulo-problema-tipo */
@@ -16,7 +17,7 @@ export interface Evento {
   modulo: string
   problema: string
   /** fallo (tipo) o «bien» al acabar un problema */
-  tipo: Tipo | TipoMcm | TipoNat | TipoPalabra | TipoLit | TipoCom | TipoNar | 'bien' | 'hecho' | 'dejado' | 'nota'
+  tipo: Tipo | TipoMcm | TipoNat | TipoPalabra | TipoLit | TipoCom | TipoNar | TipoFr | 'bien' | 'hecho' | 'dejado' | 'nota'
   /** fallos en ese problema (solo en «hecho») */
   fallos?: number
   /** detalle propio de cada módulo (mecanografía: tiempo, pulsaciones, letras falladas…) */

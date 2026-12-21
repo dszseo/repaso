@@ -10,7 +10,7 @@ import { COMBINADAS, MISMA_BASE, POTENCIAS, PROBLEMAS_NAT, RAICES, type ItemPot,
 import {
   type Fallo, type Nodo, type TipoNat, aplica, aplicaSignos, busca, esSignos, signoQueQueda, compruebaCuenta, idsDe, lee, posibles, resuelve, resultadoDe, sePuede, sup, texto, trozos,
 } from '../lib/combinadas'
-import { apunta, leeRegistro } from '../lib/registro'
+import { type Evento, apunta, leeRegistro } from '../lib/registro'
 
 export const MODULO_NAT = 'naturales'
 type Msg = { clase: 'mal' | 'bien' | 'nota'; texto: string } | null
@@ -140,7 +140,7 @@ export function useFallos(id: string, modulo = MODULO_NAT) {
   const [fallos, setFallos] = useState(0)
   const [intentos, setIntentos] = useState(0)
   const [msg, setMsg] = useState<Msg>(null)
-  const falla = (f: Fallo, revela: () => void, revelado: string) => {
+  const falla = (f: { tipo: Evento['tipo']; texto: string }, revela: () => void, revelado: string) => {
     apunta({ modulo, problema: id, tipo: f.tipo })
     setFallos((k) => k + 1)
     if (intentos >= 1) { setMsg({ clase: 'mal', texto: `${f.texto} ${revelado}`.trim() }); setIntentos(0); revela() }

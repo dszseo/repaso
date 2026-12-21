@@ -7,7 +7,7 @@
 
 export type Op = '+' | '−' | '·' | ':'
 export type Nodo =
-  | { k: 'num'; v: number; id: number; mas?: boolean } // mas: escrito «(+8)»
+  | { k: 'num'; v: number; id: number; mas?: boolean; d?: number; dneg?: boolean } // mas: escrito «(+8)»; d: denominador (fracciones, v es el numerador); dneg: escrito «8/−5»
   | { k: 'op'; op: Op; a: Nodo; b: Nodo; id: number }
   | { k: 'pot'; base: Nodo; exp: number; id: number }
   | { k: 'raiz'; a: Nodo; id: number }
@@ -15,6 +15,7 @@ export type Nodo =
 
 let contador = 0
 const nuevo = () => ++contador
+export const nuevoId = nuevo
 
 // ---------- leer ----------
 /** Lee «3·40−120:3−(30+20)», con ^ para los exponentes (2^3) y √ para las raíces.
@@ -281,7 +282,7 @@ export function aplica(raiz: Nodo, id: number, v: number): { arbol: Nodo; nuevoI
 export function aplicaSignos(raiz: Nodo, id: number): { arbol: Nodo; nuevoId: number } {
   const nid = nuevo()
   const r = (n: Nodo): Nodo => {
-    if (n.id === id && n.k === 'op') return { ...n, op: signoQueQueda(n), b: { k: 'num', v: Math.abs((n.b as { v: number }).v), id: nid } }
+    if (n.id === id && n.k === 'op') return { ...n, op: signoQueQueda(n), b: { k: 'num', v: Math.abs((n.b as { v: number }).v), d: (n.b as { d?: number }).d, id: nid } }
     if (n.k === 'num') return n
     if (n.k === 'op') return { ...n, a: r(n.a), b: r(n.b) }
     if (n.k === 'pot') return { ...n, base: r(n.base) }
@@ -299,6 +300,10 @@ export interface Trozo { t: string; id?: number; sup?: boolean; op?: boolean }
 /** «inicio»: lo primero de la expresión o de un paréntesis; ahí un negativo va sin paréntesis (−4 − 3·5). */
 export function trozos(n: Nodo, inicio = true): Trozo[] {
   if (n.k === 'num') {
+    if (n.d && n.d !== 1) {
+      const t = n.dneg ? `${-n.v}/−${n.d}` : `${n.v < 0 ? '−' : n.mas ? '+' : ''}${Math.abs(n.v)}/${n.d}`
+      return [{ t: (n.v < 0 && !inicio) || n.mas || n.dneg ? `(${t})` : t, id: n.id }]
+    }
     if (n.v < 0) return [{ t: inicio ? `−${-n.v}` : `(−${-n.v})`, id: n.id }]
     return [{ t: n.mas ? `(+${n.v})` : String(n.v), id: n.id }]
   }

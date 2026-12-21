@@ -1,0 +1,437 @@
+{
+ "voz": "Despina",
+ "estilo": "Como una profesora paciente que explica una cuenta a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Acento castellano peninsular: distingue la c y la z de la s, nada de seseo, entonación española",
+ "ejemplos": [
+  {
+   "id": "fr1",
+   "titulo": "Qué es una fracción y simplificar",
+   "escenas": [
+    {
+     "id": "fr1-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦3⟧/⟦4⟧"
+      ],
+      "nota": "Arriba, el numerador. Abajo, el denominador."
+     },
+     "texto": "Vamos con las fracciones. Una fracción tiene dos números: arriba, el numerador, y abajo, el denominador. En tres cuartos, el cuatro dice en cuántas partes iguales partimos, y el tres, cuántas cogemos."
+    },
+    {
+     "id": "fr1-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "6/8",
+       "⟦6:2⟧/⟦8:2⟧ = □3/4"
+      ]
+     },
+     "texto": "Simplificar es dividir el numerador y el denominador entre el mismo número. Seis octavos: los dos se pueden dividir entre dos. Seis entre dos, tres; ocho entre dos, cuatro. Seis octavos es lo mismo que tres cuartos."
+    },
+    {
+     "id": "fr1-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "12/18",
+       "⟦12:6⟧/⟦18:6⟧ = □2/3"
+      ],
+      "nota": "Se simplifica hasta que ya no se pueda más: arriba y abajo, siempre entre el mismo número."
+     },
+     "texto": "Se simplifica hasta que ya no se pueda más. Doce dieciochoavos: los dos se pueden dividir entre seis. Queda dos tercios. Si lo haces en dos veces, primero entre dos y luego entre tres, también vale. Lo importante: arriba y abajo, siempre entre el mismo número."
+    },
+    {
+     "id": "fr1-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "3 = ⟦3⟧/⟦1⟧"
+      ]
+     },
+     "texto": "Y un número entero también es una fracción: su denominador es uno. Tres es lo mismo que tres partido por uno. Esto nos hará falta para sumar un entero y una fracción."
+    }
+   ]
+  },
+  {
+   "id": "fr2",
+   "titulo": "Sumar y restar: común denominador",
+   "escenas": [
+    {
+     "id": "fr2-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "2/⟦7⟧ + 2/⟦7⟧ = □4/7"
+      ],
+      "nota": "Mismo denominador: se suman los numeradores y el denominador se queda igual."
+     },
+     "texto": "Si las fracciones tienen el mismo denominador, es muy fácil: se suman los numeradores y el denominador se queda igual. Dos séptimos más dos séptimos, cuatro séptimos. Esta suma sale en tu hoja. Ojo: el siete no se suma."
+    },
+    {
+     "id": "fr2-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "4/⟦5⟧ − 4/⟦3⟧"
+      ]
+     },
+     "texto": "Si tienen distinto denominador, primero hay que ponerles el mismo. Este es de tu cuaderno: cuatro quintos menos cuatro tercios. Los denominadores son cinco y tres. Buscamos su mínimo común múltiplo, como en el tema del mcm."
+    },
+    {
+     "id": "fr2-03",
+     "vista": {
+      "tipo": "mcm",
+      "nums": [
+       5,
+       3
+      ],
+      "lineas": [
+       "4/5 − 4/3"
+      ],
+      "resultado": true
+     },
+     "texto": "Descomponemos con la raya. Cinco es primo, y tres también. Cogemos todos los factores con el mayor exponente: cinco por tres, quince. El mcm es quince, y ese será el nuevo denominador de las dos fracciones."
+    },
+    {
+     "id": "fr2-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "4/5 − 4/3",
+       "⟦12⟧/15 − 4/3"
+      ],
+      "cuentas": [
+       "15 : ⟦5⟧ = 3",
+       "3 · ⟦4⟧ = ⟦12⟧"
+      ]
+     },
+     "texto": "Ahora cambiamos cada fracción por otra con denominador quince. Se divide el mcm entre el denominador, y lo que sale se multiplica por el numerador. Quince entre cinco, tres. Y tres por cuatro, doce. Cuatro quintos es lo mismo que doce quinceavos."
+    },
+    {
+     "id": "fr2-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "4/5 − 4/3",
+       "12/15 − ⟦20⟧/15"
+      ],
+      "cuentas": [
+       "15 : ⟦3⟧ = 5",
+       "5 · ⟦4⟧ = ⟦20⟧"
+      ]
+     },
+     "texto": "Con la segunda, igual. Quince entre tres, cinco. Y cinco por cuatro, veinte. Cuatro tercios es lo mismo que veinte quinceavos."
+    },
+    {
+     "id": "fr2-06",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "4/5 = ⟦12⟧/15"
+      ],
+      "nota": "El numerador también se multiplica. Si solo cambias el denominador (4/5 → 4/15), la fracción ya no vale lo mismo."
+     },
+     "texto": "Muy importante: el numerador también se multiplica. Si escribimos cuatro quinceavos en vez de doce quinceavos, la fracción ya no vale lo mismo. El denominador lo hemos multiplicado por tres; el numerador también se multiplica por tres."
+    },
+    {
+     "id": "fr2-07",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "4/5 − 4/3",
+       "12/15 − 20/15",
+       "= □−8/15"
+      ],
+      "cuentas": [
+       "12 − 20 = −8"
+      ]
+     },
+     "texto": "Ya tienen el mismo denominador. Se restan los numeradores: doce menos veinte, menos ocho. El denominador se queda igual. Resultado: menos ocho quinceavos. Ocho y quince no se pueden dividir entre el mismo número, así que ya está simplificada."
+    },
+    {
+     "id": "fr2-08",
+     "vista": {
+      "tipo": "mcm",
+      "nums": [
+       10,
+       6
+      ],
+      "lineas": [
+       "3/10 + 1/6"
+      ],
+      "resultado": true
+     },
+     "texto": "Otro ejemplo: tres décimos más un sexto. Diez es dos por cinco, y seis es dos por tres. Cogemos todos los factores con el mayor exponente: dos, tres y cinco. Dos por tres por cinco, treinta."
+    },
+    {
+     "id": "fr2-09",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "3/10 + 1/6",
+       "⟦9⟧/30 + ⟦5⟧/30"
+      ],
+      "cuentas": [
+       "30 : 10 · 3 = 9",
+       "30 : 6 · 1 = 5"
+      ]
+     },
+     "texto": "Treinta entre diez, tres; por tres, nueve. Treinta entre seis, cinco; por uno, cinco. Nueve treintavos más cinco treintavos."
+    },
+    {
+     "id": "fr2-10",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "9/30 + 5/30 = 14/30",
+       "⟦14:2⟧/⟦30:2⟧ = □7/15"
+      ]
+     },
+     "texto": "Nueve más cinco, catorce: catorce treintavos. Y ahora se puede simplificar, porque catorce y treinta son pares. Entre dos, siete quinceavos."
+    },
+    {
+     "id": "fr2-11",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "7/⟦4⟧ + 2/⟦7⟧ − 1/⟦5⟧"
+      ],
+      "nota": "Con tres fracciones o más: el mcm de todos los denominadores a la vez."
+     },
+     "texto": "Si hay tres fracciones, como en tu hoja, se hace igual, pero con los tres denominadores a la vez. El mcm de cuatro, siete y cinco es ciento cuarenta, y se pasan las tres a ciento cuarenta."
+    },
+    {
+     "id": "fr2-12",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "3 + 5/9",
+       "⟦3⟧/⟦1⟧ + 5/9",
+       "⟦27⟧/9 + 5/9 = □32/9"
+      ],
+      "cuentas": [
+       "9 : 1 · 3 = 27"
+      ]
+     },
+     "texto": "Y si hay un número entero, como en tu hoja: tres más cinco novenos. El tres es tres partido por uno. El mcm de uno y nueve es nueve. Nueve entre uno, nueve; por tres, veintisiete. Veintisiete novenos más cinco novenos, treinta y dos novenos."
+    }
+   ]
+  },
+  {
+   "id": "fr3",
+   "titulo": "Multiplicar y dividir (en cruz)",
+   "escenas": [
+    {
+     "id": "fr3-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦3⟧/⟦4⟧ · ⟦2⟧/⟦5⟧",
+       "⟦3·2⟧/⟦4·5⟧ = 6/20"
+      ]
+     },
+     "texto": "Multiplicar es lo más fácil: numerador por numerador y denominador por denominador. Tres cuartos por dos quintos: tres por dos, seis, arriba; cuatro por cinco, veinte, abajo. Seis veinteavos."
+    },
+    {
+     "id": "fr3-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "3/4 · 2/5 = 6/20",
+       "⟦6:2⟧/⟦20:2⟧ = □3/10"
+      ],
+      "nota": "Para multiplicar y dividir NO hace falta común denominador: eso es solo para sumar y restar."
+     },
+     "texto": "Y se simplifica: seis y veinte, entre dos. Tres décimos. Para multiplicar no hace falta buscar el mismo denominador: eso solo se hace para sumar y restar."
+    },
+    {
+     "id": "fr3-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦2⟧/3 : 4/⟦5⟧",
+       "⟦2·5⟧/3·4"
+      ]
+     },
+     "texto": "Para dividir se multiplica en cruz. El numerador de la primera por el denominador de la segunda va arriba: dos por cinco, diez."
+    },
+    {
+     "id": "fr3-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "2/⟦3⟧ : ⟦4⟧/5",
+       "2·5/⟦3·4⟧ = 10/12"
+      ]
+     },
+     "texto": "Y el denominador de la primera por el numerador de la segunda va abajo: tres por cuatro, doce. Diez doceavos."
+    },
+    {
+     "id": "fr3-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "2/3 : 4/5 = 10/12",
+       "⟦10:2⟧/⟦12:2⟧ = □5/6"
+      ]
+     },
+     "texto": "Simplificamos entre dos: cinco sextos."
+    },
+    {
+     "id": "fr3-06",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "2 : 8/5",
+       "⟦2⟧/1 : 8/⟦5⟧",
+       "⟦2·5⟧/1·8 = 10/8 = □5/4"
+      ],
+      "nota": "Arriba va siempre el numerador de la PRIMERA. Si te sale 4/5, está dada la vuelta."
+     },
+     "texto": "Este es de tu cuaderno: dos entre ocho quintos. El dos es dos partido por uno. En cruz: dos por cinco, diez, arriba; uno por ocho, ocho, abajo. Diez octavos, que simplificado es cinco cuartos. Fíjate: arriba va siempre el numerador de la primera. Si te sale cuatro quintos, está dada la vuelta."
+    },
+    {
+     "id": "fr3-07",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "−2/3 · (8/−5) = □16/15"
+      ],
+      "nota": "Regla de los signos: − por − da +,  − por + da −. Al dividir, igual."
+     },
+     "texto": "Con signos, la regla de siempre: menos por menos, más. Menos dos tercios por ocho partido por menos cinco: las dos son negativas, así que el resultado es positivo. Dieciséis quinceavos. Esta es de tu hoja."
+    }
+   ]
+  },
+  {
+   "id": "fr4",
+   "titulo": "Operaciones combinadas",
+   "escenas": [
+    {
+     "id": "fr4-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "3/4 − 1/4 · ⟦(3/5 − 1/10)⟧"
+      ],
+      "orden": 0
+     },
+     "texto": "Con varias operaciones, el orden es el mismo de siempre: primero los paréntesis, luego multiplicaciones y divisiones, y al final sumas y restas. Esta es de tu cuaderno. Primero, el paréntesis."
+    },
+    {
+     "id": "fr4-02",
+     "vista": {
+      "tipo": "mcm",
+      "nums": [
+       5,
+       10
+      ],
+      "lineas": [
+       "3/5 − 1/10"
+      ],
+      "resultado": true
+     },
+     "texto": "Tres quintos menos un décimo. Cinco es primo; diez es dos por cinco. El mcm es dos por cinco, diez."
+    },
+    {
+     "id": "fr4-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "3/5 − 1/10",
+       "⟦6⟧/10 − 1/10 = 5/10 = □1/2"
+      ],
+      "cuentas": [
+       "10 : 5 · 3 = 6",
+       "10 : 10 · 1 = 1"
+      ]
+     },
+     "texto": "Diez entre cinco, dos; por tres, seis. El otro ya tiene denominador diez. Seis décimos menos un décimo, cinco décimos. Simplificando entre cinco, un medio."
+    },
+    {
+     "id": "fr4-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "3/4 − 1/4 · (3/5 − 1/10)",
+       "3/4 − ⟦1/4 · 1/2⟧ = 3/4 − ⟦1/8⟧"
+      ],
+      "orden": 2
+     },
+     "texto": "Reescribimos la línea con el un medio. Y ahora, ojo: antes que la resta va la multiplicación. Un cuarto por un medio: uno por uno, uno; cuatro por dos, ocho. Un octavo."
+    },
+    {
+     "id": "fr4-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "3/4 − 1/4 · (3/5 − 1/10)",
+       "3/4 − 1/4 · 1/2",
+       "3/4 − 1/8",
+       "6/8 − 1/8 = □5/8"
+      ],
+      "cuentas": [
+       "mcm (4, 8) = 8",
+       "8 : 4 · 3 = 6"
+      ],
+      "orden": 3
+     },
+     "texto": "Y al final, la resta. El mcm de cuatro y ocho es ocho. Ocho entre cuatro, dos; por tres, seis. Seis octavos menos un octavo, cinco octavos. Si restas antes de multiplicar, el resultado sale mal: por eso el orden es tan importante."
+    }
+   ]
+  },
+  {
+   "id": "fr5",
+   "titulo": "Problemas",
+   "escenas": [
+    {
+     "id": "fr5-01",
+     "vista": {
+      "tipo": "problema",
+      "p": "hoja-pf2",
+      "pasos": 0
+     },
+     "texto": "Ahora, un problema de tu hoja. Se ha volcado una caja con treinta docenas de huevos y se han roto tres octavos. ¿Cuántos huevos quedan? Lo hacemos con la tabla de siempre: datos, operación y solución."
+    },
+    {
+     "id": "fr5-02",
+     "vista": {
+      "tipo": "problema",
+      "p": "hoja-pf2",
+      "pasos": 1
+     },
+     "texto": "Primero, cuántos huevos hay: treinta docenas. Treinta por doce, trescientos sesenta huevos."
+    },
+    {
+     "id": "fr5-03",
+     "vista": {
+      "tipo": "problema",
+      "p": "hoja-pf2",
+      "pasos": 2
+     },
+     "texto": "Ahora, los rotos: tres octavos de trescientos sesenta. Para calcular la fracción de una cantidad, se divide entre el denominador y se multiplica por el numerador. Trescientos sesenta entre ocho, cuarenta y cinco; por tres, ciento treinta y cinco huevos rotos."
+    },
+    {
+     "id": "fr5-04",
+     "vista": {
+      "tipo": "problema",
+      "p": "hoja-pf2",
+      "pasos": 3,
+      "solucion": true
+     },
+     "texto": "Y los que quedan: trescientos sesenta menos ciento treinta y cinco, doscientos veinticinco. Solución: quedan doscientos veinticinco huevos. Vuelve a leer la pregunta: pregunta por los que quedan, no por los rotos."
+    },
+    {
+     "id": "fr5-05",
+     "vista": {
+      "tipo": "problema",
+      "p": "hoja-pf1",
+      "pasos": 1,
+      "solucion": true
+     },
+     "texto": "Otro de tu hoja: un metro y medio de tela roja y tres cuartos de metro de tela azul. Un metro y medio son tres medios. Tres medios más tres cuartos: el mcm es cuatro. Cuatro entre dos, dos; por tres, seis. Seis cuartos más tres cuartos, nueve cuartos de metro."
+    }
+   ]
+  }
+ ]
+}
