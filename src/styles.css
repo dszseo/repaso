@@ -258,6 +258,14 @@ button.enlace:hover { color: var(--acento); }
 .forma-titulo { font-weight: 700; margin-bottom: 6px; }
 .forma-formula { font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 1.2rem; margin-bottom: 8px; display: inline-block; padding: 0 4px; }
 .forma-ej { color: var(--suave); }
+.forma-caso { margin-top: 6px; font-style: italic; }
+.forma.aparece { animation: aparece .45s ease-out; }
+@keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.linea-com { font-size: 1.45rem; line-height: 1.5; text-align: center; }
+.dialogo { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; padding: 12px 16px; background: var(--papel); border-radius: 10px; font-size: 1.1rem; width: 100%; box-sizing: border-box; }
+.dialogo-linea { display: flex; gap: 12px; padding: 2px 6px; border-radius: 6px; }
+.dialogo-parte { min-width: 7.5em; font-weight: 700; color: var(--suave); }
+.pizarra .dialogo { max-width: 640px; }
 .culto { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .culto-partes { display: flex; gap: 18px; align-items: center; }
 .culto-partes > div { display: flex; flex-direction: column; align-items: center; gap: 4px; }

@@ -1,0 +1,398 @@
+{
+ "voz": "Despina",
+ "estilo": "Como una profesora paciente que explica la lección a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Cuando lee un ejemplo entre comillas o una frase de un diálogo, lo dice con naturalidad. Cuando imita un seseo o un ceceo, lo pronuncia tal como está escrito. Acento castellano peninsular: distingue la c y la z de la s, nada de seseo, entonación española",
+ "ejemplos": [
+  {
+   "id": "c1",
+   "titulo": "La comunicación y sus elementos",
+   "escenas": [
+    {
+     "id": "c1-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦EMISOR⟧ → mensaje → ⟦RECEPTOR⟧"
+      ]
+     },
+     "texto": "La comunicación es el proceso mediante el cual un emisor transmite información a un receptor. Es la forma más directa y cotidiana de relacionarnos: lo hacemos a todas horas."
+    },
+    {
+     "id": "c1-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "«¡Ganaremos una estrella con esta receta!»"
+      ],
+      "nota": "Una cocinera se lo dice a su compañero, en la cocina."
+     },
+     "texto": "Mira este ejemplo de tu libro. En la cocina de un restaurante, una cocinera le dice a su compañero: ¡Ganaremos una estrella con esta receta! Para que haya comunicación hacen falta seis elementos. Vamos a buscarlos."
+    },
+    {
+     "id": "c1-03",
+     "vista": {
+      "tipo": "elementos",
+      "hasta": 2,
+      "marca": [
+       0,
+       1
+      ]
+     },
+     "texto": "El emisor es quien elabora y transmite el mensaje: aquí, la cocinera. El receptor es quien lo recibe y lo interpreta: su compañero."
+    },
+    {
+     "id": "c1-04",
+     "vista": {
+      "tipo": "elementos",
+      "hasta": 3,
+      "marca": [
+       2
+      ]
+     },
+     "texto": "El mensaje es la información que se transmite: que con esa receta van a ganar una estrella."
+    },
+    {
+     "id": "c1-05",
+     "vista": {
+      "tipo": "elementos",
+      "hasta": 5,
+      "marca": [
+       3,
+       4
+      ]
+     },
+     "texto": "El canal es el medio físico por el que circula el mensaje. Si hablan, el canal es el aire, por donde viaja la voz; si es una nota, el papel. El código es el sistema de signos y reglas con el que se cifra el mensaje: aquí, la lengua castellana."
+    },
+    {
+     "id": "c1-06",
+     "vista": {
+      "tipo": "elementos",
+      "hasta": 6,
+      "marca": [
+       5
+      ]
+     },
+     "texto": "Y la situación, o contexto, son las circunstancias que rodean la comunicación. Gracias a ella sabemos que esa estrella no es la del cielo, sino un premio para los mejores cocineros: están en una cocina, preparando una receta."
+    },
+    {
+     "id": "c1-07",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "El árbitro enseña la ⟦tarjeta roja⟧."
+      ],
+      "nota": "Código: las reglas del fútbol. No siempre es una lengua."
+     },
+     "texto": "Ojo: el código no siempre es una lengua. Cuando el árbitro enseña la tarjeta roja, el código son las reglas del fútbol, y el jugador entiende que está expulsado sin que nadie diga una palabra."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Las funciones del lenguaje",
+   "escenas": [
+    {
+     "id": "c2-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "¿⟦Para qué⟧ hablamos?"
+      ],
+      "nota": "Cada función se fija en un elemento de la comunicación."
+     },
+     "texto": "Cuando hablamos, no siempre lo hacemos para lo mismo: a veces contamos algo, otras pedimos algo o decimos lo que sentimos. Son las funciones del lenguaje. Hay seis, y cada una se fija en un elemento de la comunicación."
+    },
+    {
+     "id": "c2-02",
+     "vista": {
+      "tipo": "funciones",
+      "hasta": 1,
+      "marca": [
+       0
+      ]
+     },
+     "texto": "La función expresiva, o emotiva, se centra en el emisor: expresa lo que siente, lo que le pasa o lo que opina. ¡Qué miedo he pasado! Suele llevar exclamaciones."
+    },
+    {
+     "id": "c2-03",
+     "vista": {
+      "tipo": "funciones",
+      "hasta": 2,
+      "marca": [
+       1
+      ]
+     },
+     "texto": "La función apelativa, o conativa, se centra en el receptor: el emisor quiere que haga algo. Le ordena, le pide, le pregunta o le aconseja. Cierra la puerta, por favor. ¿Me prestas un boli?"
+    },
+    {
+     "id": "c2-04",
+     "vista": {
+      "tipo": "funciones",
+      "hasta": 3,
+      "marca": [
+       2
+      ]
+     },
+     "texto": "La función representativa, o referencial, informa de algo de forma objetiva, sin sentimientos ni opiniones. Se centra en el contexto, en la realidad de la que se habla. Madrid es la capital de España."
+    },
+    {
+     "id": "c2-05",
+     "vista": {
+      "tipo": "funciones",
+      "hasta": 4,
+      "marca": [
+       3
+      ]
+     },
+     "texto": "La función fática se centra en el canal: sirve para abrir, mantener, comprobar o cerrar la comunicación. ¿Hola? ¿Me oyes? Bueno, pues… Hasta luego."
+    },
+    {
+     "id": "c2-06",
+     "vista": {
+      "tipo": "funciones",
+      "hasta": 5,
+      "marca": [
+       4
+      ]
+     },
+     "texto": "La función metalingüística se centra en el código: usamos la lengua para hablar de la propia lengua. Casa es un sustantivo. Árbol lleva tilde. Justo lo que haces en clase de Lengua."
+    },
+    {
+     "id": "c2-07",
+     "vista": {
+      "tipo": "funciones",
+      "hasta": 6,
+      "marca": [
+       5
+      ]
+     },
+     "texto": "Y la función poética se centra en el mensaje: se cuida la forma para que sea bonito o llame la atención. Está en los poemas, en los refranes y en los anuncios. En abril, aguas mil."
+    },
+    {
+     "id": "c2-08",
+     "vista": {
+      "tipo": "funciones",
+      "hasta": 6,
+      "marca": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "texto": "Para recordarlas, únelas con su elemento: emisor, expresiva. Receptor, apelativa. Contexto, representativa. Canal, fática. Código, metalingüística. Y mensaje, poética."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Tipos de comunicación y la conversación",
+   "escenas": [
+    {
+     "id": "c3-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Verbal⟧: con palabras → hablada o escrita",
+       "⟦No verbal⟧: sin palabras → gestos o imágenes"
+      ]
+     },
+     "texto": "La comunicación puede ser verbal o no verbal. La verbal se produce mediante signos lingüísticos, o sea, palabras, y puede ser hablada o escrita. La no verbal no usa palabras: puede ser gestual, con el lenguaje del cuerpo, o mediante imágenes, como las señales o los carteles con dibujos."
+    },
+    {
+     "id": "c3-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Espontánea⟧ o coloquial: improvisada",
+       "⟦Planificada⟧: plan previo y temas fijados"
+      ]
+     },
+     "texto": "Vamos con la conversación. Es la forma de comunicación oral más característica de los seres humanos. Puede ser espontánea, o coloquial, que es improvisada: no hay un plan y los temas salen solos. O planificada: con un plan previo y temas predeterminados, como la entrevista de un periodista a un político."
+    },
+    {
+     "id": "c3-03",
+     "vista": {
+      "tipo": "dialogo",
+      "parte": "Apertura"
+     },
+     "texto": "La conversación espontánea tiene cuatro partes. Mira esta, de tu libro. La apertura es el saludo inicial, la toma de contacto: ¡Hola, papá! ¿Qué pasa, hija?"
+    },
+    {
+     "id": "c3-04",
+     "vista": {
+      "tipo": "dialogo",
+      "parte": "Presentación"
+     },
+     "texto": "La presentación es el momento en que se introduce el tema: necesito diez euros."
+    },
+    {
+     "id": "c3-05",
+     "vista": {
+      "tipo": "dialogo",
+      "parte": "Desarrollo"
+     },
+     "texto": "En el desarrollo se intercambian mensajes sobre ese tema: para qué los quiere, el cumpleaños de Jorge, el regalo."
+    },
+    {
+     "id": "c3-06",
+     "vista": {
+      "tipo": "dialogo",
+      "parte": "Cierre"
+     },
+     "texto": "Y el cierre es la despedida, el fin de la comunicación: gracias, papá. Hasta luego, hija."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Lenguaje, lengua y habla. Las lenguas de España",
+   "escenas": [
+    {
+     "id": "c4-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦LENGUAJE⟧ → la capacidad de comunicarnos",
+       "⟦LENGUA⟧ → el sistema de signos y reglas: el español, el inglés…",
+       "⟦HABLA⟧ → cómo la usa cada uno"
+      ]
+     },
+     "texto": "Tres palabras que se parecen mucho. El lenguaje es la capacidad humana para comunicarse: la tenemos todas las personas. La lengua es el sistema de signos y reglas que usa una comunidad: el español, el inglés o el alemán. Y el habla es la realización concreta de la lengua: cómo la usa cada uno, según su zona, su grupo social o su manera de ser."
+    },
+    {
+     "id": "c4-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦DIALECTO⟧ → la forma de una lengua en una zona",
+       "andaluz · canario · murciano · extremeño"
+      ]
+     },
+     "texto": "Cuando una lengua toma una forma propia en una zona geográfica, hablamos de un dialecto. El andaluz o el canario son dialectos del castellano: no son otra lengua."
+    },
+    {
+     "id": "c4-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Oficial⟧ en todo el Estado: el castellano o español"
+      ],
+      "nota": "España es un país plurilingüe: se hablan varias lenguas."
+     },
+     "texto": "España es un país plurilingüe: en ella se hablan varias lenguas. El castellano, o español, es la lengua oficial de todo el Estado."
+    },
+    {
+     "id": "c4-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Cooficiales⟧: gallego · catalán (valenciano) · vasco o euskera · aranés"
+      ],
+      "nota": "El vasco es la única que NO viene del latín."
+     },
+     "texto": "Las lenguas cooficiales son oficiales, junto al castellano, en sus comunidades: el gallego en Galicia; el catalán en Cataluña, Baleares y la Comunidad Valenciana, donde se llama valenciano; el vasco, o euskera, en el País Vasco y parte de Navarra; y el aranés en el Valle de Arán. El vasco es la única que no viene del latín."
+    },
+    {
+     "id": "c4-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Históricas⟧: asturiano o bable · aragonés"
+      ],
+      "nota": "Protegidas, pero sin reconocimiento oficial."
+     },
+     "texto": "Las lenguas históricas son de origen medieval y están protegidas, pero no tienen reconocimiento oficial: el asturiano, o bable, y el aragonés, que se conserva en el Pirineo de Huesca."
+    },
+    {
+     "id": "c4-06",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Bilingüismo⟧ → dos lenguas por igual",
+       "⟦Diglosia⟧ → una domina sobre la otra"
+      ]
+     },
+     "texto": "Cuando en un territorio conviven dos lenguas, puede haber bilingüismo: se usan y se dominan las dos por igual. O diglosia: una domina sobre la otra. Tiene prestigio y se usa en la escuela y en lo formal, mientras que la otra se queda para casa y para los amigos."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Las variedades de la lengua",
+   "escenas": [
+    {
+     "id": "c5-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Meridionales⟧: andaluz · canario",
+       "⟦De transición⟧: extremeño · murciano",
+       "⟦Español de América⟧",
+       "⟦Históricos⟧: mozárabe · sefardí"
+      ]
+     },
+     "texto": "Las variedades geográficas del castellano son los dialectos. Los meridionales, los del sur, son el andaluz y el canario. Los de transición, que mezclan rasgos de otras hablas, son el extremeño y el murciano. Está también el español de América. Y hay dos dialectos históricos: el mozárabe y el sefardí."
+    },
+    {
+     "id": "c5-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦s⟧ereza por cereza → seseo",
+       "⟦z⟧ozo por soso → ceceo",
+       "la⟦h⟧ bota⟦h⟧ → aspiración de la s"
+      ]
+     },
+     "texto": "Los dialectos del sur tienen rasgos que se reconocen enseguida. El seseo es pronunciar ese donde va zeta o ce: por ejemplo, decir cereza con ese. El ceceo es lo contrario, pronunciar zeta donde va ese: decir soso con zeta. Además, la ese del final se aspira, y se dice ustedes en lugar de vosotros."
+    },
+    {
+     "id": "c5-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Culto⟧ · ⟦Medio o estándar⟧ · ⟦Popular⟧"
+      ]
+     },
+     "texto": "La lengua también cambia según el perfil social de quien habla. Hay tres niveles de uso. El culto, el de hablantes instruidos que manejan el idioma con soltura. El medio o estándar, el de los medios de comunicación. Y el popular, el de la vida diaria: espontáneo y natural."
+    },
+    {
+     "id": "c5-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦cocreta⟧ → croqueta",
+       "⟦vinistes⟧ → viniste",
+       "⟦contra más⟧ → cuanto más"
+      ],
+      "nota": "Lengua vulgar: tiene errores."
+     },
+     "texto": "No hay que confundir el nivel popular con la lengua vulgar, que tiene errores porque a quien habla le falta formación: cocreta en vez de croqueta, vinistes en vez de viniste, contra más en vez de cuanto más."
+    },
+    {
+     "id": "c5-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "molón · flipante · insti · finde"
+      ],
+      "nota": "Jerga: el vocabulario propio de un grupo."
+     },
+     "texto": "Los grupos profesionales, como los médicos o los abogados, y los grupos sociales, como los jóvenes o los raperos, tienen su jerga: un vocabulario propio. Molón, flipante, insti o finde son de la jerga de los jóvenes."
+    },
+    {
+     "id": "c5-06",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "«Le ruego que me disculpe.» → ⟦formal⟧",
+       "«¡Perdona, tía, que llego tarde!» → ⟦informal⟧"
+      ]
+     },
+     "texto": "Por último, la lengua cambia según la situación. No hablas igual con tus amigas que con el director del instituto. Según con quién hablamos, el tema, la intención o el canal, usamos un registro formal o un registro informal, también llamado coloquial."
+    }
+   ]
+  }
+ ]
+}

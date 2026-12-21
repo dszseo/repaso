@@ -28,9 +28,9 @@ export const TEMARIO: Asignatura[] = [
     id: 'lengua', nombre: 'Lengua',
     modulos: [
       { id: 'palabra', titulo: 'La palabra', texto: 'Lexema y morfemas, simples, derivadas y compuestas, familia léxica y compuestos cultos.', listo: true },
-      { id: 'comunicacion', titulo: 'La comunicación y las lenguas de España', texto: '', listo: false },
+      { id: 'comunicacion', titulo: 'La comunicación y las lenguas de España', texto: 'Elementos y funciones del lenguaje, la conversación, las lenguas de España y las variedades.', listo: true },
       { id: 'literatura', titulo: 'Qué es la literatura', texto: 'Medir versos, rima y estrofas, géneros y subgéneros y figuras literarias.', listo: true },
-      { id: 'narracion', titulo: 'La narración', texto: '', listo: false },
+      { id: 'narracion', titulo: 'La narración', texto: 'El narrador, la acción, los personajes, el espacio y el tiempo.', listo: true },
     ],
   },
 ]

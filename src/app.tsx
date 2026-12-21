@@ -13,6 +13,8 @@ import { Recuperacion } from './pantallas/Recuperacion'
 import { Notas } from './pantallas/Notas'
 import { Palabra } from './pantallas/Palabra'
 import { Literatura } from './pantallas/Literatura'
+import { Comunicacion } from './pantallas/Comunicacion'
+import { Narracion } from './pantallas/Narracion'
 import { paraHoy } from './contenido/recuperacion'
 import { lenguaHoy } from './contenido/plan-lengua'
 import { LECCIONES } from './contenido/mecanografia'
@@ -149,6 +151,8 @@ export function App() {
   else if (r[0] === 'mates' && r[1] === 'recuperacion') cuerpo = <Recuperacion />
   else if (r[0] === 'lengua' && r[1] === 'palabra') cuerpo = <Palabra sub={r[2]} />
   else if (r[0] === 'lengua' && r[1] === 'literatura') cuerpo = <Literatura sub={r[2]} />
+  else if (r[0] === 'lengua' && r[1] === 'comunicacion') cuerpo = <Comunicacion sub={r[2]} />
+  else if (r[0] === 'lengua' && r[1] === 'narracion') cuerpo = <Narracion sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'division') cuerpo = <Division sub={r[2]} nivel={r[3]} />
   else if (r[0]) cuerpo = <Asignatura id={r[0]} />
   else cuerpo = <Inicio />
