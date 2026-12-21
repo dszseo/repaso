@@ -1,0 +1,278 @@
+{
+ "voz": "Despina",
+ "estilo": "Como una profesora paciente que explica la lección a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Cuando lee un ejemplo, lo dice con naturalidad. Las palabras en latín o en inglés (locus amoenus, in media res, flashback) las pronuncia con claridad, como en clase. Acento castellano peninsular: distingue la c y la z de la s, nada de seseo, entonación española",
+ "ejemplos": [
+  {
+   "id": "n1",
+   "titulo": "La narración y el narrador",
+   "escenas": [
+    {
+     "id": "n1-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦NARRACIÓN⟧",
+       "sucesos · personajes · tiempo · lugar · narrador"
+      ]
+     },
+     "texto": "La narración es un texto en el que se relatan los sucesos que les ocurren a unos personajes, en un tiempo y un lugar determinados, contados por un narrador. Vamos a ver cada uno de esos elementos."
+    },
+    {
+     "id": "n1-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦narrador⟧ ≠ autor"
+      ]
+     },
+     "texto": "El narrador es quien cuenta la historia. No hay que confundirlo con el autor: el autor es la persona real que escribe el libro; el narrador es la voz que cuenta, y puede ser incluso un personaje."
+    },
+    {
+     "id": "n1-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Interno⟧: 1.ª persona (yo) → participa",
+       "protagonista · secundario · testigo"
+      ]
+     },
+     "texto": "El narrador interno habla en primera persona, yo, y está dentro de la historia. Puede ser el protagonista, que cuenta su propia historia; un personaje secundario, que participa pero no es el protagonista; o un testigo, que solo cuenta lo que vio."
+    },
+    {
+     "id": "n1-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "«Nunca olvidaré mi primer día de instituto.",
+       "⟦Me perdí⟧ tres veces buscando el aula…»"
+      ],
+      "nota": "Interno protagonista"
+     },
+     "texto": "Por ejemplo: nunca olvidaré mi primer día de instituto; me perdí tres veces buscando el aula. Es un narrador interno protagonista: cuenta lo que le pasó a ella misma."
+    },
+    {
+     "id": "n1-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Externo⟧: 3.ª persona (él, ella) → no participa",
+       "observador · omnisciente"
+      ]
+     },
+     "texto": "El narrador externo habla en tercera persona, él o ella, y no participa en la historia. Puede ser observador, que narra solo lo que ve y oye, como una cámara; u omnisciente, que lo sabe todo, hasta lo que piensan y sienten los personajes."
+    },
+    {
+     "id": "n1-06",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "La mujer ⟦entró⟧, ⟦se sentó⟧ y ⟦pidió⟧ un café. → observador",
+       "Marta sonrió, pero ⟦por dentro estaba furiosa⟧. → omnisciente"
+      ]
+     },
+     "texto": "Compara estas dos frases. La mujer entró, se sentó y pidió un café: solo vemos lo que hace, así que es un narrador observador. Marta sonrió, pero por dentro estaba furiosa: el narrador sabe lo que siente, así que es omnisciente."
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "titulo": "La acción",
+   "escenas": [
+    {
+     "id": "n2-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦ACCIÓN⟧ = conjunto de sucesos (⟦motivos⟧)"
+      ]
+     },
+     "texto": "La acción es el conjunto de sucesos que forman una historia. A esos sucesos se les llama motivos, y hay dos tipos."
+    },
+    {
+     "id": "n2-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Saltó⟧ la valla, ⟦cruzó⟧ la calle y ⟦se escondió⟧."
+      ],
+      "nota": "Dinámicos: la acción avanza rápido."
+     },
+     "texto": "Los motivos dinámicos hacen avanzar la acción con ritmo rápido. Llevan verbos de acción en pretérito perfecto simple: saltó, cruzó, se escondió. También usan la elipsis, que se salta un trozo de tiempo: pasaron tres años."
+    },
+    {
+     "id": "n2-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "La casa ⟦era⟧ ⟦vieja⟧ y ⟦grande⟧, con ventanas ⟦estrechas⟧."
+      ],
+      "nota": "Estáticos: la acción se para."
+     },
+     "texto": "Los motivos estáticos ralentizan la acción con descripciones y diálogos. Abundan los sustantivos, los adjetivos, verbos como ser o estar y el pretérito imperfecto: la casa era vieja y grande, con ventanas estrechas."
+    },
+    {
+     "id": "n2-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Planteamiento⟧ → ⟦Nudo⟧ → ⟦Desenlace⟧"
+      ]
+     },
+     "texto": "Cuando la historia se cuenta en orden, tiene tres partes. El planteamiento presenta a los personajes y la situación. En el nudo aparece el problema. Y en el desenlace el problema se resuelve y la historia termina."
+    },
+    {
+     "id": "n2-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Planteamiento⟧: una niña vive con su abuela junto al bosque.",
+       "⟦Nudo⟧: la abuela enferma y la niña cruza sola el bosque.",
+       "⟦Desenlace⟧: llegan con el médico y la abuela se cura."
+      ]
+     },
+     "texto": "Mira este cuento. Había una vez una niña que vivía con su abuela junto al bosque: es el planteamiento. Una noche, la abuela enfermó y la niña tuvo que cruzar sola el bosque para buscar al médico: el nudo. Al amanecer llegaron los dos y la abuela se curó: el desenlace."
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "titulo": "Los personajes",
+   "escenas": [
+    {
+     "id": "n3-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "Por su ⟦verosimilitud⟧: realistas · fantásticos",
+       "Por su importancia: principales · secundarios",
+       "Por su profundidad: planos · redondos"
+      ]
+     },
+     "texto": "Los personajes no son personas, sino seres de ficción. Se clasifican de tres maneras. Por su verosimilitud, pueden ser realistas, con cualidades y defectos humanos, o fantásticos, como los dioses o los héroes con superpoderes."
+    },
+    {
+     "id": "n3-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "Por su verosimilitud: realistas · fantásticos",
+       "Por su ⟦importancia⟧: principales · secundarios",
+       "Por su profundidad: planos · redondos"
+      ],
+      "nota": "Principales: protagonista y antagonista."
+     },
+     "texto": "Por su importancia en la acción, pueden ser principales o secundarios. Los principales son el protagonista y el antagonista, que se le opone. En Caperucita Roja, Caperucita es la protagonista y el lobo, el antagonista; el cazador es un personaje secundario."
+    },
+    {
+     "id": "n3-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "Por su verosimilitud: realistas · fantásticos",
+       "Por su importancia: principales · secundarios",
+       "Por su ⟦profundidad⟧: planos · redondos"
+      ]
+     },
+     "texto": "Por su profundidad psicológica, pueden ser planos, simples y superficiales, que no cambian en toda la historia; o redondos, que evolucionan con lo que les pasa, como un chico egoísta que acaba aprendiendo a compartir."
+    },
+    {
+     "id": "n3-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Prosopografía⟧ → el físico y la ropa",
+       "⟦Etopeya⟧ → el carácter y los gustos",
+       "⟦Biografía⟧ → nombre, edad, oficio, familia"
+      ]
+     },
+     "texto": "Para caracterizar a un personaje se hace su retrato. La prosopografía describe los rasgos físicos y la ropa: era alto, con el pelo rizado. La etopeya describe los rasgos psíquicos y morales, los ideales y los gustos: era generosa y algo despistada. Y la biografía, o semblanza, da sus datos: nombre, edad, oficio y origen."
+    },
+    {
+     "id": "n3-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "Dijo: «Ya lo sé». → estilo ⟦directo⟧",
+       "Dijo ⟦que⟧ ya lo sabía. → estilo ⟦indirecto⟧"
+      ]
+     },
+     "texto": "Los personajes dialogan de dos formas. En estilo directo se copian sus palabras, con un verbo de lengua y comillas, guiones o dos puntos: dijo, ya lo sé. En estilo indirecto, el narrador cuenta lo que dijo, con un verbo de lengua y la conjunción que: dijo que ya lo sabía."
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "titulo": "El espacio y el tiempo",
+   "escenas": [
+    {
+     "id": "n4-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "único / múltiple · realista / fantástico",
+       "interior / exterior · rural / urbano"
+      ],
+      "nota": "El espacio: el lugar donde pasa la acción."
+     },
+     "texto": "El espacio es el lugar donde se desarrolla la acción. Puede ser único o múltiple, realista o fantástico, interior o exterior, rural o urbano."
+    },
+    {
+     "id": "n4-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Locus amoenus⟧ → un lugar ameno",
+       "⟦Locus terribilis⟧ → un lugar siniestro"
+      ]
+     },
+     "texto": "Hay dos clases de espacio con nombre en latín. El locus amoenus es un lugar ameno y agradable: un prado verde junto a un arroyo. El locus terribilis es un lugar siniestro, que da miedo: un bosque oscuro donde aúllan los lobos."
+    },
+    {
+     "id": "n4-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Topografía⟧ → describir paisajes y ciudades",
+       "⟦Topónimos⟧ → Sevilla · Madrid · el Duero · los Pirineos"
+      ]
+     },
+     "texto": "La descripción de paisajes y ciudades en una narración se llama topografía. Y los nombres de lugares, como Sevilla, Madrid, el Duero o los Pirineos, son topónimos."
+    },
+    {
+     "id": "n4-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Tiempo interno⟧ → cuánto duran los hechos y en qué orden",
+       "⟦Tiempo externo⟧ → la época histórica"
+      ]
+     },
+     "texto": "En una narración hay dos tiempos. El tiempo interno es la duración de los sucesos, días o años, y el orden en que se cuentan. El tiempo externo es el periodo histórico en el que pasa la acción: la Edad Media o los años sesenta, por ejemplo."
+    },
+    {
+     "id": "n4-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Lineal⟧: del principio al fin, sin saltos",
+       "planteamiento → nudo → desenlace"
+      ]
+     },
+     "texto": "Si la historia se cuenta en orden, del principio al fin y sin saltos en el tiempo, es lineal: planteamiento, nudo y desenlace."
+    },
+    {
+     "id": "n4-06",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦In media res⟧ → empieza por la mitad",
+       "⟦Flashback⟧ → vuelve al pasado",
+       "⟦Flashforward⟧ → adelanta el futuro"
+      ]
+     },
+     "texto": "Si tiene saltos en el tiempo, es no lineal. In media res: la historia empieza por la mitad. Flashback: vuelve al pasado, como cuando un personaje recuerda su infancia. Y flashforward: adelanta algo que pasará después. Años más tarde, cuando ya era médica, Lucía recordaría aquella tarde."
+    }
+   ]
+  }
+ ]
+}
