@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'preact/hooks'
 import { Explicacion } from './componentes/Explicacion'
 import { Practica } from './componentes/Practica'
-import { TEMARIO } from './contenido/temario'
+import { NOMBRE_TRIMESTRE, TEMARIO, trimestreAbierto, type Modulo } from './contenido/temario'
+import { Buscador } from './componentes/Buscador'
 import { NIVELES } from './lib/generador'
 import { Informe } from './pantallas/Informe'
 import { MuestraIngles } from './pantallas/MuestraIngles'
@@ -63,6 +64,7 @@ function Inicio() {
       <h2 class="saludo">¿Qué repasamos hoy?</h2>
       <ParaHoy />
       <LenguaHoy />
+      <Buscador />
       <div class="rejilla">
         {TEMARIO.map((a) => (
           <a class="tarjeta asignatura" href={`#/${a.id}`} key={a.id}>
@@ -79,24 +81,41 @@ function Inicio() {
   )
 }
 
+function TarjetaModulo({ a, m }: { a: string; m: Modulo }) {
+  return m.listo ? (
+    <a class="tarjeta modulo" href={`#/${a}/${m.id}`}>
+      <span class="nombre">{m.titulo}</span>
+      <span class="suave">{m.texto}</span>
+    </a>
+  ) : (
+    <div class="tarjeta modulo apagado">
+      <span class="nombre">{m.titulo}</span>
+      <span class="suave">Muy pronto</span>
+    </div>
+  )
+}
+
+/** Los temas agrupados por trimestre: el de ahora abierto y los demás plegados (se abren con un clic). */
 function Asignatura({ id }: { id: string }) {
   const a = TEMARIO.find((x) => x.id === id)
   if (!a) return <Inicio />
+  const trimestres = [...new Set(a.modulos.map((m) => m.trimestre))].sort()
+  const abierto = trimestreAbierto(a)
   return (
     <div>
       <h2>{a.nombre}</h2>
       {!a.modulos.length && <p class="suave">Aquí irán los temas según los vayas dando en clase.</p>}
-      {a.modulos.map((m) => m.listo ? (
-        <a class="tarjeta modulo" href={`#/${a.id}/${m.id}`} key={m.id}>
-          <span class="nombre">{m.titulo}</span>
-          <span class="suave">{m.texto}</span>
-        </a>
-      ) : (
-        <div class="tarjeta modulo apagado" key={m.id}>
-          <span class="nombre">{m.titulo}</span>
-          <span class="suave">Muy pronto</span>
-        </div>
-      ))}
+      {a.modulos.some((m) => m.listo) && <Buscador asignatura={a.nombre} />}
+      {trimestres.map((t) => {
+        const ms = a.modulos.filter((m) => m.trimestre === t)
+        const listos = ms.filter((m) => m.listo).length
+        return (
+          <details class="trimestre" open={t === abierto} key={t}>
+            <summary><span class="nombre-trimestre">{NOMBRE_TRIMESTRE[t]}</span> <span class="suave">· {listos ? `${listos} ${listos === 1 ? 'tema' : 'temas'}` : 'muy pronto'}</span></summary>
+            {ms.map((m) => <TarjetaModulo a={a.id} m={m} key={m.id} />)}
+          </details>
+        )
+      })}
     </div>
   )
 }

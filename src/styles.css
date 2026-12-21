@@ -326,3 +326,13 @@ button.enlace:hover { color: var(--acento); }
 @media (max-width: 600px) { .fila-campos.op { font-size: 1.3rem; } .cuentas-fr { font-size: 1.05rem; } }
 .fila-factores { display: flex; gap: 2.5em; justify-content: center; }
 .tema-item { margin: 0 0 6px; font-size: .95rem; font-weight: 600; }
+
+/* ---------- buscador y trimestres ---------- */
+.buscador { margin: 14px 0 18px; }
+.campo-buscar { width: 100%; font: inherit; font-size: 1.1rem; padding: 10px 14px; border: 2px solid #b9c7cc; border-radius: 12px; background: var(--papel); }
+.campo-buscar:focus { border-color: var(--acento); outline: none; }
+.resultados { margin-top: 10px; }
+.tarjeta.encontrado .suave:first-child { font-size: .85rem; }
+details.trimestre { margin: 10px 0 16px; }
+details.trimestre > summary { cursor: pointer; padding: 8px 4px; font-size: 1.15rem; list-style-position: inside; }
+details.trimestre > summary .nombre-trimestre { font-weight: 600; }
