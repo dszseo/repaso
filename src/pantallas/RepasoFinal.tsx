@@ -9,6 +9,8 @@ import { COMBINADAS, PROBLEMAS_NAT, type Combinada, type ProblemaNat } from '../
 import { COMBINADAS_ENT, PROBLEMAS_ENT } from '../contenido/enteros'
 import { COMBINADAS_FR, PROBLEMAS_FR, type CombinadaFr, type ProblemaFr } from '../contenido/fracciones'
 import { DE_CLASE, escribe, factores, mcd, mcm, valor } from '../lib/mcm'
+import { tablaMcm } from '../lib/hechos'
+import { type FalloHoja, datosHoja, pasoRaya } from '../lib/hoja'
 import { apunta, leeRegistro } from '../lib/registro'
 import { loQueMasFalla } from '../lib/repaso-final'
 import { MODULO_NAT, PasoCombinada, ProblemaSinAyuda, SinAyudaComb, UnProblemaNat, mezcla, num } from './Naturales'
@@ -54,6 +56,13 @@ export function itemDe(modulo: string, id: string): Item | null {
     if (id.startsWith('c-')) return { m: 'fracciones', k: 'cuenta', expr: id.slice(2) }
   }
   return null
+}
+
+/** El mismo ejercicio sin ayudas, con el id con que se apuntó (s-… o sim-…). */
+export function sinAyudas(it: Item, id: string): Item {
+  if (it.k === 'cuenta') return it
+  if (it.k === 'grupo') return { ...it, id, sin: true }
+  return (it.k === 'comb' ? { ...it, c: { ...it.c, id }, sin: true } : { ...it, pb: { ...it.pb, id }, sin: true }) as Item
 }
 
 const idItem = (it: Item) => it.k === 'grupo' ? it.id : it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : 'c-' + it.expr
@@ -119,6 +128,7 @@ function ProblemaMcmSinAyuda({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (f: 
     setHecho(r)
   }
   const fallos = hecho ? hecho.filter((x) => !x).length : 0
+  const malas = (): FalloHoja[] => pb.preguntas.flatMap((q, i): FalloHoja[] => (hecho![i] ? [] : [[`${vs[i].trim() || 'nada'} ${q.unidad}`, q.texto]]))
   return (
     <div class="problema">
       <p class="enunciado-problema">{pb.texto}</p>
@@ -137,7 +147,7 @@ function ProblemaMcmSinAyuda({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (f: 
           <p class={'mensaje ' + (fallos ? 'mal' : 'bien')}>{fallos
             ? `Es de ${pb.tipo === 'mcd' ? 'MCD' : 'mcm'}: ${pb.pista} ${pb.tipo === 'mcd' ? 'MCD' : 'mcm'} (${pb.nums.join(', ')}) = ${escribe(f)} = ${valor(f)}. ${pb.preguntas.map((q) => `${q.texto} ${q.respuesta} ${q.unidad}`).join(' · ')}`
             : '¡Bien!'}</p>
-          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo: MODULO_MCM, problema: pb.id, tipo: 'hecho', fallos, datos: { modo: 'sin-ayuda' } }); alAcabar(fallos) }}>Siguiente</button>
+          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo: MODULO_MCM, problema: pb.id, tipo: 'hecho', fallos, datos: { modo: 'sin-ayuda', ...datosHoja('Problema', [...pb.nums.map(pasoRaya), { ...tablaMcm(pb), ...(fallos ? { x: malas() } : {}) }], pb.texto) } }); alAcabar(fallos) }}>Siguiente</button>
         </div>
       )}
     </div>
@@ -146,7 +156,7 @@ function ProblemaMcmSinAyuda({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (f: 
 
 const TEMA: Record<Item['m'], string> = { mcm: 'mcm y MCD', naturales: 'Números naturales', enteros: 'Números enteros', fracciones: 'Fracciones' }
 
-function Pinta({ it, sigue, modo }: { it: Item; sigue: (f: number) => void; modo: string }) {
+export function Pinta({ it, sigue, modo }: { it: Item; sigue: (f: number) => void; modo: string }) {
   const cab = <p class="suave tema-item">{TEMA[it.m]}</p>
   let cuerpo
   if (it.m === 'mcm') cuerpo = it.k === 'grupo' ? (it.sin ? <SinAyuda nums={it.nums} id={it.id} alAcabar={sigue} /> : <PasoMcm nums={it.nums} id={it.id} alAcabar={sigue} />)
@@ -176,7 +186,7 @@ function TandaFinal({ modo, volver }: { modo: Modo; volver: () => void }) {
     <>
       {modo === 'falla' && relleno > 0 && <p class="suave">Todavía no hay muchos fallos apuntados, así que se completa con ejercicios mezclados.</p>}
       {modo === 'simulacro' && <p class="suave">Sin prisa y sin mirar los apuntes. Al final verás cuántos te han salido bien; luego puedes volver a cada uno tocando su número.</p>}
-      <Tanda clave={'final/' + modo} volver={volver} idDe={(it: Item) => it.m + ':' + idItem(it)}
+      <Tanda clave={'final/' + modo} volver={volver} idDe={(it: Item) => it.m + ':' + idItem(it)} guardado={(it: Item) => [it.m, idItem(it)]}
         nueva={() => (modo === 'falla' ? loQueFalla().items : modo === 'mezcla' ? mezclado() : simulacro())}
         tituloFin={modo === 'simulacro' ? 'Simulacro terminado' : 'Terminado'}
         pinta={(it, sigue) => <Pinta it={it} sigue={sigue} modo={modo === 'falla' ? 'repaso' : modo} />} />

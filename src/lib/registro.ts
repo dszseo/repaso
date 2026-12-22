@@ -46,7 +46,18 @@ export function leeRegistro(): Evento[] {
   try { return JSON.parse(localStorage.getItem(CLAVE) || '[]') } catch { return [] }
 }
 
-const guarda = (evs: Evento[]) => localStorage.setItem(CLAVE, JSON.stringify(evs.slice(-MAX)))
+/** Si el navegador se queda sin sitio, se quitan de aquí los pasos de los ejercicios más antiguos (en el servidor siguen). */
+function guarda(evs: Evento[]) {
+  evs = evs.slice(-MAX)
+  for (;;) {
+    try { localStorage.setItem(CLAVE, JSON.stringify(evs)); return } catch (e) {
+      const conHoja = evs.filter((x) => x.datos?.hoja)
+      if (!conHoja.length) throw e
+      const quita = new Set(conHoja.slice(0, Math.ceil(conHoja.length / 2)))
+      evs = evs.map((x) => { if (!quita.has(x)) return x; const { hoja: _, ...datos } = x.datos!; return { ...x, datos } })
+    }
+  }
+}
 
 export function apunta(e: Omit<Evento, 't' | 'id'>) {
   const todo = leeRegistro()

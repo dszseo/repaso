@@ -6,6 +6,7 @@ import {
   type Factores, type Fallo, compruebaEleccion, compruebaFila, compruebaPotencias, compruebaValor, escribe,
   factores, mcd, mcm, menorPrimo, primosDe, valor,
 } from '../lib/mcm'
+import { type PasoHoja, datosHoja, lineaMcm, nuevaHoja, pasoRaya } from '../lib/hoja'
 import { apunta } from '../lib/registro'
 import { useApuntaHecho } from './Tanda'
 import { TablaRaya, type FilaRaya } from './TablaRaya'
@@ -27,9 +28,10 @@ function Entrada({ valor, set, alEnviar, etiqueta, ancho = 4, foco = false, clas
 }
 
 export function PasoMcm({ nums, id, alAcabar, soloDescomponer = false }: {
-  nums: number[]; id: string; alAcabar: (fallos: number) => void; soloDescomponer?: boolean
+  nums: number[]; id: string; alAcabar: (fallos: number, pasos: PasoHoja[]) => void; soloDescomponer?: boolean
 }) {
   const apuntaHecho = useApuntaHecho()
+  const [H] = useState(nuevaHoja)
   const fs: Factores[] = nums.map(factores)
   const [fase, setFase] = useState<Fase>({ k: 'tabla', i: 0 })
   const [filas, setFilas] = useState<{ n: number; p?: number }[]>([{ n: nums[0] }]) // tabla del número actual
@@ -46,7 +48,8 @@ export function PasoMcm({ nums, id, alAcabar, soloDescomponer = false }: {
 
   const limpia = () => { setP(''); setQ(''); setExps({}); setV(''); setIntentos(0); setFocoQ(false) }
   /** Primer fallo: aviso. Segundo: se le da la respuesta (alRevelar) y sigue. */
-  const falla = (f: Fallo, alRevelar: () => void, revelado: string) => {
+  const falla = (f: Fallo, alRevelar: () => void, revelado: string, puso: string) => {
+    H.falla(puso, f.texto)
     apunta({ modulo: MODULO_MCM, problema: id, tipo: f.tipo })
     setFallos((k) => k + 1)
     if (intentos >= 1) { setMsg({ clase: 'mal', texto: `${f.texto} ${revelado}` }); limpia(); alRevelar() }
@@ -58,6 +61,7 @@ export function PasoMcm({ nums, id, alAcabar, soloDescomponer = false }: {
     setFase({ k: 'pot', i })
   }
   const despuesDePot = (i: number) => {
+    H.pon(pasoRaya(nums[i]))
     setPotHechas((h) => [...h, true])
     if (i + 1 < nums.length) { setFilas([{ n: nums[i + 1] }]); setFase({ k: 'tabla', i: i + 1 }) }
     else if (soloDescomponer) setFase({ k: 'fin' })
@@ -76,7 +80,7 @@ export function PasoMcm({ nums, id, alAcabar, soloDescomponer = false }: {
     if (isNaN(pp) || isNaN(qq)) { setMsg({ clase: 'nota', texto: 'Escribe el primo a la derecha de la raya y, debajo, lo que da la división.' }); return }
     const r = compruebaFila(actual, pp, qq)
     if (r.ok) { setMsg(r.nota ? { clase: 'nota', texto: r.nota } : null); ponFila(pp) }
-    else { const m = menorPrimo(actual); falla(r.fallo, () => ponFila(m), `Se pone ${m}: ${actual} : ${m} = ${actual / m}.`) }
+    else { const m = menorPrimo(actual); falla(r.fallo, () => ponFila(m), `Se pone ${m}: ${actual} : ${m} = ${actual / m}.`, `${actual} : ${pp} = ${qq}`) }
   }
 
   // ---- potencias
@@ -86,7 +90,7 @@ export function PasoMcm({ nums, id, alAcabar, soloDescomponer = false }: {
     if ([...puestos.values()].some((x) => isNaN(x))) { setMsg({ clase: 'nota', texto: 'Escribe cada exponente con un número.' }); return }
     const r = compruebaPotencias(nums[i], puestos)
     if (r.ok) { setMsg({ clase: 'bien', texto: `${nums[i]} = ${escribe(fs[i])}` }); limpia(); despuesDePot(i) }
-    else falla(r.fallo, () => despuesDePot(i), `${nums[i]} = ${escribe(fs[i])}.`)
+    else falla(r.fallo, () => despuesDePot(i), `${nums[i]} = ${escribe(fs[i])}.`, `${nums[i]} = ${escribe(puestos)}`)
   }
 
   // ---- elegir factores
@@ -102,7 +106,7 @@ export function PasoMcm({ nums, id, alAcabar, soloDescomponer = false }: {
     const bien = que === 'mcd' ? mcd(fs) : mcm(fs)
     const sigue = () => { setV(''); setFase({ k: 'valor', que }) }
     if (r.ok) { setMsg({ clase: 'bien', texto: `${NOMBRE[que]} = ${escribe(bien)}` }); setIntentos(0); sigue() }
-    else falla(r.fallo, sigue, `${NOMBRE[que]} = ${escribe(bien)}.`)
+    else falla(r.fallo, sigue, `${NOMBRE[que]} = ${escribe(bien)}.`, `${NOMBRE[que]} = ${m.size ? escribe(new Map([...m].sort((a, b) => a[0] - b[0]))) : 'ningún factor'}`)
   }
 
   // ---- valor
@@ -110,13 +114,13 @@ export function PasoMcm({ nums, id, alAcabar, soloDescomponer = false }: {
     const f = que === 'mcd' ? mcd(fs) : mcm(fs)
     const x = num(v)
     if (isNaN(x)) { setMsg({ clase: 'nota', texto: 'Escribe el resultado con un número.' }); return }
-    const sigue = () => { if (que === 'mcd') { setElegidos({}); setFase({ k: 'elige', que: 'mcm' }) } else setFase({ k: 'fin' }) }
+    const sigue = () => { H.pon({ k: 'l', t: lineaMcm(que === 'mcd' ? 'MCD' : 'mcm', f) }); if (que === 'mcd') { setElegidos({}); setFase({ k: 'elige', que: 'mcm' }) } else setFase({ k: 'fin' }) }
     const r = compruebaValor(f, x)
     if (r.ok) { setMsg({ clase: 'bien', texto: `${NOMBRE[que]} = ${escribe(f)} = ${valor(f)}` }); limpia(); sigue() }
-    else falla(r.fallo, sigue, `${escribe(f)} = ${valor(f)}.`)
+    else falla(r.fallo, sigue, `${escribe(f)} = ${valor(f)}.`, `${NOMBRE[que]} = ${x}`)
   }
 
-  const termina = () => { apuntaHecho({ modulo: MODULO_MCM, problema: id, tipo: 'hecho', fallos, datos: { modo: soloDescomponer ? 'descomponer' : 'paso-a-paso' } }); alAcabar(fallos) }
+  const termina = () => { apuntaHecho({ modulo: MODULO_MCM, problema: id, tipo: 'hecho', fallos, datos: { modo: soloDescomponer ? 'descomponer' : 'paso-a-paso', ...datosHoja(soloDescomponer ? `Descomponer ${nums[0]}` : `MCD y mcm de ${nums.join(', ')}`, H.pasos) } }); alAcabar(fallos, H.pasos) }
 
   // ---- dibujo
   const conPotencias = (i: number) => potHechas[i]
@@ -212,7 +216,9 @@ export function PasoMcm({ nums, id, alAcabar, soloDescomponer = false }: {
       {fase.k === 'fin' && (
         <div class="tarea">
           {!soloDescomponer && (
-            <p class="resultado">MCD = {valor(mcd(fs))} · mcm = {valor(mcm(fs))}</p>
+            <div class="lista-potencias resultado">
+              {([['MCD', mcd(fs)], ['mcm', mcm(fs)]] as const).map(([q, f]) => <div key={q} class="op">{q} = {f.size > 0 && `${escribe(f)} = `}<strong>{valor(f)}</strong></div>)}
+            </div>
           )}
           <button class="principal" autoFocus onClick={termina}>Siguiente</button>
         </div>

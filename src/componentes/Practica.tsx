@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { type Cuenta, acciones, divide, fmt, quitaComa, vista } from '../lib/division'
 import { type Fallo, type Siguiente, correctoSiguiente, diagCociente, diagGrupo, diagMover, diagProducto, diagSaltar, diagSiguiente, restoBien } from '../lib/diagnostico'
 import { type Problema, tanda, tandaComa } from '../lib/generador'
+import { datosHoja, nuevaHoja } from '../lib/hoja'
 import { apunta } from '../lib/registro'
 import { Cuaderno } from './Cuaderno'
 import { Tanda, useApuntaHecho } from './Tanda'
 
-const MODULO = 'division-decimales'
+export const MODULO_DIV = 'division-decimales'
 type Fase = 'mover' | 'grupo' | 'q' | 'r' | 'prod' | 'sig' | 'fin'
 type Msg = { clase: 'mal' | 'bien' | 'nota'; texto: string } | null
 
@@ -21,7 +22,7 @@ function Campo({ valor, set, alEnviar, ancho = 4, etiqueta, auto = true }: { val
   )
 }
 
-function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean; alAcabar: (fallos: number) => void }) {
+export function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean; alAcabar: (fallos: number) => void }) {
   const mv = quitaComa(p.a, p.b)
   const c: Cuenta = divide(mv.D, mv.d)!
   const lista = acciones(c)
@@ -37,11 +38,14 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
   const [marcada, setMarcada] = useState<number | null>(null)
   const id = `${fmt(p.a)}:${fmt(p.b)}`
   const apuntaHecho = useApuntaHecho()
+  const [H] = useState(nuevaHoja)
+  const restoMal = useRef(0)
 
   const limpia = () => { setT1(''); setT2(''); setIntentos(0) }
-  const falla = (f: Fallo | Fallo[], alRevelar: () => void, revelado: string) => {
+  const falla = (f: Fallo | Fallo[], alRevelar: () => void, revelado: string, puso: string) => {
     const fs = Array.isArray(f) ? f : [f]
-    fs.forEach((x) => apunta({ modulo: MODULO, problema: id, tipo: x.tipo }))
+    H.falla(puso, fs.map((x) => x.texto).join(' '))
+    fs.forEach((x) => apunta({ modulo: MODULO_DIV, problema: id, tipo: x.tipo }))
     setFallos((k) => k + 1)
     if (intentos >= 1) {
       setMsg({ clase: 'mal', texto: fs.map((x) => x.texto).join(' ') + ' ' + revelado })
@@ -54,20 +58,23 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
   const acierta = (texto?: string) => { setMsg(texto ? { clase: 'bien', texto } : null); limpia() }
   const terminar = () => setFase('fin')
 
+  /** «3,5 : 0,7 → 35 : 7»: los fallos al mover la coma se quedan con esta línea */
+  const ponMovida = () => H.pon({ k: 'l', t: `${fmt(p.a)} : ${fmt(p.b)} → ⟦${fmt(mv.D)} : ${mv.d}⟧` })
   // ---- pasos
   const comprobarMover = () => {
     const r = diagMover(p.a, p.b, t1, t2)
     if (r.ok) {
-      acierta(r.nota)
+      acierta(r.nota); ponMovida()
       setFase(soloComa ? 'fin' : 'grupo')
       return
     }
     if (r.fallo.tipo === 'formato') { setMsg({ clase: 'nota', texto: r.fallo.texto }); return }
-    apunta({ modulo: soloComa ? MODULO + '-coma' : MODULO, problema: id, tipo: r.fallo.tipo })
+    apunta({ modulo: soloComa ? MODULO_DIV + '-coma' : MODULO_DIV, problema: id, tipo: r.fallo.tipo })
+    H.falla(`${t1} : ${t2}`, r.fallo.texto)
     setFallos((k) => k + 1)
     if (intentos >= 1) {
       setMsg({ clase: 'mal', texto: `${r.fallo.texto} Queda ${fmt(mv.D)} : ${mv.d}.` })
-      limpia()
+      limpia(); ponMovida()
       if (soloComa) setFase('fin'); else setFase('grupo')
     } else { setIntentos(1); setMsg({ clase: 'mal', texto: r.fallo.texto }) }
   }
@@ -76,7 +83,7 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
     const f = diagGrupo(c, e)
     const avanza = () => { setN(c.empiezaCero ? 2 : 1); setFase('q'); setMarcada(null); limpia() }
     if (!f) { acierta(); avanza(); return }
-    falla(f, avanza, c.empiezaCero ? 'Lo pongo yo: «0,» y seguimos.' : 'Te lo marco y seguimos.')
+    falla(f, avanza, c.empiezaCero ? 'Lo pongo yo: «0,» y seguimos.' : 'Te lo marco y seguimos.', e === 'nocabe' ? 'No cabe' : `Empezar con ${c.cifras.slice(0, e + 1).join('')}`)
   }
 
   const comprobarQ = () => {
@@ -89,12 +96,12 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
     const avanza = () => { setN(n + (conLaComa ? 2 : 1)); if (conLaComa) setComaYa(true); setFase('r'); limpia() }
     if (fs.length === 0) { acierta(); avanza(); return }
     const bien = (conLaComa ? ',' : '') + c.pasos[i].q
-    falla(fs, avanza, `Lo pongo yo: ${bien}.`)
+    falla(fs, avanza, `Lo pongo yo: ${bien}.`, `Cociente: ${txt}`)
   }
 
   const saltar = () => {
     const f = diagSaltar(c, i)
-    falla(f, () => {}, '')
+    falla(f, () => {}, '', 'No cabe: bajo otra cifra')
     setIntentos(0)
   }
 
@@ -104,6 +111,7 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
     if (restoBien(c, i, r)) { acierta(); setN(n + 1); setFase('sig'); return }
     // no se cuenta aún: primero averiguamos si falla la multiplicación o la resta
     setMsg({ clase: 'mal', texto: `Ese resto no es. Vamos por partes: ¿cuánto es ${c.pasos[i].q} × ${c.d}?` })
+    restoMal.current = r
     setT1(''); setFase('prod')
   }
 
@@ -111,7 +119,9 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
     const pr = Number(t1.trim())
     if (t1.trim() === '' || !Number.isInteger(pr)) return
     const f = diagProducto(c, i, pr)
-    apunta({ modulo: MODULO, problema: id, tipo: f.tipo })
+    apunta({ modulo: MODULO_DIV, problema: id, tipo: f.tipo })
+    // si la multiplicación está bien, lo que falló fue la resta: solo se enseña el resto que puso
+    H.falla(`Resto: ${restoMal.current}` + (pr === c.pasos[i].q * c.d ? '' : ` (con ${c.pasos[i].q} × ${c.d} = ${pr})`), f.texto)
     setFallos((k) => k + 1)
     if (intentos >= 1) {
       setMsg({ clase: 'mal', texto: `${f.texto.split('.')[0]}. El resto es ${c.pasos[i].r}.` })
@@ -129,9 +139,17 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
     }
     if (!f) { acierta(); avanza(); return }
     const txt = { bajar: 'Bajamos la siguiente cifra.', cero: 'Añadimos un 0.', fin: 'Hemos terminado.' }[bien]
-    falla(f, avanza, txt)
+    falla(f, avanza, txt, { bajar: 'Bajar la siguiente cifra', cero: 'Añadir un 0', fin: 'He terminado' }[e])
   }
 
+  const guarda = () => {
+    if (!soloComa) {
+      H.pon({ k: 'd', a: p.a, b: p.b })
+      H.pon({ k: 'l', t: `${fmt(p.a)} : ${fmt(p.b)} = ⟦${c.cociente}⟧` })
+    }
+    apuntaHecho({ modulo: soloComa ? MODULO_DIV + '-coma' : MODULO_DIV, problema: id, tipo: 'hecho', fallos, datos: { ...datosHoja(`${fmt(p.a)} : ${fmt(p.b)}`, H.pasos) } })
+    alAcabar(fallos)
+  }
   const v = vista(c, n)
   const p0 = c.pasos[i]
   return (
@@ -209,7 +227,7 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
       {fase === 'fin' && (
         <div class="tarea">
           <p class="resultado">{soloComa ? `${fmt(p.a)} : ${fmt(p.b)} → ${fmt(mv.D)} : ${mv.d}` : `${fmt(p.a)} : ${fmt(p.b)} = ${c.cociente}`}</p>
-          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo: soloComa ? MODULO + '-coma' : MODULO, problema: id, tipo: 'hecho', fallos }); alAcabar(fallos) }}>Siguiente</button>
+          <button class="principal" autoFocus onClick={guarda}>Siguiente</button>
         </div>
       )}
     </div>
@@ -219,7 +237,7 @@ function UnaDivision({ p, soloComa, alAcabar }: { p: Problema; soloComa: boolean
 export function Practica({ nivel, soloComa = false, volver }: { nivel: number; soloComa?: boolean; volver: () => void }) {
   return (
     <Tanda clave={soloComa ? 'division/coma' : 'division/' + nivel} nueva={() => (soloComa ? tandaComa(10) : tanda(nivel, 5))}
-      idDe={(p) => p.id} volver={volver} textoOtra="Otra tanda" tituloFin="Tanda terminada"
+      idDe={(p) => p.id} volver={volver} guardado={(p) => [soloComa ? MODULO_DIV + '-coma' : MODULO_DIV, `${fmt(p.a)}:${fmt(p.b)}`]} textoOtra="Otra tanda" tituloFin="Tanda terminada"
       pinta={(p, sigue) => <UnaDivision p={p} soloComa={soloComa} alAcabar={sigue} />} />
   )
 }

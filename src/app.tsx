@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'preact/hooks'
 import { Explicacion } from './componentes/Explicacion'
+import { TarjetaHechos } from './componentes/HojaGuardada'
+import { MODULOS_DE, MisHechos } from './pantallas/MisHechos'
 import { Practica } from './componentes/Practica'
 import { NOMBRE_TRIMESTRE, TEMARIO, trimestreAbierto, type Modulo } from './contenido/temario'
 import { Buscador } from './componentes/Buscador'
@@ -121,6 +123,7 @@ function Asignatura({ id }: { id: string }) {
 }
 
 function Division({ sub, nivel }: { sub?: string; nivel?: string }) {
+  const mods = ['division-decimales', 'division-decimales-coma']
   if (sub === 'explicacion') return <><h2>Cómo se divide con decimales</h2><Explicacion /></>
   if (sub === 'practica') {
     const n = Number(nivel) || 1
@@ -134,6 +137,7 @@ function Division({ sub, nivel }: { sub?: string; nivel?: string }) {
         <span class="nombre">▶ Ver la explicación</span>
         <span class="suave">Tres ejemplos, paso a paso y con voz. Puedes pararla y repetir cada paso.</span>
       </a>
+      <TarjetaHechos tema="division" modulos={mods} />
       <h3>Practicar</h3>
       {NIVELES.map((l) => (
         <a class="tarjeta modulo" href={`#/mates/division/practica/${l.n}`} key={l.n}>
@@ -166,6 +170,7 @@ export function App() {
   else if (r[0] === 'informe') cuerpo = <Informe />
   else if (r[0] === 'muestra-ingles') cuerpo = <MuestraIngles />
   else if (r[0] === 'meca') cuerpo = <Mecanografia leccion={r[1]} ejercicio={r[2]} />
+  else if (r[0] === 'mates' && r[2] === 'hechos' && MODULOS_DE[r[1]]) cuerpo = <MisHechos key={r[1]} tema={r[1]} />
   else if (r[0] === 'mates' && r[1] === 'mcm') cuerpo = <Mcm sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'naturales') cuerpo = <Naturales sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'enteros') cuerpo = <Enteros sub={r[2]} />

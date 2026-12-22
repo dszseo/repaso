@@ -336,3 +336,28 @@ button.enlace:hover { color: var(--acento); }
 details.trimestre { margin: 10px 0 16px; }
 details.trimestre > summary { cursor: pointer; padding: 8px 4px; font-size: 1.15rem; list-style-position: inside; }
 details.trimestre > summary .nombre-trimestre { font-weight: 600; }
+
+/* ejercicios guardados, con sus pasos (22/12) */
+.pasos-guardados { flex-flow: row wrap; gap: 12px 28px; align-items: flex-start; max-width: 860px; box-sizing: border-box; }
+.paso-g { flex: 1 1 100%; min-width: 0; }
+.paso-g.r { flex: 0 1 auto; max-width: 320px; }
+.paso-g .linea-nat { font-size: 1.4rem; }
+.paso-g *, .hoja-guardada .enunciado-problema { animation: none; }
+.fallos-g { list-style: none; margin: 6px 0 2px; padding: 0; max-width: 640px; }
+.fallos-g li { background: #fbeae4; color: var(--mal); border-radius: 10px; padding: 8px 12px; margin-top: 4px; font-size: 1rem; }
+.ya-hecho h3 { font-size: 1.4rem; margin: 10px 0; }
+.dia-hechos { margin: 20px 0 8px; }
+.dia-hechos::first-letter { text-transform: uppercase; }
+.hecho { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; margin-bottom: 8px; max-width: 860px; }
+.hecho summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 12px 16px; cursor: pointer; }
+.hecho-titulo { flex: 1 1 240px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.hecho-nota { color: var(--bien); font-weight: 600; }
+.hecho-nota.con { color: var(--mal); }
+.hecho-dentro { padding: 0 16px 14px; }
+.hecho .cuaderno-nat { border: 0; padding: 4px 0; }
+@media (max-width: 600px) {
+  .pasos-guardados .dos-tres th, .pasos-guardados .dos-tres td { min-width: 0; padding: 6px 8px; overflow-wrap: anywhere; }
+  .hecho .pasos-guardados .paso-g .linea-nat { font-size: 1.2rem; }
+}
+.fallos-g strong { display: block; }
+@media (max-width: 600px) { .pasos-guardados .dos-tres th { overflow-wrap: normal; font-size: .8rem; } }

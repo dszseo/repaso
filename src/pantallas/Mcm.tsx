@@ -1,7 +1,8 @@
 // mcm y MCD (recuperación de la 1.ª evaluación): explicación con voz, práctica paso a paso,
 // los ejercicios de su hoja y sus apuntes, sin ayudas, y problemas.
-import { PasoMcm } from '../componentes/PasoMcm'
+import { MODULO_MCM, PasoMcm } from '../componentes/PasoMcm'
 import { SinAyuda, UnProblema } from '../componentes/ProblemaMcm'
+import { TarjetaHechos } from '../componentes/HojaGuardada'
 import { Tanda } from '../componentes/Tanda'
 import { Reproductor, type EscenaR } from '../componentes/Reproductor'
 import { TablaRaya } from '../componentes/TablaRaya'
@@ -115,7 +116,7 @@ function nuevaTanda(modo: Modo): Item[] {
 
 export function TandaMcm({ modo, volver }: { modo: Modo; volver: () => void }) {
   return (
-    <Tanda clave={'mcm/' + modo} nueva={() => nuevaTanda(modo)} idDe={(it) => it.id} volver={volver}
+    <Tanda clave={'mcm/' + modo} nueva={() => nuevaTanda(modo)} idDe={(it) => it.id} volver={volver} guardado={(it) => [MODULO_MCM, it.id]}
       pinta={(it, sigue) => it.problema ? <UnProblema pb={PROBLEMAS_MCM.find((p) => p.id === it.problema)!} alAcabar={sigue} />
         : modo === 'sin-ayuda' ? <SinAyuda nums={it.nums!} id={it.id} alAcabar={sigue} />
           : <PasoMcm nums={it.nums!} id={it.id} soloDescomponer={modo === 'descomponer'} alAcabar={sigue} />} />
@@ -135,6 +136,7 @@ export function Mcm({ sub }: { sub?: string }) {
         <span class="nombre">▶ Ver la explicación</span>
         <span class="suave">Con los ejemplos de tus apuntes, paso a paso y con voz.</span>
       </a>
+      <TarjetaHechos tema="mcm" modulos={[MODULO_MCM]} />
       <h3>Practicar</h3>
       {MODOS.map((x) => (
         <a class="tarjeta modulo" href={`#/mates/mcm/${x.id}`} key={x.id}>

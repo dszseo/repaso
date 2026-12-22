@@ -3,6 +3,7 @@
 // Lo que hay que mirar en cada momento va resaltado en amarillo (lo pidió el usuario).
 import { Fragment } from 'preact'
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { TarjetaHechos } from '../componentes/HojaGuardada'
 import { Tanda, useApuntaHecho } from '../componentes/Tanda'
 import { Reproductor, type EscenaR } from '../componentes/Reproductor'
 import guion from '../contenido/explicacion-naturales.json'
@@ -10,6 +11,8 @@ import { COMBINADAS, MISMA_BASE, POTENCIAS, PROBLEMAS_NAT, RAICES, type ItemPot,
 import {
   type Fallo, type Nodo, type TipoNat, aplica, aplicaSignos, busca, esSignos, signoQueQueda, compruebaCuenta, idsDe, lee, posibles, resuelve, resultadoDe, sePuede, sup, texto, trozos,
 } from '../lib/combinadas'
+import { idPot, tablaNat, textoPot } from '../lib/hechos'
+import { type FalloHoja, type PasoHoja, datosHoja, lineaDe, nuevaHoja } from '../lib/hoja'
 import { type Evento, apunta, leeRegistro } from '../lib/registro'
 
 export const MODULO_NAT = 'naturales'
@@ -140,18 +143,23 @@ export function useFallos(id: string, modulo = MODULO_NAT) {
   const [fallos, setFallos] = useState(0)
   const [intentos, setIntentos] = useState(0)
   const [msg, setMsg] = useState<Msg>(null)
-  const falla = (f: { tipo: Evento['tipo']; texto: string }, revela: () => void, revelado: string) => {
+  const [H] = useState(nuevaHoja) // sus pasos, para guardarlos al terminar
+  const falla = (f: { tipo: Evento['tipo']; texto: string }, revela: () => void, revelado: string, puso: string) => {
     apunta({ modulo, problema: id, tipo: f.tipo })
+    H.falla(puso, f.texto)
     setFallos((k) => k + 1)
     if (intentos >= 1) { setMsg({ clase: 'mal', texto: `${f.texto} ${revelado}`.trim() }); setIntentos(0); revela() }
     else { setIntentos(1); setMsg({ clase: 'mal', texto: f.texto }) }
   }
   const acierta = (m: Msg = null) => { setIntentos(0); setMsg(m) }
-  return { fallos, intentos, msg, setMsg, falla, acierta }
+  return { fallos, intentos, msg, setMsg, falla, acierta, H }
 }
 
 // ======================= operaciones combinadas paso a paso =======================
 interface Linea { arbol: Nodo; nuevo?: number }
+const QUE_OP: Record<string, string> = { '+': 'la suma', '−': 'la resta', '·': 'la multiplicación', ':': 'la división' }
+/** Cómo se llama la operación que ha tocado (para apuntar un fallo de orden). */
+export const opDe = (n: Nodo) => (n.k === 'op' ? QUE_OP[n.op] : n.k === 'pot' ? 'la potencia' : 'la raíz')
 
 function DibujaLinea({ arbol, marcados, tocar, pista }: { arbol: Nodo; marcados?: Set<number>; tocar?: (id: number) => void; pista?: number }) {
   const ts = trozos(arbol)
@@ -180,6 +188,8 @@ export function PasoCombinada({ c, alAcabar, modo, modulo = MODULO_NAT }: { c: {
   const [pista, setPista] = useState<number | undefined>()
   const [fallosOrden, setFallosOrden] = useState(0)
   const F = useFallos(c.id, modulo)
+  useState(() => F.H.pon({ k: 'l', t: texto(inicial) }))
+  const guardaLinea = (arbol: Nodo, nuevo: number) => F.H.pon(arbol.k === 'num' ? { k: 'f', t: fmt(arbol.v) } : { k: 'l', t: lineaDe(arbol, nuevo) })
   const negativos = modulo !== MODULO_NAT
   const actual = lineas[lineas.length - 1].arbol
   const terminado = actual.k === 'num'
@@ -189,12 +199,14 @@ export function PasoCombinada({ c, alAcabar, modo, modulo = MODULO_NAT }: { c: {
     const r = sePuede(actual, id)
     if (r.ok) { setElegido(id); setPista(undefined); setFallosOrden(0); F.acierta(null); return }
     apunta({ modulo, problema: c.id, tipo: r.fallo.tipo })
+    F.H.falla(`Hacer primero ${opDe(busca(actual, id)!)}`, r.fallo.texto)
     F.setMsg({ clase: 'mal', texto: r.fallo.texto + (fallosOrden >= 1 ? ' Toca la que está en amarillo.' : '') })
     if (fallosOrden >= 1) setPista((posibles(actual).find(esSignos) ?? posibles(actual)[0])?.id)
     setFallosOrden((k) => k + 1)
   }
   const sigueSignos = () => {
     const { arbol, nuevoId } = aplicaSignos(actual, elegido!)
+    guardaLinea(arbol, nuevoId)
     setLineas([...lineas, { arbol, nuevo: nuevoId }])
     setElegido(null); setV('')
   }
@@ -203,10 +215,11 @@ export function PasoCombinada({ c, alAcabar, modo, modulo = MODULO_NAT }: { c: {
     const bien = signoQueQueda(n)
     if (sg === bien) { F.acierta(null); sigueSignos(); return }
     const fuera = (n as { op: string }).op, dentro = (n as { b: { v: number } }).b.v < 0 ? '−' : '+'
-    F.falla({ tipo: 'dobles_signos', texto: `${fuera} y ${dentro}: ${fuera === dentro ? 'signos iguales dan +' : 'signos distintos dan −'}.` }, sigueSignos, '')
+    F.falla({ tipo: 'dobles_signos', texto: `${fuera} y ${dentro}: ${fuera === dentro ? 'signos iguales dan +' : 'signos distintos dan −'}.` }, sigueSignos, '', sg)
   }
   const sigue = (valor: number) => {
     const { arbol, nuevoId } = aplica(actual, elegido!, valor)
+    guardaLinea(arbol, nuevoId)
     setLineas([...lineas, { arbol, nuevo: nuevoId }])
     setElegido(null); setV('')
   }
@@ -216,10 +229,10 @@ export function PasoCombinada({ c, alAcabar, modo, modulo = MODULO_NAT }: { c: {
     if (isNaN(x)) { F.setMsg({ clase: 'nota', texto: 'Escribe el resultado con un número.' }); return }
     const r = compruebaCuenta(n, x)
     if (r.ok) { F.acierta(null); sigue(x) }
-    else F.falla(r.fallo, () => sigue(resultadoDe(n)), `Es ${fmt(resultadoDe(n))}.`)
+    else F.falla(r.fallo, () => sigue(resultadoDe(n)), `Es ${fmt(resultadoDe(n))}.`, `${texto(n)} = ${fmt(x)}`)
   }
   const fallosTotal = F.fallos + 0
-  const termina = () => { apuntaHecho({ modulo, problema: c.id, tipo: 'hecho', fallos: fallosTotal, datos: { modo } }); alAcabar(fallosTotal) }
+  const termina = () => { apuntaHecho({ modulo, problema: c.id, tipo: 'hecho', fallos: fallosTotal, datos: { modo, ...datosHoja(texto(inicial), F.H.pasos) } }); alAcabar(fallosTotal) }
   const nElegido = elegido !== null ? busca(actual, elegido) : null
 
   return (
@@ -285,6 +298,7 @@ export function SinAyudaComb({ c, alAcabar, modulo = MODULO_NAT }: { c: { id: st
     if (!ok) apunta({ modulo, problema: c.id, tipo: 'sin_ayuda', datos: { puso: x } })
     setHecho(ok)
   }
+  const pasos = (): PasoHoja[] => [...sol.lineas.slice(0, -1).map((t): PasoHoja => ({ k: 'l', t })), { k: 'f', t: fmt(sol.valor), ...(hecho ? {} : { x: [[fmt(num(v)), '']] as FalloHoja[] }) }]
   return (
     <div class="paso-nat">
       <div class="op linea-nat actual">{bonita(c.expr)}</div>
@@ -298,7 +312,7 @@ export function SinAyudaComb({ c, alAcabar, modulo = MODULO_NAT }: { c: { id: st
         <div class="tarea">
           <p class={'mensaje ' + (hecho ? 'bien' : 'mal')}>{hecho ? '¡Bien!' : `El resultado es ${fmt(sol.valor)}. Compara con tu cuaderno para ver en qué línea cambia:`}</p>
           {!hecho && <div class="cuaderno-nat pequena">{sol.lineas.map((l, i) => <div key={i} class="op linea-nat pasada">{l}</div>)}</div>}
-          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo, problema: c.id, tipo: 'hecho', fallos: hecho ? 0 : 1, datos: { modo: 'sin-ayuda' } }); alAcabar(hecho ? 0 : 1) }}>Siguiente</button>
+          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo, problema: c.id, tipo: 'hecho', fallos: hecho ? 0 : 1, datos: { modo: 'sin-ayuda', ...datosHoja(bonita(c.expr), pasos()) } }); alAcabar(hecho ? 0 : 1) }}>Siguiente</button>
         </div>
       )}
     </div>
@@ -306,8 +320,6 @@ export function SinAyudaComb({ c, alAcabar, modulo = MODULO_NAT }: { c: { id: st
 }
 
 // ======================= potencias y raíces =======================
-const idPot = (x: ItemPot) => x.tipo === 'pot' ? `p-${x.base}-${x.exp}` : x.tipo === 'raiz' ? `r-${x.n}` : x.tipo === 'producto' ? `mb-${x.base}-${x.exps.join('-')}` : `mb-${x.base}-${x.a}-${x.b}`
-
 function ExpPot({ base, exp }: { base: number; exp: number }) { return <>{base}{exp !== 1 && <sup>{exp}</sup>}</> }
 
 export function UnaPotencia({ it, alAcabar }: { it: ItemPot; alAcabar: (f: number) => void }) {
@@ -338,9 +350,14 @@ export function UnaPotencia({ it, alAcabar }: { it: ItemPot; alAcabar: (f: numbe
       const tipo: TipoNat = c.a / c.b === x ? 'misma_base_cociente_divide' : c.a + c.b === x ? 'misma_base_cociente_suma' : 'misma_base_otro'
       f = { tipo, texto: tipo === 'misma_base_cociente_divide' ? 'Los exponentes no se dividen: al dividir potencias de la misma base, se RESTAN.' : tipo === 'misma_base_cociente_suma' ? 'Al dividir no se suman: los exponentes se RESTAN.' : `Al dividir potencias de la misma base, los exponentes se restan${c.b === 1 ? ' (el que no lleva exponente tiene un 1)' : ''}.` }
     }
-    F.falla(f, () => setFin(true), `Es ${bien}.`)
+    F.falla(f, () => setFin(true), `Es ${bien}.`, conBase(x))
   }
-  const siguiente = () => { apuntaHecho({ modulo: MODULO_NAT, problema: id, tipo: 'hecho', fallos: F.fallos, datos: { modo: it.tipo === 'pot' || it.tipo === 'raiz' ? 'potencias' : 'misma-base' } }); alAcabar(F.fallos) }
+  const conBase = (x: number) => (nodo ? fmt(x) : `${it.tipo === 'producto' || it.tipo === 'cociente' ? it.base : ''}${sup(x)}`)
+  const siguiente = () => {
+    F.H.pon({ k: 'l', t: `${textoPot(it)} = ⟦${conBase(bien)}⟧` })
+    apuntaHecho({ modulo: MODULO_NAT, problema: id, tipo: 'hecho', fallos: F.fallos, datos: { modo: nodo ? 'potencias' : 'misma-base', ...datosHoja(textoPot(it), F.H.pasos) } })
+    alAcabar(F.fallos)
+  }
   return (
     <div class="paso-nat">
       <div class="fila-campos">
@@ -372,7 +389,7 @@ export function UnProblemaNat({ pb, alAcabar, modulo = MODULO_NAT }: { pb: Probl
   }
   const elige = (o: string) => {
     if (o === p.cuenta) { F.acierta(null); setFase('resultado'); return }
-    F.falla({ tipo: 'problema_operacion', texto: `${bonita(o)} no sirve para esto. Piensa: ${p.pregunta.charAt(0).toLowerCase() + p.pregunta.slice(1)}` }, () => setFase('resultado'), `La cuenta es ${bonita(p.cuenta)}.`)
+    F.falla({ tipo: 'problema_operacion', texto: `${bonita(o)} no sirve para esto. Piensa: ${p.pregunta.charAt(0).toLowerCase() + p.pregunta.slice(1)}` }, () => setFase('resultado'), `La cuenta es ${bonita(p.cuenta)}.`, bonita(o))
   }
   const comprueba = () => {
     const x = num(v)
@@ -380,9 +397,13 @@ export function UnProblemaNat({ pb, alAcabar, modulo = MODULO_NAT }: { pb: Probl
     if (x === p.resultado) { F.acierta({ clase: 'bien', texto: `${bonita(p.cuenta)} = ${fmt(p.resultado)} ${p.unidad}` }); avanza(); return }
     const n = lee(p.cuenta)
     const r = n.k === 'op' && n.a.k === 'num' && n.b.k === 'num' ? compruebaCuenta(n, x) : null
-    F.falla({ tipo: 'problema_cuenta', texto: r && !r.ok ? r.fallo.texto : `${bonita(p.cuenta)} no da ${x}.` }, avanza, `Es ${fmt(p.resultado)}.`)
+    F.falla({ tipo: 'problema_cuenta', texto: r && !r.ok ? r.fallo.texto : `${bonita(p.cuenta)} no da ${x}.` }, avanza, `Es ${fmt(p.resultado)}.`, `${bonita(p.cuenta)} = ${fmt(x)}`)
   }
-  const terminar = () => { apuntaHecho({ modulo, problema: pb.id, tipo: 'hecho', fallos: F.fallos, datos: { modo: 'problema' } }); alAcabar(F.fallos) }
+  const terminar = () => {
+    F.H.pon(tablaNat(pb))
+    apuntaHecho({ modulo, problema: pb.id, tipo: 'hecho', fallos: F.fallos, datos: { modo: 'problema', ...datosHoja('Problema', F.H.pasos, pb.texto) } })
+    alAcabar(F.fallos)
+  }
   return (
     <div class="problema">
       <p class="enunciado-problema">{pb.texto}</p>
@@ -425,6 +446,7 @@ export function ProblemaSinAyuda({ pb, alAcabar, modulo = MODULO_NAT }: { pb: Pr
     setHecho(r)
   }
   const fallos = hecho ? hecho.filter((x) => !x).length : 0
+  const malas = (): FalloHoja[] => pb.soluciones.flatMap((s, i): FalloHoja[] => (hecho![i] ? [] : [[`${vs[i].trim() || 'nada'} ${s.unidad}`, s.texto]]))
   return (
     <div class="problema">
       <p class="enunciado-problema">{pb.texto}</p>
@@ -441,7 +463,7 @@ export function ProblemaSinAyuda({ pb, alAcabar, modulo = MODULO_NAT }: { pb: Pr
         <div class="tarea">
           <p class={'mensaje ' + (fallos ? 'mal' : 'bien')}>{fallos ? 'No todo está bien. Así se hace:' : '¡Bien!'}</p>
           {fallos > 0 && <TablaProblema pb={pb} pasos={pb.pasos.length} datos solucion ultimoMarcado={false} />}
-          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo, problema: pb.id, tipo: 'hecho', fallos, datos: { modo: 'sin-ayuda' } }); alAcabar(fallos) }}>Siguiente</button>
+          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo, problema: pb.id, tipo: 'hecho', fallos, datos: { modo: 'sin-ayuda', ...datosHoja('Problema', [{ ...tablaNat(pb), ...(fallos ? { x: malas() } : {}) }], pb.texto) } }); alAcabar(fallos) }}>Siguiente</button>
         </div>
       )}
     </div>
@@ -491,6 +513,7 @@ function nuevaTanda(modo: Modo): Item[] {
 export function TandaNat({ modo, volver }: { modo: Modo; volver: () => void }) {
   return (
     <Tanda clave={'naturales/' + modo} nueva={() => nuevaTanda(modo)} volver={volver}
+      guardado={(it) => [MODULO_NAT, it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : idPot(it.it)]}
       idDe={(it) => it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : idPot(it.it)}
       pinta={(it, sigue) => it.k === 'pot' ? <UnaPotencia it={it.it} alAcabar={sigue} />
         : it.k === 'prob' ? (modo === 'sin-ayuda' ? <ProblemaSinAyuda pb={it.pb} alAcabar={sigue} /> : <UnProblemaNat pb={it.pb} alAcabar={sigue} />)
@@ -512,6 +535,7 @@ export function Naturales({ sub }: { sub?: string }) {
         <span class="nombre">▶ Ver la explicación</span>
         <span class="suave">El orden de las operaciones, corchetes, potencias, raíces y un problema de tu hoja. Con voz.</span>
       </a>
+      <TarjetaHechos tema="naturales" modulos={[MODULO_NAT]} />
       <h3>Practicar</h3>
       {MODOS_NAT.map((x) => (
         <a class="tarjeta modulo" href={`#/mates/naturales/${x.id}`} key={x.id}>

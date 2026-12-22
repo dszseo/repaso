@@ -5,17 +5,22 @@
 // La tanda se guarda en el navegador: si sale y vuelve más tarde, le salen los mismos ejercicios.
 import type { ComponentChildren } from 'preact'
 import { useRef, useState } from 'preact/hooks'
-import { apunta, type Evento } from '../lib/registro'
+import { hechoDe } from '../lib/hechos'
+import { apunta, idDe as idDeEvento, type Evento } from '../lib/registro'
+import { TextoFr } from './DibujoFr'
+import { HojaGuardada, buscaHecho } from './HojaGuardada'
 
-interface Guardada<T> { lista: T[]; hechos: Record<number, number>; t: number }
+/** «ev»: el evento «hecho» de cada ejercicio, para enseñar luego sus pasos. */
+interface Guardada<T> { lista: T[]; hechos: Record<number, number>; ev?: Record<number, string>; t: number }
 const PREFIJO = 'repaso.tanda.'
 const CADUCA = 14 * 24 * 3600 * 1000
 
-function lee<T>(clave: string): Guardada<T> | null {
+function lee<T>(clave: string, conPasos: boolean): Guardada<T> | null {
   try {
     const g = JSON.parse(localStorage.getItem(PREFIJO + clave) ?? 'null') as Guardada<T> | null
     if (!g || !Array.isArray(g.lista) || !g.lista.length || Date.now() - g.t > CADUCA) return null
-    if (Object.keys(g.hechos ?? {}).length >= g.lista.length) return null // ya terminada: una nueva
+    // ya terminada: si se pueden ver los pasos, sigue ahí hasta que pida otra; si no, una nueva
+    if (!conPasos && Object.keys(g.hechos ?? {}).length >= g.lista.length) return null
     return g
   } catch { return null }
 }
@@ -27,18 +32,20 @@ export function useApuntaHecho() {
   return (e: Omit<Evento, 't'>) => { if (!ya.current) { ya.current = true; apunta(e) } }
 }
 
-export function Tanda<T>({ clave, nueva, idDe, pinta, volver, textoOtra = 'Otra vez', tituloFin = 'Terminado' }: {
+export function Tanda<T>({ clave, nueva, idDe, pinta, guardado, volver, textoOtra = 'Otra vez', tituloFin = 'Terminado' }: {
   /** módulo y modo: con ella se guarda la tanda */
   clave: string
   nueva: () => T[]
   idDe: (x: T) => string
   pinta: (x: T, alAcabar: (fallos: number) => void) => ComponentChildren
+  /** [módulo, id] con que se apunta en el registro: un ejercicio hecho se enseña con sus pasos (Mates, 22/12) */
+  guardado?: (x: T) => [string, string]
   volver: () => void
   textoOtra?: string
   tituloFin?: string
 }) {
   const [g, setG] = useState<Guardada<T>>(() => {
-    const vieja = lee<T>(clave)
+    const vieja = lee<T>(clave, !!guardado)
     if (vieja) return vieja
     const n = { lista: nueva(), hechos: {}, t: Date.now() }
     guarda(clave, n)
@@ -53,6 +60,9 @@ export function Tanda<T>({ clave, nueva, idDe, pinta, volver, textoOtra = 'Otra 
   const [abiertos, setAbiertos] = useState<Set<number>>(() => new Set(k >= 0 ? [k] : []))
   // cambia cada vez que empieza una tanda nueva, para que no se reutilicen los ejercicios de la anterior
   const [ronda, setRonda] = useState(0)
+  // los hechos que está repitiendo: empiezan en blanco, sin borrar el anterior
+  const [repite, setRepite] = useState<Record<number, number>>({})
+  const veces = useRef(0)
 
   const ir = (i: number) => {
     setK(i)
@@ -61,14 +71,21 @@ export function Tanda<T>({ clave, nueva, idDe, pinta, volver, textoOtra = 'Otra 
   }
   const acaba = (i: number) => (fallos: number) => {
     const hechos = g.hechos[i] === undefined ? { ...g.hechos, [i]: fallos } : g.hechos
-    const n = { ...g, hechos, t: Date.now() }
+    const e = guardado && buscaHecho(guardado(g.lista[i]))
+    const n = { ...g, hechos, ev: e ? { ...g.ev, [i]: idDeEvento(e) } : g.ev, t: Date.now() }
     setG(n); guarda(clave, n)
+    if (guardado) { setRepite(({ [i]: _, ...r }) => r); setAbiertos((a) => new Set([...a].filter((x) => x !== i))) }
     ir(primeroSinHacer(hechos, i + 1))
   }
   const otra = () => {
     const n = { lista: nueva(), hechos: {}, t: Date.now() }
-    setG(n); guarda(clave, n); setRonda((r) => r + 1); setAbiertos(new Set([0])); setK(0); scrollTo(0, 0)
+    setG(n); guarda(clave, n); setRonda((r) => r + 1); setRepite({}); setAbiertos(new Set([0])); setK(0); scrollTo(0, 0)
   }
+
+  /** se enseña como quedó, con sus pasos */
+  const visto = (i: number) => !!guardado && g.hechos[i] !== undefined && !repite[i]
+  const eVisto = k >= 0 && visto(k) ? buscaHecho(guardado!(g.lista[k]), g.ev?.[k]) : undefined
+  const sig = k >= 0 ? primeroSinHacer(g.hechos, k + 1) : -1
 
   const total = g.lista.length
   const hechos = Object.keys(g.hechos).length
@@ -102,8 +119,18 @@ export function Tanda<T>({ clave, nueva, idDe, pinta, volver, textoOtra = 'Otra 
         </div>
       )}
 
-      {g.lista.map((x, i) => abiertos.has(i) && (
-        <div key={ronda + '-' + i + '-' + idDe(x)} hidden={i !== k}>
+      {k >= 0 && visto(k) && (
+        <div class="ya-hecho" key={'v' + k}>
+          {eVisto ? <><h3>{hechoDe(eVisto).titulo !== 'Problema' && <TextoFr s={hechoDe(eVisto).titulo} />}</h3><HojaGuardada e={eVisto} /></> : <p class="mensaje nota">Este ya lo has hecho, pero no están guardados los pasos.</p>}
+          <div class="fila-campos">
+            <button class="principal" onClick={() => ir(sig)}>{sig >= 0 ? 'Ir al siguiente sin hacer' : 'Terminar'}</button>
+            <button onClick={() => { setRepite({ ...repite, [k]: ++veces.current }); setAbiertos((a) => new Set([...a, k])) }}>Hacerlo otra vez</button>
+          </div>
+        </div>
+      )}
+
+      {g.lista.map((x, i) => abiertos.has(i) && !visto(i) && (
+        <div key={ronda + '-' + i + '-' + idDe(x) + '-' + (repite[i] ?? 0)} hidden={i !== k}>
           {pinta(x, acaba(i))}
         </div>
       ))}

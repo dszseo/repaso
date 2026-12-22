@@ -3,6 +3,8 @@
 import { useState } from 'preact/hooks'
 import type { ProblemaMcm } from '../contenido/mcm-problemas'
 import { escribe, factores, mcd, mcm, valor, type TipoMcm } from '../lib/mcm'
+import { tablaMcm } from '../lib/hechos'
+import { type FalloHoja, type PasoHoja, datosHoja, nuevaHoja, pasosMcm } from '../lib/hoja'
 import { apunta } from '../lib/registro'
 import { useApuntaHecho } from './Tanda'
 import { MODULO_MCM, PasoMcm } from './PasoMcm'
@@ -13,6 +15,7 @@ const num = (s: string) => (/^\s*[\d.]+\s*$/.test(s) ? Number(s.replace(/\./g, '
 
 export function UnProblema({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (fallos: number) => void }) {
   const apuntaHecho = useApuntaHecho()
+  const [H] = useState(nuevaHoja)
   const fs = pb.nums.map(factores)
   const f = pb.tipo === 'mcd' ? mcd(fs) : mcm(fs)
   const res = valor(f)
@@ -26,7 +29,8 @@ export function UnProblema({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (fallo
   const [resp, setResp] = useState<string[]>(pb.preguntas.map(() => ''))
   const [qi, setQi] = useState(0)
 
-  const falla = (tipo: TipoMcm, texto: string, revelar: () => void, revelado: string) => {
+  const falla = (tipo: TipoMcm, texto: string, revelar: () => void, revelado: string, puso: string) => {
+    H.falla(puso, texto)
     apunta({ modulo: MODULO_MCM, problema: pb.id, tipo })
     setFallos((k) => k + 1)
     if (intentos >= 1) { setMsg({ clase: 'mal', texto: `${texto} ${revelado}` }); setIntentos(0); revelar() }
@@ -35,20 +39,20 @@ export function UnProblema({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (fallo
 
   const eligeTipo = (t: 'mcm' | 'mcd') => {
     if (t === pb.tipo) { setMsg({ clase: 'bien', texto: pb.pista }); setIntentos(0); setFase('datos') }
-    else falla('problema_tipo', pb.pista, () => setFase('datos'), '')
+    else falla('problema_tipo', pb.pista, () => setFase('datos'), '', t === 'mcd' ? 'El MCD' : 'El mcm')
   }
   const compruebaDatos = () => {
     const ns = datos.map(num)
     if (ns.some(isNaN)) { setMsg({ clase: 'nota', texto: 'Escribe cada número en su casilla.' }); return }
     const ok = [...ns].sort((a, b) => a - b).join() === [...pb.nums].sort((a, b) => a - b).join()
     if (ok) { setMsg(null); setIntentos(0); setFase('resultado') }
-    else falla('problema_datos', 'Esos no son los números del problema. Vuelve a leerlo y busca las cantidades.', () => { setDatos(pb.nums.map(String)); setFase('resultado') }, `Son ${pb.nums.join(', ')}.`)
+    else falla('problema_datos', 'Esos no son los números del problema. Vuelve a leerlo y busca las cantidades.', () => { setDatos(pb.nums.map(String)); setFase('resultado') }, `Son ${pb.nums.join(', ')}.`, `Números: ${ns.join(', ')}`)
   }
   const compruebaRes = () => {
     const x = num(r)
     if (isNaN(x)) { setMsg({ clase: 'nota', texto: 'Escribe el resultado con un número.' }); return }
     if (x === res) { setMsg({ clase: 'bien', texto: `${NOM} = ${escribe(f)} = ${res}` }); setIntentos(0); setFase('preguntas') }
-    else falla('problema_resultado', `El ${NOM} de ${pb.nums.join(', ')} no es ${x}. Si quieres, hazlo con la tabla.`, () => setFase('preguntas'), `Es ${escribe(f)} = ${res}.`)
+    else falla('problema_resultado', `El ${NOM} de ${pb.nums.join(', ')} no es ${x}. Si quieres, hazlo con la tabla.`, () => setFase('preguntas'), `Es ${escribe(f)} = ${res}.`, `${NOM} = ${x}`)
   }
   const compruebaPregunta = () => {
     const q = pb.preguntas[qi]
@@ -56,10 +60,14 @@ export function UnProblema({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (fallo
     if (isNaN(x)) { setMsg({ clase: 'nota', texto: 'Escribe la respuesta con un número.' }); return }
     const sigue = () => { if (qi + 1 < pb.preguntas.length) setQi(qi + 1); else setFase('fin') }
     if (x === q.respuesta) { setMsg({ clase: 'bien', texto: `${q.respuesta} ${q.unidad}` }); setIntentos(0); sigue() }
-    else falla('problema_pregunta', `No es ${x}. El ${NOM} (${res}) son los ${pb.significa}: piensa qué te pregunta y qué cuenta tienes que hacer con él.`, sigue, `Son ${q.respuesta} ${q.unidad}.`)
+    else falla('problema_pregunta', `No es ${x}. El ${NOM} (${res}) son los ${pb.significa}: piensa qué te pregunta y qué cuenta tienes que hacer con él.`, sigue, `Son ${q.respuesta} ${q.unidad}.`, `${x} ${q.unidad}`)
   }
 
-  const terminar = () => { apuntaHecho({ modulo: MODULO_MCM, problema: pb.id, tipo: 'hecho', fallos, datos: { modo: 'problema' } }); alAcabar(fallos) }
+  const terminar = () => {
+    H.pon(tablaMcm(pb))
+    apuntaHecho({ modulo: MODULO_MCM, problema: pb.id, tipo: 'hecho', fallos, datos: { modo: 'problema', ...datosHoja('Problema', H.pasos, pb.texto) } })
+    alAcabar(fallos)
+  }
 
   return (
     <div class="problema">
@@ -103,7 +111,7 @@ export function UnProblema({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (fallo
         </div>
       )}
       {fase === 'tabla' && (
-        <PasoMcm nums={pb.nums} id={pb.id + '-tabla'} alAcabar={() => { setMsg({ clase: 'bien', texto: `${NOM} = ${escribe(f)} = ${res}` }); setFase('preguntas') }} />
+        <PasoMcm nums={pb.nums} id={pb.id + '-tabla'} alAcabar={(_, pasos) => { pasos.forEach(H.pon); setMsg({ clase: 'bien', texto: `${NOM} = ${escribe(f)} = ${res}` }); setFase('preguntas') }} />
       )}
       {fase === 'preguntas' && (
         <div class="tarea">
@@ -136,6 +144,12 @@ export function SinAyuda({ nums, id, alAcabar }: { nums: number[]; id: string; a
     setHecho(r)
   }
   const fallos = hecho ? Number(!hecho.mcd) + Number(!hecho.mcm) : 0
+  const pasos = (): PasoHoja[] => {
+    const ps = pasosMcm(nums), x = (s: string): FalloHoja[] => [[s.trim() || 'nada', '']]
+    if (!hecho!.mcd) ps[nums.length] = { ...ps[nums.length], x: x(a) }
+    if (!hecho!.mcm) ps[nums.length + 1] = { ...ps[nums.length + 1], x: x(b) }
+    return ps
+  }
   return (
     <div class="paso-mcm">
       <div class="enunciado"><span class="op">MCD y mcm de {nums.join(', ')}</span></div>
@@ -154,7 +168,7 @@ export function SinAyuda({ nums, id, alAcabar }: { nums: number[]; id: string; a
             {hecho.mcm ? 'mcm bien.' : `El mcm es ${escribe(mcm(fs))} = ${bien.mcm}.`}
           </p>
           {fallos > 0 && <p class="suave">{nums.map((n, i) => `${n} = ${escribe(fs[i])}`).join(' · ')}</p>}
-          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo: MODULO_MCM, problema: id, tipo: 'hecho', fallos, datos: { modo: 'sin-ayuda' } }); alAcabar(fallos) }}>Siguiente</button>
+          <button class="principal" autoFocus onClick={() => { apuntaHecho({ modulo: MODULO_MCM, problema: id, tipo: 'hecho', fallos, datos: { modo: 'sin-ayuda', ...datosHoja(`MCD y mcm de ${nums.join(', ')}`, pasos()) } }); alAcabar(fallos) }}>Siguiente</button>
         </div>
       )}
     </div>

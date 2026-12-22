@@ -1,11 +1,13 @@
 // Números enteros (recuperación de la 1.ª evaluación). Mismo método que naturales y, como en su
 // ficha «más, menos», primero se quitan los dobles signos. Lo que hay que mirar, en amarillo.
 import { useMemo, useState } from 'preact/hooks'
+import { TarjetaHechos } from '../componentes/HojaGuardada'
 import { Tanda, useApuntaHecho } from '../componentes/Tanda'
 import { Reproductor } from '../componentes/Reproductor'
 import { COMBINADAS_ENT, PRODUCTOS_ENT, PROBLEMAS_ENT, SUMAS_ENT } from '../contenido/enteros'
 import guion from '../contenido/explicacion-enteros.json'
 import { type Fallo, compruebaCuenta, cuenta, esSignos, lee, valorDe } from '../lib/combinadas'
+import { datosHoja } from '../lib/hoja'
 import { leeRegistro } from '../lib/registro'
 import {
   Campo, PasoCombinada, ProblemaSinAyuda, SinAyudaComb, UnProblemaNat, VistaNat, type Vista, bonita, fmt, mezcla, num, useFallos,
@@ -44,10 +46,11 @@ export function UnaCuentaEnt({ expr, alAcabar }: { expr: string; alAcabar: (f: n
       const r = compruebaCuenta(n, x)
       f = r.ok ? { tipo: 'calculo_suma', texto: '' } : r.fallo
     }
-    F.falla(f, () => setFin(true), `Es ${fmt(bien)}.`)
+    F.falla(f, () => setFin(true), `Es ${fmt(bien)}.`, fmt(x))
   }
   const siguiente = () => {
-    apuntaHecho({ modulo: MODULO_ENT, problema: id, tipo: 'hecho', fallos: F.fallos, datos: { modo: /[·:^]/.test(expr) ? 'productos' : 'sumas' } })
+    F.H.pon({ k: 'l', t: `${bonita(expr)} = ⟦${fmt(bien)}⟧` })
+    apuntaHecho({ modulo: MODULO_ENT, problema: id, tipo: 'hecho', fallos: F.fallos, datos: { modo: /[·:^]/.test(expr) ? 'productos' : 'sumas', ...datosHoja(bonita(expr), F.H.pasos) } })
     alAcabar(F.fallos)
   }
   return (
@@ -102,6 +105,7 @@ function TandaEnt({ modo, volver }: { modo: Modo; volver: () => void }) {
   const M = MODULO_ENT
   return (
     <Tanda clave={'enteros/' + modo} nueva={() => nuevaTanda(modo)} volver={volver}
+      guardado={(it) => [MODULO_ENT, it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : 'c-' + it.expr]}
       idDe={(it) => it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : it.expr}
       pinta={(it, sigue) => it.k === 'cuenta' ? <UnaCuentaEnt expr={it.expr} alAcabar={sigue} />
         : it.k === 'prob' ? (modo === 'sin-ayuda' ? <ProblemaSinAyuda pb={it.pb} alAcabar={sigue} modulo={M} /> : <UnProblemaNat pb={it.pb} alAcabar={sigue} modulo={M} />)
@@ -123,6 +127,7 @@ export function Enteros({ sub }: { sub?: string }) {
         <span class="nombre">▶ Ver la explicación</span>
         <span class="suave">Sumar y restar con signos, dobles signos, regla de los signos, una de tu ficha y un problema de tu hoja. Con voz.</span>
       </a>
+      <TarjetaHechos tema="enteros" modulos={[MODULO_ENT]} />
       <h3>Practicar</h3>
       {MODOS_ENT.map((x) => (
         <a class="tarjeta modulo" href={`#/mates/enteros/${x.id}`} key={x.id}>
