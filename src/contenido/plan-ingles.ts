@@ -1,4 +1,4 @@
-// Plan de Inglés (1.ª evaluación suspensa): 10 minutos al día, después de Mates y Lengua. El 14 y el 15/01, nada (examen de Mates).
+// Plan de Inglés (repaso de la 1.ª evaluación, sin examen): 10 minutos al día, después de Mates y Lengua. El 14 y el 15/01, nada (examen de Mates).
 import { hoyISO } from './recuperacion'
 import type { DiaLengua } from './plan-lengua'
 
