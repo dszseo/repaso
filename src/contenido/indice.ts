@@ -10,6 +10,7 @@ import { MODOS_PAL } from '../pantallas/Palabra'
 import { MODOS_LIT } from '../pantallas/Literatura'
 import { MODOS_COM } from '../pantallas/Comunicacion'
 import { MODOS_NAR } from '../pantallas/Narracion'
+import { MODOS_APUNTES, MODULOS_ING } from './ingles'
 import { NOMBRE_TRIMESTRE, TEMARIO } from './temario'
 
 export interface Entrada {
@@ -26,12 +27,14 @@ type ModoI = { id: string; titulo: string; texto: string }
 const MODOS_DE: Record<string, ModoI[]> = {
   'mates/mcm': MODOS_MCM, 'mates/naturales': MODOS_NAT, 'mates/enteros': MODOS_ENT, 'mates/fracciones': MODOS_FR, 'mates/final': MODOS_FINAL,
   'lengua/palabra': MODOS_PAL, 'lengua/literatura': MODOS_LIT, 'lengua/comunicacion': MODOS_COM, 'lengua/narracion': MODOS_NAR,
+  'ingles/apuntes': MODOS_APUNTES,
+  ...Object.fromEntries(MODULOS_ING.map((m) => ['ingles/' + m.ruta, [{ id: 'palabras', titulo: 'Las palabras', texto: `Vocabulario con pronunciación: ${m.intro}` }, ...m.modos]])),
   'mates/division': [
     ...NIVELES.map((l) => ({ id: 'practica/' + l.n, titulo: l.titulo, texto: l.texto })),
     { id: 'coma', titulo: 'Solo mover la coma', texto: 'Diez seguidas, solo el primer paso.' },
   ],
 }
-const CON_EXPLICACION = new Set(['mates/mcm', 'mates/naturales', 'mates/enteros', 'mates/fracciones', 'mates/division', 'lengua/palabra', 'lengua/literatura', 'lengua/comunicacion', 'lengua/narracion'])
+const CON_EXPLICACION = new Set(['mates/mcm', 'mates/naturales', 'mates/enteros', 'mates/fracciones', 'mates/division', 'lengua/palabra', 'lengua/literatura', 'lengua/comunicacion', 'lengua/narracion', 'ingles/modulo1', 'ingles/modulo2'])
 const sinNumero = (t: string) => t.replace(/^\d+\.\s*/, '')
 
 export const INDICE: Entrada[] = [

@@ -22,6 +22,8 @@ import { Comunicacion } from './pantallas/Comunicacion'
 import { Narracion } from './pantallas/Narracion'
 import { paraHoy } from './contenido/recuperacion'
 import { lenguaHoy } from './contenido/plan-lengua'
+import { inglesHoy } from './contenido/plan-ingles'
+import { Ingles } from './pantallas/Ingles'
 import { LECCIONES } from './contenido/mecanografia'
 import { leccionAbierta, leccionHecha } from './lib/mecanografia'
 
@@ -60,12 +62,25 @@ function LenguaHoy() {
   )
 }
 
+function InglesHoy() {
+  const d = inglesHoy()
+  if (!d) return null
+  return (
+    <a class="tarjeta sigue" href={`#/${d.ruta}`}>
+      <span class="suave">Para hoy · Inglés</span>
+      <span class="nombre">{d.texto}</span>
+      <span class="suave">{d.tema} · unos 10 minutos</span>
+    </a>
+  )
+}
+
 function Inicio() {
   return (
     <div>
       <h2 class="saludo">¿Qué repasamos hoy?</h2>
       <ParaHoy />
       <LenguaHoy />
+      <InglesHoy />
       <Buscador />
       <div class="rejilla">
         {TEMARIO.map((a) => (
@@ -181,6 +196,7 @@ export function App() {
   else if (r[0] === 'lengua' && r[1] === 'literatura') cuerpo = <Literatura sub={r[2]} />
   else if (r[0] === 'lengua' && r[1] === 'comunicacion') cuerpo = <Comunicacion sub={r[2]} />
   else if (r[0] === 'lengua' && r[1] === 'narracion') cuerpo = <Narracion sub={r[2]} />
+  else if (r[0] === 'ingles' && /^(apuntes|modulo[123])$/.test(r[1] ?? '')) cuerpo = <Ingles mod={r[1]} sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'division') cuerpo = <Division sub={r[2]} nivel={r[3]} />
   else if (r[0]) cuerpo = <Asignatura id={r[0]} />
   else cuerpo = <Inicio />

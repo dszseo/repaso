@@ -1,0 +1,447 @@
+{
+ "voz": "Despina",
+ "estilo": "Como una profesora de inglés paciente que explica la lección en español a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Acento castellano peninsular, con la c y la z bien distinguidas de la s. Las palabras y frases en inglés las dice despacio y con buena pronunciación británica",
+ "ejemplos": [
+  {
+   "id": "e1",
+   "titulo": "To be",
+   "escenas": [
+    {
+     "id": "i1-1-01",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Quién",
+       "to be"
+      ],
+      "filas": [
+       [
+        "I",
+        "⟦am⟧"
+       ],
+       [
+        "he · she · it",
+        "⟦is⟧"
+       ],
+       [
+        "you · we · they",
+        "⟦are⟧"
+       ]
+      ]
+     },
+     "texto": "El verbo to be significa ser o estar, y tiene tres formas. Con I, am. Con he, she, it, is. Y con you, we, they, are."
+    },
+    {
+     "id": "i1-1-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "My sister ⟦is⟧ tall.",
+       "My friends ⟦are⟧ at school."
+      ],
+      "nota": "My sister = she · My friends = they"
+     },
+     "texto": "Cuando no pone he o she, piensa a quién equivale. My sister es ella, she: My sister is tall. My friends son ellos, they: My friends are at school."
+    },
+    {
+     "id": "i1-1-03",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Afirmativa",
+       "Negativa"
+      ],
+      "filas": [
+       [
+        "I am",
+        "I’m ⟦not⟧"
+       ],
+       [
+        "she is",
+        "she is⟦n’t⟧"
+       ],
+       [
+        "they are",
+        "they are⟦n’t⟧"
+       ]
+      ],
+      "nota": "Con am no existe la forma con n’t: siempre I’m not."
+     },
+     "texto": "Para decir que no, añadimos not. She isn't tall. They aren't at home. Pero ojo con I: siempre es I'm not."
+    },
+    {
+     "id": "i1-1-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "She is tall.",
+       "⟦Is⟧ she tall?",
+       "Yes, she is. · No, she isn’t."
+      ]
+     },
+     "texto": "Para preguntar, el verbo se pone delante. She is tall. Is she tall? Y se contesta corto: Yes, she is. O: No, she isn't."
+    },
+    {
+     "id": "i1-1-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "I ⟦am⟧ twelve years old."
+      ],
+      "nota": "La edad se dice con to be, no con have."
+     },
+     "texto": "Y una muy típica de examen: la edad. En español decimos tengo doce años, pero en inglés se dice con to be: I am twelve years old."
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "titulo": "Have got",
+   "escenas": [
+    {
+     "id": "i1-2-01",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Quién",
+       "have got"
+      ],
+      "filas": [
+       [
+        "I · you · we · they",
+        "⟦have got⟧"
+       ],
+       [
+        "he · she · it",
+        "⟦has got⟧"
+       ]
+      ]
+     },
+     "texto": "Have got significa tener. Con I, you, we, they, es have got. Con he, she, it, cambia: has got."
+    },
+    {
+     "id": "i1-2-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "I ⟦have got⟧ curly hair.",
+       "My brother ⟦has got⟧ short hair."
+      ]
+     },
+     "texto": "Lo usamos mucho para describir a alguien. I have got curly hair: tengo el pelo rizado. My brother has got short hair: mi hermano tiene el pelo corto."
+    },
+    {
+     "id": "i1-2-03",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Negativa",
+       ""
+      ],
+      "filas": [
+       [
+        "I · you · we · they",
+        "have⟦n’t⟧ got"
+       ],
+       [
+        "he · she · it",
+        "has⟦n’t⟧ got"
+       ]
+      ]
+     },
+     "texto": "En negativa, la partícula not se pega a have o a has. I haven't got a dog. She hasn't got a bike."
+    },
+    {
+     "id": "i1-2-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "⟦Have⟧ you ⟦got⟧ a dog?",
+       "⟦Has⟧ she ⟦got⟧ long hair?",
+       "Yes, I have. · No, she hasn’t."
+      ],
+      "nota": "En la respuesta corta no se pone got."
+     },
+     "texto": "En la pregunta, have o has va delante, y got se queda en su sitio. Have you got a dog? Y en la respuesta corta, got desaparece: Yes, I have. No, she hasn't."
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "titulo": "Present Simple: la -s",
+   "escenas": [
+    {
+     "id": "i1-3-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "I wake up at eight ⟦every day⟧.",
+       "The earth ⟦goes⟧ around the sun.",
+       "She ⟦lives⟧ in a small town."
+      ],
+      "nota": "Rutinas · verdades generales · estados permanentes"
+     },
+     "texto": "El Present Simple sirve para tres cosas. Las rutinas: I wake up at eight every day. Las verdades generales: The earth goes around the sun. Y los estados permanentes, como dónde vivimos o trabajamos."
+    },
+    {
+     "id": "i1-3-02",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Sin -s",
+       "Con -s"
+      ],
+      "filas": [
+       [
+        "I play",
+        "he play⟦s⟧"
+       ],
+       [
+        "you play",
+        "she play⟦s⟧"
+       ],
+       [
+        "we play · they play",
+        "it play⟦s⟧"
+       ]
+      ]
+     },
+     "texto": "La regla más importante: la ese es solo para he, she, it. I play, you play, we play, they play, sin ese. He plays, she plays, it plays, con ese."
+    },
+    {
+     "id": "i1-3-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "✗ We plays",
+       "✓ We ⟦play⟧"
+      ],
+      "nota": "En tus apuntes está mal: corrígelo."
+     },
+     "texto": "Mira bien esto, porque en tus apuntes está mal. No es we plays: es we play. Con we, you y they, nunca lleva ese."
+    },
+    {
+     "id": "i1-3-04",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Acaba en…",
+       "Se añade",
+       "Ejemplo"
+      ],
+      "filas": [
+       [
+        "consonante + y",
+        "⟦-ies⟧",
+        "try → tries"
+       ],
+       [
+        "vocal + y",
+        "⟦-s⟧",
+        "play → plays"
+       ],
+       [
+        "x, sh, ch, ss, o",
+        "⟦-es⟧",
+        "watch → watches · go → goes"
+       ]
+      ]
+     },
+     "texto": "Al escribir la ese, mira cómo acaba el verbo. Consonante más i griega: cambia a ies, como try, tries. Vocal más i griega: solo ese, como play, plays. Y si acaba en equis, ese hache, ce hache, doble ese u o, se añade es: watch, watches; go, goes."
+    },
+    {
+     "id": "i1-3-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "have → he ⟦has⟧"
+      ],
+      "nota": "Es el único que cambia tanto."
+     },
+     "texto": "Y hay uno especial: have. Con he, she, it es has. She has breakfast at seven o'clock."
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "titulo": "Negativa y preguntas",
+   "escenas": [
+    {
+     "id": "i1-4-01",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Quién",
+       "Negativa"
+      ],
+      "filas": [
+       [
+        "I · you · we · they",
+        "⟦don’t⟧ eat"
+       ],
+       [
+        "he · she · it",
+        "⟦doesn’t⟧ eat"
+       ]
+      ]
+     },
+     "texto": "Para decir que no en Present Simple necesitamos ayuda. Con I, you, we, they: don't. Con he, she, it: doesn't. I don't eat. He doesn't eat."
+    },
+    {
+     "id": "i1-4-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "d ⟦o e⟧ s n’t",
+       "✓ doesn’t   ✗ dosen’t"
+      ],
+      "nota": "does + n’t: primero la o y luego la e."
+     },
+     "texto": "Fíjate en cómo se escribe, que en tus apuntes está mal. Es does, y luego la ene, el apóstrofo y la te. Primero la o y después la e."
+    },
+    {
+     "id": "i1-4-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "He play⟦s⟧ football.",
+       "He do⟦es⟧n’t play football."
+      ],
+      "nota": "Solo hay una -s: si está en does, el verbo va sin ella."
+     },
+     "texto": "Otra trampa: solo hay una ese. He plays football. Pero He doesn't play football. La ese ya está en doesn't, así que play se queda sin ella."
+    },
+    {
+     "id": "i1-4-04",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "",
+       "Quién",
+       "Verbo"
+      ],
+      "filas": [
+       [
+        "⟦Do⟧",
+        "I · you · we · they",
+        "go?"
+       ],
+       [
+        "⟦Does⟧",
+        "he · she · it",
+        "go?"
+       ]
+      ]
+     },
+     "texto": "Para preguntar, do o does va lo primero. Do you go? Does he go? Y otra vez, detrás de does el verbo va sin ese."
+    },
+    {
+     "id": "i1-4-05",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "Do you like music?",
+       "Yes, I ⟦do⟧. · No, I ⟦don’t⟧.",
+       "Does she do sport?",
+       "Yes, she ⟦does⟧. · No, she ⟦doesn’t⟧."
+      ]
+     },
+     "texto": "Y se contesta con la misma palabra de la pregunta. Do you like music? Yes, I do. Does she do sport? No, she doesn't."
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "titulo": "Always, at, on, in y los adjetivos",
+   "escenas": [
+    {
+     "id": "i1-5-01",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "always",
+        "siempre",
+        "100 %"
+       ],
+       [
+        "usually",
+        "normalmente",
+        "90 %"
+       ],
+       [
+        "often",
+        "a menudo",
+        "70 %"
+       ],
+       [
+        "sometimes",
+        "a veces",
+        "50 %"
+       ],
+       [
+        "rarely",
+        "casi nunca",
+        "20 %"
+       ],
+       [
+        "never",
+        "nunca",
+        "0 %"
+       ]
+      ]
+     },
+     "texto": "Los adverbios de frecuencia dicen cada cuánto pasa algo. De más a menos: always, siempre. Usually, normalmente. Often, a menudo. Sometimes, a veces. Rarely, casi nunca. Y never, nunca."
+    },
+    {
+     "id": "i1-5-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "He ⟦always⟧ sleeps eight hours.",
+       "He is ⟦often⟧ in his room."
+      ],
+      "nota": "Delante del verbo, pero detrás de am, is, are."
+     },
+     "texto": "¿Dónde van? Delante del verbo: He always sleeps eight hours. Pero con to be van detrás: He is often in his room."
+    },
+    {
+     "id": "i1-5-03",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "⟦at⟧",
+        "las horas",
+        "at eight o’clock · at night"
+       ],
+       [
+        "⟦on⟧",
+        "los días",
+        "on Mondays"
+       ],
+       [
+        "⟦in⟧",
+        "partes del día, meses, estaciones",
+        "in the morning · in May · in summer"
+       ]
+      ]
+     },
+     "texto": "Para decir cuándo, hay tres palabras. At, con las horas: at eight o'clock. On, con los días: on Mondays. In, con las partes del día, los meses y las estaciones: in the morning, in May, in summer."
+    },
+    {
+     "id": "i1-5-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "She has got ⟦long⟧ hair.",
+       "They are ⟦tall⟧."
+      ],
+      "nota": "El adjetivo va delante del nombre y no cambia en plural."
+     },
+     "texto": "Y los adjetivos van al revés que en español: delante del nombre. Pelo largo es long hair. Además, no cambian en plural: They are tall, sin ese."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,332 @@
+{
+ "voz": "Despina",
+ "estilo": "Como una profesora de inglés paciente que explica la lección en español a una alumna de doce años, sentada a su lado: voz cálida y clara, ritmo tranquilo, pequeñas pausas entre ideas, sin prisas y sin teatralizar. Acento castellano peninsular, con la c y la z bien distinguidas de la s. Las palabras y frases en inglés las dice despacio y con buena pronunciación británica",
+ "ejemplos": [
+  {
+   "id": "e1",
+   "titulo": "There is, there are",
+   "escenas": [
+    {
+     "id": "i2-1-01",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Una cosa",
+       "Varias cosas"
+      ],
+      "filas": [
+       [
+        "⟦There is⟧ an armchair.",
+        "⟦There are⟧ some lamps."
+       ]
+      ]
+     },
+     "texto": "There is y there are significan lo mismo: hay. There is, para una sola cosa: There is an armchair. There are, para varias: There are some lamps."
+    },
+    {
+     "id": "i2-1-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "There ⟦is⟧ some furniture.",
+       "There ⟦is⟧ some water."
+      ],
+      "nota": "Lo que no se puede contar va con there is."
+     },
+     "texto": "Hay cosas que en inglés no se pueden contar, como water, coffee o furniture, que son los muebles. Esas van siempre con there is: There is some furniture."
+    },
+    {
+     "id": "i2-1-03",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "",
+       "Una",
+       "Varias"
+      ],
+      "filas": [
+       [
+        "Negativa",
+        "There ⟦isn’t⟧ a bed.",
+        "There ⟦aren’t⟧ any curtains."
+       ],
+       [
+        "Pregunta",
+        "⟦Is there⟧ a desk?",
+        "⟦Are there⟧ any bathrooms?"
+       ]
+      ]
+     },
+     "texto": "En negativa: There isn't a bed. There aren't any curtains. Para preguntar, le damos la vuelta: Is there a desk? Are there any bathrooms?"
+    },
+    {
+     "id": "i2-1-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "Is there a desk?   Yes, there ⟦is⟧.",
+       "Are there any lamps?   No, there ⟦aren’t⟧."
+      ]
+     },
+     "texto": "La respuesta corta repite there. Yes, there is. No, there aren't."
+    },
+    {
+     "id": "i2-1-05",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "⟦a⟧",
+        "una cosa, delante de consonante",
+        "a bed"
+       ],
+       [
+        "⟦an⟧",
+        "una cosa, delante de vocal",
+        "an armchair"
+       ],
+       [
+        "⟦some⟧",
+        "varias o sin contar, si afirmas",
+        "some lamps · some water"
+       ],
+       [
+        "⟦any⟧",
+        "varias o sin contar, si niegas o preguntas",
+        "aren’t any lamps · any water?"
+       ]
+      ]
+     },
+     "texto": "¿Y qué ponemos detrás? A o an, para una sola cosa; an, si empieza por vocal: an armchair. Some, cuando afirmas. Y any, cuando niegas o preguntas."
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "titulo": "Much, many, a lot of",
+   "escenas": [
+    {
+     "id": "i2-2-01",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Se puede contar",
+       "No se puede contar"
+      ],
+      "filas": [
+       [
+        "chairs, lamps, shops",
+        "water, coffee, furniture"
+       ],
+       [
+        "How ⟦many⟧ chairs?",
+        "How ⟦much⟧ water?"
+       ]
+      ]
+     },
+     "texto": "Much y many significan mucho y muchos. Many va con lo que se puede contar: How many chairs are there? Much, con lo que no se puede contar: How much water is there?"
+    },
+    {
+     "id": "i2-2-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "There aren’t ⟦many⟧ shops.",
+       "There isn’t ⟦much⟧ coffee."
+      ]
+     },
+     "texto": "También se usan al negar. There aren't many shops: no hay muchas tiendas. There isn't much coffee: no hay mucho café."
+    },
+    {
+     "id": "i2-2-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "There are ⟦a lot of⟧ parks.",
+       "There is ⟦a lot of⟧ water."
+      ],
+      "nota": "Cuando afirmas, lo normal es a lot of, con los dos."
+     },
+     "texto": "Y cuando afirmas, lo normal es a lot of, que vale para los dos. There are a lot of parks. There is a lot of water."
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "titulo": "Present Continuous: la forma -ing",
+   "escenas": [
+    {
+     "id": "i2-3-01",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "I ⟦am⟧ look⟦ing⟧.",
+       "He ⟦is⟧ play⟦ing⟧."
+      ],
+      "nota": "am, is, are + verbo con -ing"
+     },
+     "texto": "El Present Continuous es para lo que está pasando ahora mismo. Se hace con dos piezas: am, is o are, y el verbo acabado en ing. He is playing: está jugando."
+    },
+    {
+     "id": "i2-3-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "✗ He playing",
+       "✓ He ⟦is⟧ playing"
+      ],
+      "nota": "Hacen falta las dos piezas."
+     },
+     "texto": "No te dejes ninguna de las dos. He playing está mal, le falta el verbo to be. Es: He is playing."
+    },
+    {
+     "id": "i2-3-03",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Acaba en…",
+       "Qué pasa",
+       "Ejemplo"
+      ],
+      "filas": [
+       [
+        "-e muda",
+        "se quita la -e",
+        "live → liv⟦ing⟧"
+       ],
+       [
+        "vocal + consonante (una sílaba)",
+        "se dobla",
+        "run → ru⟦nn⟧ing · sit → si⟦tt⟧ing"
+       ],
+       [
+        "-l",
+        "se dobla la l",
+        "travel → trave⟦ll⟧ing"
+       ],
+       [
+        "-ie",
+        "cambia a -y",
+        "lie → l⟦y⟧ing · die → d⟦y⟧ing"
+       ]
+      ]
+     },
+     "texto": "Al escribir el ing, mira cómo acaba el verbo. Si acaba en e muda, se quita: live, living. Si es corto y acaba en vocal y consonante, se dobla: run, running. Si acaba en ele, se dobla la ele: travel, travelling. Y si acaba en i, e, cambia a i griega: lie, lying."
+    },
+    {
+     "id": "i2-3-04",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "play → play⟦ing⟧",
+       "prefer → prefe⟦rr⟧ing",
+       "begin → begi⟦nn⟧ing"
+      ],
+      "nota": "La w, la x y la y nunca se doblan."
+     },
+     "texto": "La uve doble, la equis y la i griega no se doblan nunca: play, playing. Y los verbos de dos sílabas que suenan más fuerte al final también doblan: prefer, preferring; begin, beginning."
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "titulo": "Present Continuous: negativa y preguntas",
+   "escenas": [
+    {
+     "id": "i2-4-01",
+     "vista": {
+      "tipo": "tabla",
+      "filas": [
+       [
+        "I’m ⟦not⟧ playing."
+       ],
+       [
+        "She is⟦n’t⟧ playing."
+       ],
+       [
+        "They are⟦n’t⟧ playing."
+       ]
+      ],
+      "nota": "Se escribe isn’t: el apóstrofo, en el sitio de la o de not."
+     },
+     "texto": "Para negar, añadimos not al verbo to be. I'm not playing. She isn't playing. They aren't playing. Y fíjate en cómo se escribe isn't, con su apóstrofo."
+    },
+    {
+     "id": "i2-4-02",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "You are playing.",
+       "⟦Are⟧ you playing⟦?⟧",
+       "Yes, I am. · No, I’m not."
+      ]
+     },
+     "texto": "Para preguntar, am, is o are pasa delante. Are you playing? Y contestamos: Yes, I am. O: No, I'm not."
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "titulo": "¿Simple o Continuous?",
+   "escenas": [
+    {
+     "id": "i2-5-01",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Present Simple",
+       "Present Continuous"
+      ],
+      "filas": [
+       [
+        "lo que pasa ⟦siempre⟧",
+        "lo que pasa ⟦ahora⟧"
+       ],
+       [
+        "She listens to music every day.",
+        "She is listening to music now."
+       ]
+      ]
+     },
+     "texto": "¿Cuál de los dos pongo? Si pasa siempre o por costumbre, Present Simple: She listens to music every day. Si está pasando ahora, Present Continuous: She is listening to music now."
+    },
+    {
+     "id": "i2-5-02",
+     "vista": {
+      "tipo": "tabla",
+      "cab": [
+       "Siempre → Simple",
+       "Ahora → Continuous"
+      ],
+      "filas": [
+       [
+        "every day",
+        "now"
+       ],
+       [
+        "always, usually, often…",
+        "at the moment"
+       ],
+       [
+        "on Saturdays",
+        "Look! · Listen!"
+       ]
+      ]
+     },
+     "texto": "La frase suele darte una pista. Every day, always u on Saturdays piden Present Simple. Now, at the moment, look o listen piden Present Continuous. Busca esa palabra antes de contestar."
+    },
+    {
+     "id": "i2-5-03",
+     "vista": {
+      "tipo": "lineas",
+      "lineas": [
+       "I ⟦usually⟧ go to the sports centre on Saturdays,",
+       "but ⟦today⟧ I am having lunch with my mother."
+      ]
+     },
+     "texto": "Y pueden ir juntos en la misma frase. I usually go to the sports centre on Saturdays, eso es la costumbre. But today I am having lunch with my mother, eso es lo de hoy."
+    }
+   ]
+  }
+ ]
+}

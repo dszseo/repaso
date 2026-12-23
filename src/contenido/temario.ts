@@ -19,10 +19,10 @@ export const TEMARIO: Asignatura[] = [
   {
     id: 'ingles', nombre: 'Inglés',
     modulos: [
-      { id: 'unit1', titulo: 'Grammar & Vocabulary 1', texto: '', listo: false, trimestre: 1 },
-      { id: 'unit2', titulo: 'Grammar & Vocabulary 2', texto: '', listo: false, trimestre: 1 },
-      { id: 'reading', titulo: 'Reading', texto: '', listo: false, trimestre: 1 },
-      { id: 'listening', titulo: 'Listening', texto: '', listo: false, trimestre: 1 },
+      { id: 'apuntes', titulo: 'Corrige tus apuntes', texto: 'Tus apuntes tienen errores: cómo estaba, cómo es y por qué. Empieza por aquí.', listo: true, trimestre: 1 },
+      { id: 'modulo1', titulo: 'Module 1 · My life', texto: 'Describir personas, rutinas, tiempo libre, to be, have got y Present Simple.', listo: true, trimestre: 1 },
+      { id: 'modulo2', titulo: 'Module 2 · Fun and games', texto: 'La casa, la ciudad, there is / there are y Present Continuous.', listo: true, trimestre: 1 },
+      { id: 'modulo3', titulo: 'Module 3 · The weather', texto: 'El tiempo que hace: vocabulario, listening y reading.', listo: true, trimestre: 2 },
     ],
   },
   {

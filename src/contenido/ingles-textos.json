@@ -1,0 +1,240 @@
+{
+ "voces": { "A": "Leda", "B": "Charon", "C": "Aoede", "D": "Puck" },
+ "textos": [
+  { "id": "l1-sister", "clase": "listening", "modulo": 1, "titulo": "My sister Emma",
+    "lineas": [
+     ["B", "Tom", "Hi! I'm Tom. I'm thirteen years old and I have got one sister. Her name is Emma."],
+     ["B", "Tom", "Emma is sixteen. She is tall and thin, and she has got long curly hair. Her hair is dark."],
+     ["B", "Tom", "I'm not tall. I'm medium height, and my hair is short and straight."],
+     ["B", "Tom", "We have got a dog. He is old and he is a bit fat, but he is very cute!"]
+    ],
+    "preguntas": [
+     ["How old is Tom?", "Thirteen", ["Three", "Sixteen"], "Tom dice: «I’m thirteen years old». Sixteen es la edad de Emma."],
+     ["Emma has got…", "long curly hair", ["short curly hair", "long straight hair"], "Tom dice: «she has got long curly hair»."],
+     ["Tom is…", "medium height", ["tall", "short"], "Tom dice: «I’m not tall. I’m medium height»."],
+     ["Tom’s hair is…", "short and straight", ["long and dark", "short and curly"], "Tom dice: «my hair is short and straight»."],
+     ["The dog is…", "old and cute", ["young and thin", "ugly and old"], "Tom dice: «He is old … but he is very cute»."]
+    ] },
+  { "id": "l1-saturday", "clase": "listening", "modulo": 1, "titulo": "What do you do on Saturdays?",
+    "lineas": [
+     ["A", "Lucy", "Hi, Ben! What do you usually do on Saturdays?"],
+     ["B", "Ben", "I always get up at ten o'clock. Then I have breakfast and I walk the dog."],
+     ["A", "Lucy", "Do you play football?"],
+     ["B", "Ben", "No, I don't. I rarely do sport. In the afternoon I play the guitar. What about you?"],
+     ["A", "Lucy", "I get up at nine and I tidy my room. In the afternoon I meet my friends. We often go to the cinema."],
+     ["B", "Ben", "And in the evening?"],
+     ["A", "Lucy", "I have dinner with my family and I listen to music. I never watch TV."]
+    ],
+    "preguntas": [
+     ["What time does Ben get up on Saturdays?", "At ten o’clock", ["At nine o’clock", "At eight o’clock"], "Ben dice: «I always get up at ten o’clock». A las nueve se levanta Lucy."],
+     ["Does Ben play football?", "No, he doesn’t.", ["Yes, he does.", "No, he isn’t."], "Ben dice: «No, I don’t. I rarely do sport»."],
+     ["What does Ben do in the afternoon?", "He plays the guitar.", ["He walks the dog.", "He tidies his room."], "Ben dice: «In the afternoon I play the guitar»."],
+     ["Where does Lucy often go with her friends?", "To the cinema", ["To the park", "To the library"], "Lucy dice: «We often go to the cinema»."],
+     ["Lucy never…", "watches TV", ["listens to music", "meets her friends"], "Lucy dice: «I never watch TV»."]
+    ] },
+  { "id": "l1-routine", "clase": "listening", "modulo": 1, "titulo": "A normal day",
+    "lineas": [
+     ["C", "Mia", "Hello! I'm Mia, and this is my normal day."],
+     ["C", "Mia", "I get up at half past seven and I get dressed. I have breakfast with my brother and we go to school at half past eight."],
+     ["C", "Mia", "I have lunch at school. I go home at four o'clock and I make a snack."],
+     ["C", "Mia", "Then I do my homework. I sometimes study with friends in the library."],
+     ["C", "Mia", "In the evening I have a shower. After dinner my brother washes the dishes, and I surf the web. I go to bed at ten o'clock."]
+    ],
+    "preguntas": [
+     ["What time does Mia get up?", "At 7:30", ["At 8:30", "At 7:00"], "Mia dice: «I get up at half past seven». A las ocho y media va al colegio."],
+     ["Where does Mia have lunch?", "At school", ["At home", "In a restaurant"], "Mia dice: «I have lunch at school»."],
+     ["Mia sometimes studies…", "in the library", ["in her bedroom", "with her brother"], "Mia dice: «I sometimes study with friends in the library»."],
+     ["Who washes the dishes?", "Mia’s brother", ["Mia", "Mia’s father"], "Mia dice: «my brother washes the dishes»."],
+     ["What does Mia do after dinner?", "She surfs the web.", ["She has a shower.", "She does her homework."], "Mia dice: «After dinner … I surf the web». La ducha es antes."]
+    ] },
+  { "id": "r1-friends", "clase": "reading", "modulo": 1, "titulo": "Two friends",
+    "lineas": [
+     ["", "", "Anna and Kate are good friends, but they are very different."],
+     ["", "", "Anna is tall and thin. She has got short straight hair. She gets up at seven o’clock and she always has breakfast at home. After school she does sport: she plays football on Mondays and Wednesdays. She never plays computer games."],
+     ["", "", "Kate is medium height and she has got long curly hair. She usually gets up late and she rarely has breakfast! She doesn’t do sport. She likes music, and she plays the guitar every day. At the weekend she makes videos."],
+     ["", "", "On Saturday mornings the two friends go shopping, and on Sundays they often ride their bikes in the park."]
+    ],
+    "preguntas": [
+     ["Who has got curly hair?", "Kate", ["Anna", "Anna and Kate"], "Está en el tercer párrafo: «Kate … has got long curly hair»."],
+     ["Anna plays football…", "on Mondays and Wednesdays", ["every day", "at the weekend"], "«she plays football on Mondays and Wednesdays»."],
+     ["Kate always has breakfast.", "False", ["True"], "«she rarely has breakfast»: casi nunca desayuna."],
+     ["Does Kate do sport?", "No, she doesn’t.", ["Yes, she does.", "No, she isn’t."], "«She doesn’t do sport». La pregunta es con does: No, she doesn’t."],
+     ["What does Kate do at the weekend?", "She makes videos.", ["She plays computer games.", "She tidies her room."], "«At the weekend she makes videos»."],
+     ["Anna and Kate go shopping…", "on Saturday mornings", ["on Sundays", "on Mondays"], "«On Saturday mornings the two friends go shopping». Los domingos van en bici."]
+    ] },
+  { "id": "r1-family", "clase": "reading", "modulo": 1, "titulo": "My family",
+    "lineas": [
+     ["", "", "My name is Leo and I am twelve. I have got a brother and a sister."],
+     ["", "", "My brother Sam is nineteen. He is handsome and he has got dark hair. He studies at the library in the morning and he works in a restaurant in the evening. He never watches TV."],
+     ["", "", "My sister Eva is five. She is short and very cute. She has got light hair. She always brushes her teeth after dinner, but she never tidies her room!"],
+     ["", "", "My mother is middle-aged. She works in a hospital, and she usually goes to work at six o’clock in the morning. My father cooks and I wash the dishes."],
+     ["", "", "We haven’t got a dog, but we have got two cats. They are old and a bit fat."]
+    ],
+    "preguntas": [
+     ["How old is Leo?", "Twelve", ["Five", "Nineteen"], "«My name is Leo and I am twelve»."],
+     ["Where does Sam work?", "In a restaurant", ["In a library", "In a hospital"], "«he works in a restaurant in the evening». En la biblioteca estudia."],
+     ["Eva has got…", "light hair", ["dark hair", "curly hair"], "«She has got light hair»."],
+     ["Eva tidies her room every day.", "False", ["True"], "«she never tidies her room»: nunca."],
+     ["What time does Leo’s mother go to work?", "At six o’clock", ["At seven o’clock", "In the evening"], "«she usually goes to work at six o’clock in the morning»."],
+     ["Has Leo got a dog?", "No, he hasn’t.", ["Yes, he has.", "No, he doesn’t."], "«We haven’t got a dog». La pregunta es con has: No, he hasn’t."]
+    ] },
+  { "id": "r1-weekend", "clase": "reading", "modulo": 1, "titulo": "Free time",
+    "lineas": [
+     ["", "", "What do young people do in their free time? Here are three answers."],
+     ["", "Amy", "I usually chat online with my friends in the evening. We send messages and listen to music. I don’t play computer games."],
+     ["", "Oliver", "I love films, so I go to the cinema every Friday with my father. At the weekend I ride my bike. I rarely surf the web."],
+     ["", "Zoe", "I read magazines and I download songs. On Sundays I meet my friends and we make videos. I sometimes play football, but I don’t like it."]
+    ],
+    "preguntas": [
+     ["When does Amy chat online?", "In the evening", ["In the morning", "At the weekend"], "«I usually chat online with my friends in the evening»."],
+     ["Who goes to the cinema on Fridays?", "Oliver", ["Amy", "Zoe"], "Oliver dice: «I go to the cinema every Friday»."],
+     ["Oliver often surfs the web.", "False", ["True"], "«I rarely surf the web»: casi nunca."],
+     ["Does Amy play computer games?", "No, she doesn’t.", ["Yes, she does.", "No, she hasn’t."], "Amy dice: «I don’t play computer games»."],
+     ["What does Zoe do on Sundays?", "She makes videos with her friends.", ["She rides her bike.", "She goes to the cinema."], "«On Sundays I meet my friends and we make videos»."]
+    ] },
+  { "id": "l2-house", "clase": "listening", "modulo": 2, "titulo": "My new house",
+    "lineas": [
+     ["A", "Lucy", "Hi, Ben! I'm in my new house!"],
+     ["B", "Ben", "Great! Is it big?"],
+     ["A", "Lucy", "Yes, it is. There are three bedrooms and two bathrooms. And there's a big garden!"],
+     ["B", "Ben", "Is there a garage?"],
+     ["A", "Lucy", "No, there isn't. But there's a beautiful kitchen."],
+     ["B", "Ben", "What is there in your bedroom?"],
+     ["A", "Lucy", "There's a bed, a desk and a blue rug. There are some shelves, but there aren't any curtains."],
+     ["B", "Ben", "What are you doing now?"],
+     ["A", "Lucy", "I'm sitting on the sofa in the living room. My father is making dinner."]
+    ],
+    "preguntas": [
+     ["How many bedrooms are there?", "Three", ["Two", "Four"], "Lucy dice: «There are three bedrooms and two bathrooms»."],
+     ["Is there a garage?", "No, there isn’t.", ["Yes, there is.", "No, there aren’t."], "Ben pregunta «Is there a garage?» y Lucy dice «No, there isn’t»."],
+     ["What is there in Lucy’s bedroom?", "A desk and a rug", ["A sofa and a rug", "A desk and some curtains"], "«There’s a bed, a desk and a blue rug». Cortinas no hay."],
+     ["Where is Lucy now?", "In the living room", ["In the bedroom", "In the garden"], "«I’m sitting on the sofa in the living room»."],
+     ["What is Lucy’s father doing?", "He is making dinner.", ["He is having dinner.", "He is washing the dishes."], "«My father is making dinner»: la está preparando."]
+    ] },
+  { "id": "l2-town", "clase": "listening", "modulo": 2, "titulo": "In a new town",
+    "lineas": [
+     ["D", "Man", "Excuse me. Is there a bank near here?"],
+     ["C", "Woman", "Yes, there is. There's a bank next to the post office."],
+     ["D", "Man", "Thank you. And are there any restaurants?"],
+     ["C", "Woman", "Yes. There are two restaurants near the port, and there's a café in the park."],
+     ["D", "Man", "Is there a museum in this town?"],
+     ["C", "Woman", "No, there isn't. But there's a very old church, and there's a big library."],
+     ["D", "Man", "Great. And where can I buy some bread?"],
+     ["C", "Woman", "There's a bakery next to the train station."]
+    ],
+    "preguntas": [
+     ["Where is the bank?", "Next to the post office", ["Next to the train station", "Near the port"], "La mujer dice: «There’s a bank next to the post office»."],
+     ["How many restaurants are there near the port?", "Two", ["One", "Three"], "«There are two restaurants near the port»."],
+     ["Where is the café?", "In the park", ["Near the port", "In the library"], "«there’s a café in the park»."],
+     ["Is there a museum?", "No, there isn’t.", ["Yes, there is.", "No, there aren’t."], "El hombre pregunta por el museo y la mujer dice «No, there isn’t»."],
+     ["What is there next to the train station?", "A bakery", ["A church", "A supermarket"], "«There’s a bakery next to the train station»."]
+    ] },
+  { "id": "l2-phone", "clase": "listening", "modulo": 2, "titulo": "What are you doing?",
+    "lineas": [
+     ["D", "Paul", "Hi, Mia! What are you doing?"],
+     ["C", "Mia", "Hi, Paul! I'm at the shopping centre with my mother. We're having lunch in a café."],
+     ["D", "Paul", "Do you go shopping every Saturday?"],
+     ["C", "Mia", "No, I don't. I usually go to the sports centre on Saturdays. Where are you?"],
+     ["D", "Paul", "I'm in my bedroom. I'm not studying! I'm listening to music."],
+     ["C", "Mia", "And your brother? Is he playing computer games?"],
+     ["D", "Paul", "No, he isn't. He's running in the park."]
+    ],
+    "preguntas": [
+     ["Where is Mia now?", "At the shopping centre", ["At the sports centre", "At home"], "Mia dice: «I’m at the shopping centre». Al polideportivo va normalmente, pero hoy no."],
+     ["What is Mia doing?", "She is having lunch.", ["She is doing sport.", "She is making lunch."], "«We’re having lunch in a café»."],
+     ["What does Mia usually do on Saturdays?", "She goes to the sports centre.", ["She goes shopping.", "She has lunch in a café."], "«I usually go to the sports centre on Saturdays»."],
+     ["Paul is…", "listening to music", ["studying", "playing computer games"], "Paul dice: «I’m not studying! I’m listening to music»."],
+     ["Where is Paul’s brother?", "In the park", ["In his bedroom", "At the shopping centre"], "«He’s running in the park»."]
+    ] },
+  { "id": "r2-house", "clase": "reading", "modulo": 2, "titulo": "A very small house",
+    "lineas": [
+     ["", "", "Daniel lives in a very small house. There is only one bedroom, and there isn’t a dining room."],
+     ["", "", "In the kitchen there is a small fridge, a cooker and a sink. There are some cupboards, but there isn’t a table, so Daniel usually has breakfast in the garden!"],
+     ["", "", "In the living room there is an armchair, but there isn’t a sofa. There are a lot of books on the shelves. There isn’t any furniture in the garage: there are three bikes."],
+     ["", "", "Now it is eight o’clock in the evening. Daniel is sitting in his armchair and he is reading. His cat is sleeping on the rug. “My house is small,” he says, “but I love it!”"]
+    ],
+    "preguntas": [
+     ["Is there a dining room in the house?", "No, there isn’t.", ["Yes, there is.", "No, there aren’t."], "«there isn’t a dining room»."],
+     ["Where does Daniel usually have breakfast?", "In the garden", ["In the kitchen", "In the living room"], "«Daniel usually has breakfast in the garden»."],
+     ["What is there in the living room?", "An armchair", ["A sofa", "A table"], "«there is an armchair, but there isn’t a sofa»."],
+     ["There is some furniture in the garage.", "False", ["True"], "«There isn’t any furniture in the garage: there are three bikes»."],
+     ["What is Daniel doing now?", "He is reading.", ["He is sleeping.", "He is having dinner."], "«he is reading». El que duerme es el gato."],
+     ["Where is the cat?", "On the rug", ["On the armchair", "On the shelf"], "«His cat is sleeping on the rug»."]
+    ] },
+  { "id": "r2-town", "clase": "reading", "modulo": 2, "titulo": "My town",
+    "lineas": [
+     ["", "", "Hi! I’m Sara and I live in a small town near the sea."],
+     ["", "", "There is an old port in my town, and there are some good restaurants there. There is a supermarket, a bakery and a chemist’s, but there isn’t a department store. We usually go shopping in the city on Saturdays."],
+     ["", "", "There aren’t any cinemas, but there is a very big library. My friends and I often study there after school. There is a sports centre too. I play football there on Tuesdays."],
+     ["", "", "Today is Saturday, but we aren’t shopping. It is my grandmother’s birthday, and my family is having lunch in a restaurant near the port. I’m sending messages to my friends, and my brother is eating my cake!"]
+    ],
+    "preguntas": [
+     ["Where are the restaurants?", "Near the port", ["Near the library", "In the city"], "«There is an old port in my town, and there are some good restaurants there»."],
+     ["There is a department store in Sara’s town.", "False", ["True"], "«there isn’t a department store»."],
+     ["Are there any cinemas?", "No, there aren’t.", ["Yes, there are.", "No, there isn’t."], "«There aren’t any cinemas». La pregunta es con are: No, there aren’t."],
+     ["When does Sara play football?", "On Tuesdays", ["On Saturdays", "After lunch"], "«I play football there on Tuesdays»."],
+     ["What do they usually do on Saturdays?", "They go shopping in the city.", ["They have lunch in a restaurant.", "They study in the library."], "«We usually go shopping in the city on Saturdays». Hoy no, porque es un cumpleaños."],
+     ["What is Sara’s brother doing now?", "He is eating Sara’s cake.", ["He is sending messages.", "He is playing football."], "«my brother is eating my cake»."]
+    ] },
+  { "id": "r2-park", "clase": "reading", "modulo": 2, "titulo": "A message from the amusement park",
+    "lineas": [
+     ["", "", "Hi, Alex!"],
+     ["", "", "I’m writing from the amusement park. I’m here with my cousins. It’s very big! There are a lot of people today."],
+     ["", "", "I’m sitting in a café now because I’m tired. My cousin Rob is running to buy more tickets, and Nina is making a video. There are two hotels and a small museum in the park, but there isn’t a supermarket."],
+     ["", "", "I usually stay at home on Sundays: I do my homework and I tidy my room. Today I’m not studying! What are you doing? Are you playing the guitar?"],
+     ["", "", "See you tomorrow at school,"],
+     ["", "", "Lily"]
+    ],
+    "preguntas": [
+     ["Where is Lily now?", "In a café", ["In a hotel", "At home"], "«I’m sitting in a café now»."],
+     ["What is Nina doing?", "She is making a video.", ["She is running.", "She is sitting in a café."], "«Nina is making a video»."],
+     ["There is a museum in the amusement park.", "True", ["False"], "«There are two hotels and a small museum in the park»."],
+     ["What does Lily usually do on Sundays?", "She does her homework.", ["She goes to the amusement park.", "She plays the guitar."], "«I usually stay at home on Sundays: I do my homework and I tidy my room»."],
+     ["Is Lily studying today?", "No, she isn’t.", ["Yes, she is.", "No, she doesn’t."], "«Today I’m not studying!». La pregunta es con is: No, she isn’t."]
+    ] },
+  { "id": "l3-forecast", "clase": "listening", "modulo": 3, "titulo": "The weather today",
+    "lineas": [
+     ["C", "Presenter", "Good morning! Here is the weather for today."],
+     ["C", "Presenter", "In London it's cloudy and cool, and the temperature is twelve degrees."],
+     ["C", "Presenter", "In Manchester it's wet. There's a lot of rain this morning, and there's a storm in the afternoon, with thunder and lightning."],
+     ["C", "Presenter", "In Edinburgh it's very cold. It's snowy, and the streets are icy."],
+     ["C", "Presenter", "In Brighton it's sunny and dry, but it isn't hot. It's a good day to walk the dog!"]
+    ],
+    "preguntas": [
+     ["What is the weather like in London?", "Cloudy and cool", ["Sunny and dry", "Foggy and cold"], "«In London it’s cloudy and cool»."],
+     ["What is the temperature in London?", "12 degrees", ["20 degrees", "2 degrees"], "«the temperature is twelve degrees»."],
+     ["When is there a storm in Manchester?", "In the afternoon", ["In the morning", "At night"], "«there’s a storm in the afternoon». Por la mañana hay lluvia."],
+     ["The streets in Edinburgh are…", "icy", ["dry", "wet"], "«the streets are icy»: cubiertas de hielo."],
+     ["Where is it sunny?", "In Brighton", ["In London", "In Edinburgh"], "«In Brighton it’s sunny and dry»."]
+    ] },
+  { "id": "l3-phone", "clase": "listening", "modulo": 3, "titulo": "On holiday",
+    "lineas": [
+     ["A", "Lucy", "Hi, Ben! Are you having a good holiday?"],
+     ["B", "Ben", "Yes, I am! I'm in the north. It's cold, but there's a lot of snow. I love it!"],
+     ["A", "Lucy", "Is it sunny?"],
+     ["B", "Ben", "No, it isn't. It's foggy this morning. What's the weather like at home?"],
+     ["A", "Lucy", "It's warm and sunny. I'm in the garden. But yesterday was rainy, and the chairs are wet!"]
+    ],
+    "preguntas": [
+     ["What is there a lot of?", "Snow", ["Rain", "Ice"], "Ben dice: «there’s a lot of snow»."],
+     ["Is it sunny in the north?", "No, it’s foggy.", ["Yes, it is.", "No, it’s rainy."], "«No, it isn’t. It’s foggy this morning»."],
+     ["What is the weather like at Lucy’s home?", "Warm and sunny", ["Cold and foggy", "Hot and dry"], "Lucy dice: «It’s warm and sunny»."],
+     ["Where is Lucy?", "In the garden", ["In the kitchen", "In the north"], "«I’m in the garden»."],
+     ["The chairs are…", "wet", ["dry", "cold"], "«the chairs are wet»: mojadas."]
+    ] },
+  { "id": "r3-seasons", "clase": "reading", "modulo": 3, "titulo": "Winter and summer",
+    "lineas": [
+     ["", "", "I live in a town in the north of Spain. The weather is very different in winter and in summer."],
+     ["", "", "In winter it is usually cold and wet. There is a lot of rain, and it is often foggy in the morning. It is sometimes snowy, and then the roads are icy. I like snow, but I don’t like ice!"],
+     ["", "", "In summer it is warm, but it is rarely hot. The temperature is usually twenty-two degrees. There are sometimes storms in the evening. My dog doesn’t like thunder: he sleeps in my bedroom!"],
+     ["", "", "Today it is cool and cloudy, but it is dry, so my brother and I are riding our bikes."]
+    ],
+    "preguntas": [
+     ["What is the weather usually like in winter?", "Cold and wet", ["Cold and dry", "Warm and wet"], "«In winter it is usually cold and wet»."],
+     ["When is it often foggy?", "In the morning", ["In the evening", "In summer"], "«it is often foggy in the morning»."],
+     ["In summer it is always hot.", "False", ["True"], "«it is rarely hot»: casi nunca hace mucho calor."],
+     ["Does the dog like thunder?", "No, he doesn’t.", ["Yes, he does.", "No, he isn’t."], "«My dog doesn’t like thunder»."],
+     ["What is the weather like today?", "Cool and cloudy", ["Warm and sunny", "Wet and foggy"], "«Today it is cool and cloudy, but it is dry»."]
+    ] }
+ ]
+}
