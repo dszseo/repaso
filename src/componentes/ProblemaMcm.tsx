@@ -28,6 +28,7 @@ export function UnProblema({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (fallo
   const [r, setR] = useState('')
   const [resp, setResp] = useState<string[]>(pb.preguntas.map(() => ''))
   const [qi, setQi] = useState(0)
+  const [tablaEmpezada, setTablaEmpezada] = useState(false) // puede ir y volver: la tabla se queda como la dejó
 
   const falla = (tipo: TipoMcm, texto: string, revelar: () => void, revelado: string, puso: string) => {
     H.falla(puso, texto)
@@ -106,12 +107,15 @@ export function UnProblema({ pb, alAcabar }: { pb: ProblemaMcm; alAcabar: (fallo
             <span class="op">{NOM}({pb.nums.join(', ')}) =</span>
             <input class="campo" size={6} inputMode="numeric" aria-label="Resultado" value={r} autoFocus onInput={(e) => setR((e.target as HTMLInputElement).value)} onKeyDown={(e) => { if (e.key === 'Enter') compruebaRes() }} />
             <button class="principal" onClick={compruebaRes}>Comprobar</button>
-            <button onClick={() => { setMsg(null); setFase('tabla') }}>Hacerlo con la tabla</button>
+            <button onClick={() => { setMsg(null); setTablaEmpezada(true); setFase('tabla') }}>{tablaEmpezada ? 'Seguir con la tabla' : 'Hacerlo con la tabla'}</button>
           </div>
         </div>
       )}
-      {fase === 'tabla' && (
-        <PasoMcm nums={pb.nums} id={pb.id + '-tabla'} alAcabar={(_, pasos) => { pasos.forEach(H.pon); setMsg({ clase: 'bien', texto: `${NOM} = ${escribe(f)} = ${res}` }); setFase('preguntas') }} />
+      {tablaEmpezada && (fase === 'tabla' || fase === 'resultado') && (
+        <div hidden={fase !== 'tabla'}>
+          <p><button onClick={() => setFase('resultado')}>← Hacerlo sin la tabla</button></p>
+          <PasoMcm nums={pb.nums} id={pb.id + '-tabla'} alAcabar={(_, pasos) => { pasos.forEach(H.pon); setMsg({ clase: 'bien', texto: `${NOM} = ${escribe(f)} = ${res}` }); setFase('preguntas') }} />
+        </div>
       )}
       {fase === 'preguntas' && (
         <div class="tarea">

@@ -37,6 +37,15 @@ export const TEMARIO: Asignatura[] = [
   },
 ]
 
+/** Webs de fuera para practicar, las que manda el profesorado. Salen al final de su asignatura. */
+export const ENLACES: Record<string, { titulo: string; texto: string; url: string }[]> = {
+  ingles: [
+    { titulo: 'Burlington English', texto: 'La plataforma de tu libro. Entra con tu usuario y tu contraseña de clase.', url: 'https://app.burlingtonenglish.com/account/login' },
+    { titulo: 'British Council · Listening A2', texto: 'Audios cortos con ejercicios para entrenar el oído.', url: 'https://learnenglish.britishcouncil.org/free-resources/listening/a2' },
+    { titulo: 'BBC Learning English', texto: 'Vídeos, audios y ejercicios de la BBC.', url: 'https://www.bbc.co.uk/learningenglish/' },
+  ],
+}
+
 export const NOMBRE_TRIMESTRE = { 1: '1.er trimestre', 2: '2.º trimestre', 3: '3.er trimestre' } as const
 
 /** El trimestre del curso según la fecha (sep-dic, ene-mar, abr-jun). */

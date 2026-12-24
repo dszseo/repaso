@@ -3,7 +3,7 @@ import { Explicacion } from './componentes/Explicacion'
 import { TarjetaHechos } from './componentes/HojaGuardada'
 import { MODULOS_DE, MisHechos } from './pantallas/MisHechos'
 import { Practica } from './componentes/Practica'
-import { NOMBRE_TRIMESTRE, TEMARIO, trimestreAbierto, type Modulo } from './contenido/temario'
+import { ENLACES, NOMBRE_TRIMESTRE, TEMARIO, trimestreAbierto, type Modulo } from './contenido/temario'
 import { Buscador } from './componentes/Buscador'
 import { NIVELES } from './lib/generador'
 import { Informe } from './pantallas/Informe'
@@ -133,6 +133,13 @@ function Asignatura({ id }: { id: string }) {
           </details>
         )
       })}
+      {ENLACES[a.id] && <h3>Webs que manda tu profesora</h3>}
+      {ENLACES[a.id]?.map((e) => (
+        <a class="tarjeta modulo" href={e.url} target="_blank" rel="noopener noreferrer" key={e.url}>
+          <span class="nombre">{e.titulo} ↗</span>
+          <span class="suave">{e.texto} Se abre en otra pestaña.</span>
+        </a>
+      ))}
     </div>
   )
 }
