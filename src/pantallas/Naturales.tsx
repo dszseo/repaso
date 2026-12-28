@@ -471,14 +471,15 @@ export function ProblemaSinAyuda({ pb, alAcabar, modulo = MODULO_NAT }: { pb: Pr
 }
 
 // ======================= tandas y menú =======================
-type Modo = 'potencias' | 'misma-base' | 'paso-a-paso' | 'hoja' | 'problemas' | 'sin-ayuda'
+type Modo = 'potencias' | 'misma-base' | 'paso-a-paso' | 'hoja' | 'mas' | 'problemas' | 'sin-ayuda'
 export const MODOS_NAT: { id: Modo; titulo: string; texto: string }[] = [
   { id: 'potencias', titulo: '1. Potencias y raíces', texto: 'Diez para calcular: cuadrados, cubos y raíces cuadradas.' },
   { id: 'misma-base', titulo: '2. Potencias de la misma base', texto: 'Multiplicar (se suman los exponentes) y dividir (se restan).' },
   { id: 'paso-a-paso', titulo: '3. Operaciones combinadas, paso a paso', texto: 'Tú eliges qué va primero y haces la cuenta. Tres cada vez.' },
-  { id: 'hoja', titulo: '4. Las de tu hoja', texto: 'Las 18, 19, 20, 21, 43, 44, 45 y 46, paso a paso. Cuatro cada vez.' },
-  { id: 'problemas', titulo: '5. Problemas', texto: 'Los tres de tu hoja y otros parecidos, con Datos | Operación | Solución.' },
-  { id: 'sin-ayuda', titulo: '6. Sin ayudas, como en el examen', texto: 'Lo haces en el cuaderno y escribes el resultado.' },
+  { id: 'hoja', titulo: '4. Las de tu hoja', texto: 'Las 18, 19, 20, 21, 43, 44, 45 y 46, todas juntas y paso a paso.' },
+  { id: 'mas', titulo: '5. Más como las de tu hoja', texto: 'Dieciséis nuevas del mismo estilo, paso a paso. Cuatro cada vez; primero, las que aún no tienes bien.' },
+  { id: 'problemas', titulo: '6. Problemas', texto: 'Los tres de tu hoja y otros parecidos, con Datos | Operación | Solución.' },
+  { id: 'sin-ayuda', titulo: '7. Sin ayudas, como en el examen', texto: 'Lo haces en el cuaderno y escribes el resultado.' },
 ]
 
 type Item = { k: 'comb'; c: { id: string; expr: string } } | { k: 'pot'; it: ItemPot } | { k: 'prob'; pb: ProblemaNat }
@@ -489,6 +490,7 @@ const primeroPendientes = <T extends { id: string }>(xs: T[]) => { const b = bie
 
 function nuevaTanda(modo: Modo): Item[] {
   const hoja = COMBINADAS.filter((c) => c.origen === 'hoja')
+  const mas = COMBINADAS.filter((c) => c.origen === 'como-hoja')
   const nuevas = COMBINADAS.filter((c) => c.origen === 'nuevo')
   if (modo === 'potencias') {
     const ps = mezcla(POTENCIAS).slice(0, 6).map(([base, exp]): ItemPot => ({ tipo: 'pot', base, exp }))
@@ -497,7 +499,8 @@ function nuevaTanda(modo: Modo): Item[] {
   }
   if (modo === 'misma-base') return mezcla(MISMA_BASE).slice(0, 8).map((it) => ({ k: 'pot', it }))
   if (modo === 'paso-a-paso') return primeroPendientes(nuevas).slice(0, 3).map((c) => ({ k: 'comb', c }))
-  if (modo === 'hoja') return primeroPendientes(hoja).slice(0, 4).map((c) => ({ k: 'comb', c }))
+  if (modo === 'hoja') return hoja.map((c) => ({ k: 'comb', c }))
+  if (modo === 'mas') return primeroPendientes(mas).slice(0, 4).map((c) => ({ k: 'comb', c }))
   if (modo === 'problemas') {
     const b = bienHechos()
     const orden = mezcla(PROBLEMAS_NAT).sort((a, c) => Number(b.has(a.id)) - Number(b.has(c.id)) || Number(a.origen !== 'hoja') - Number(c.origen !== 'hoja'))
@@ -505,14 +508,14 @@ function nuevaTanda(modo: Modo): Item[] {
   }
   return [
     ...mezcla(hoja).slice(0, 2).map((c): Item => ({ k: 'comb', c: { ...c, id: 's-' + c.id } })),
-    ...mezcla(nuevas).slice(0, 2).map((c): Item => ({ k: 'comb', c: { ...c, id: 's-' + c.id } })),
+    ...mezcla([...nuevas, ...mas]).slice(0, 2).map((c): Item => ({ k: 'comb', c: { ...c, id: 's-' + c.id } })),
     { k: 'prob', pb: mezcla(PROBLEMAS_NAT)[0] },
   ]
 }
 
 export function TandaNat({ modo, volver }: { modo: Modo; volver: () => void }) {
   return (
-    <Tanda clave={'naturales/' + modo} nueva={() => nuevaTanda(modo)} volver={volver}
+    <Tanda clave={modo === 'hoja' ? 'naturales/hoja-entera' : 'naturales/' + modo} fija={modo === 'hoja'} nueva={() => nuevaTanda(modo)} volver={volver}
       guardado={(it) => [MODULO_NAT, it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : idPot(it.it)]}
       idDe={(it) => it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : idPot(it.it)}
       pinta={(it, sigue) => it.k === 'pot' ? <UnaPotencia it={it.it} alAcabar={sigue} />

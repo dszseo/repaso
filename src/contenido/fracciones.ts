@@ -4,7 +4,7 @@
 // Escritura: «/» es la raya de fracción y «:» dividir (lib/fracciones.ts).
 import type { Fr } from '../lib/fracciones'
 
-export interface CombinadaFr { id: string; origen: 'hoja' | 'apuntes' | 'nuevo'; expr: string }
+export interface CombinadaFr { id: string; origen: 'hoja' | 'como-hoja' | 'apuntes' | 'nuevo'; expr: string }
 
 export const COMBINADAS_FR: CombinadaFr[] = [
   { id: 'hoja-10', origen: 'hoja', expr: '(2/3+1/5−1/7)·1/3·1/5' },
@@ -22,6 +22,22 @@ export const COMBINADAS_FR: CombinadaFr[] = [
   { id: 'hoja-22', origen: 'hoja', expr: '[(1/5+1/7+3/8)−1/7]:(2/3+1/4)' },
   { id: 'hoja-23', origen: 'hoja', expr: '[(1/5:2/3)·2/7]:(2/9−1/5)' },
   { id: 'hoja-24', origen: 'hoja', expr: '(1/2−5/3):3−4/3·5/6' },
+  // parecidas a las de la hoja (28/12): m-10 como la 10, m-11 como la 11…
+  { id: 'm-10', origen: 'como-hoja', expr: '(1/2+1/3−1/6)·3/4·1/5' },
+  { id: 'm-11', origen: 'como-hoja', expr: '2/5(1/2+1/3)+1/4(2/3+5/6)' },
+  { id: 'm-12', origen: 'como-hoja', expr: '(3/8+3/8)·2/3+1/6' },
+  { id: 'm-13', origen: 'como-hoja', expr: '(5/6+2/3)·(1/2+1/4)+3/8' },
+  { id: 'm-14', origen: 'como-hoja', expr: '(−3/5)·(10/−9)+(−2/3·5/4)' },
+  { id: 'm-15', origen: 'como-hoja', expr: '2/3·6/5·5/8·[1/4+2/3]' },
+  { id: 'm-16', origen: 'como-hoja', expr: '3/4·[(1/2+2/3):(1/4−5/6)]' },
+  { id: 'm-17', origen: 'como-hoja', expr: '(5/4+1/2−1/3):(3/4+1/6−1/2)' },
+  { id: 'm-18', origen: 'como-hoja', expr: '(2/9:4/3)−(1/4:3/8)+5/6' },
+  { id: 'm-19', origen: 'como-hoja', expr: '[(2+3/4):(1/4−3)]+2/5' },
+  { id: 'm-20', origen: 'como-hoja', expr: '[(5/6+3/4):(2/3−1/4)]:2/5' },
+  { id: 'm-21', origen: 'como-hoja', expr: '(2+2/5)·(3/4:9/8)' },
+  { id: 'm-22', origen: 'como-hoja', expr: '[(1/3+1/4+5/6)−2/3]:(1/2+3/8)' },
+  { id: 'm-23', origen: 'como-hoja', expr: '[(2/5:4/3)·5/6]:(3/4−1/2)' },
+  { id: 'm-24', origen: 'como-hoja', expr: '(1/4−5/6):2−3/5·10/9' },
   // de su cuaderno
   { id: 'cuaderno-f', origen: 'apuntes', expr: '2:8/5−16/3:4' },
   { id: 'cuaderno-57a', origen: 'apuntes', expr: '3/4−1/4·(3/5−1/10)' },

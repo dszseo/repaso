@@ -14,6 +14,8 @@ const HOJA: Record<string, [number, number]> = {
   'hoja-15': [38, 175], 'hoja-16': [-1305, 1274], 'hoja-17': [2313, 644], 'hoja-18': [-29, 140], 'hoja-19': [-31, 63],
   'hoja-20': [7840, 621], 'hoja-21': [19, 15], 'hoja-22': [69, 110], 'hoja-23': [27, 7], 'hoja-24': [-3, 2],
   'cuaderno-f': [-1, 12], 'cuaderno-57a': [5, 8],
+  // las 15 parecidas (28/12)
+  'm-10': [1, 10], 'm-11': [17, 24], 'm-12': [2, 3], 'm-13': [3, 2], 'm-14': [-1, 6], 'm-15': [11, 24], 'm-16': [-3, 2], 'm-17': [17, 5], 'm-18': [1, 3], 'm-19': [-3, 5], 'm-20': [19, 2], 'm-21': [8, 5], 'm-22': [6, 7], 'm-23': [1, 1], 'm-24': [-23, 24],
 }
 
 describe('fracciones: lectura y valores', () => {
@@ -35,7 +37,7 @@ describe('fracciones: lectura y valores', () => {
     for (const c of COMBINADAS_FR) expect(() => resuelveFr(c.expr), c.id).not.toThrow()
   })
   it('las nuevas dan resultados manejables (denominador final ≤ 30)', () => {
-    for (const c of COMBINADAS_FR.filter((x) => x.origen === 'nuevo')) expect(resuelveFr(c.expr).valor.d, c.id + ' ' + resuelveFr(c.expr).lineas.join(' → ')).toBeLessThanOrEqual(30)
+    for (const c of COMBINADAS_FR.filter((x) => x.origen === 'nuevo' || x.origen === 'como-hoja')) expect(resuelveFr(c.expr).valor.d, c.id + ' ' + resuelveFr(c.expr).lineas.join(' → ')).toBeLessThanOrEqual(30)
   })
 })
 
@@ -62,7 +64,7 @@ describe('fracciones: paso a paso', () => {
     for (const c of COMBINADAS_FR) expect(igual(recorre(c.expr).valor, valorFr(leeFr(c.expr))), c.id).toBe(true)
   })
   it('las nuevas no pasan de números de cuatro cifras', () => {
-    for (const c of COMBINADAS_FR.filter((x) => x.origen === 'nuevo')) expect(recorre(c.expr).mayor, c.id).toBeLessThan(1000)
+    for (const c of COMBINADAS_FR.filter((x) => x.origen === 'nuevo' || x.origen === 'como-hoja')) expect(recorre(c.expr).mayor, c.id).toBeLessThan(1000)
   })
   it('una suma de tres se hace de una vez, con el mcm de todos', () => {
     const a = leeFr('7/4+2/7−1/5')

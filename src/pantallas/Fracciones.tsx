@@ -503,14 +503,15 @@ export function ExplicacionFr() {
 }
 
 // ======================= tandas y menú =======================
-type Modo = 'sumas' | 'productos' | 'paso-a-paso' | 'hoja' | 'problemas' | 'sin-ayuda'
+type Modo = 'sumas' | 'productos' | 'paso-a-paso' | 'hoja' | 'mas' | 'problemas' | 'sin-ayuda'
 export const MODOS_FR: { id: Modo; titulo: string; texto: string }[] = [
   { id: 'sumas', titulo: '1. Sumar y restar', texto: 'Común denominador con el mcm, como en clase: mcm : denominador · numerador. Seis cada vez.' },
   { id: 'productos', titulo: '2. Multiplicar y dividir', texto: 'Multiplicar en línea, dividir en cruz y simplificar. Ocho cada vez.' },
   { id: 'paso-a-paso', titulo: '3. Operaciones combinadas, paso a paso', texto: 'Tú eliges qué va primero y haces cada cuenta. Las dos de tu cuaderno y otras nuevas. Dos cada vez.' },
-  { id: 'hoja', titulo: '4. Las de tu hoja', texto: 'Las quince de tu hoja de recuperación (de la 10 a la 24), paso a paso. Son largas: dos cada vez.' },
-  { id: 'problemas', titulo: '5. Problemas', texto: 'Los tres de tu hoja y otros parecidos: la fracción de una cantidad, lo que queda…' },
-  { id: 'sin-ayuda', titulo: '6. Sin ayudas, como en el examen', texto: 'Lo haces en el cuaderno y escribes el resultado simplificado.' },
+  { id: 'hoja', titulo: '4. Las de tu hoja', texto: 'Las quince de tu hoja de recuperación (de la 10 a la 24), paso a paso. Son largas: haz las que quieras y sigue otro día, se quedan guardadas.' },
+  { id: 'mas', titulo: '5. Más como las de tu hoja', texto: 'Quince nuevas del mismo estilo, con números más fáciles. Tres cada vez; primero, las que aún no tienes bien.' },
+  { id: 'problemas', titulo: '6. Problemas', texto: 'Los tres de tu hoja y otros parecidos: la fracción de una cantidad, lo que queda…' },
+  { id: 'sin-ayuda', titulo: '7. Sin ayudas, como en el examen', texto: 'Lo haces en el cuaderno y escribes el resultado simplificado.' },
 ]
 
 type Item = { k: 'cuenta'; expr: string } | { k: 'comb'; c: CombinadaFr } | { k: 'prob'; pb: ProblemaFr }
@@ -520,7 +521,8 @@ const primeroPendientes = <T extends { id: string }>(xs: T[]) => { const b = bie
 
 function nuevaTanda(modo: Modo): Item[] {
   const hoja = COMBINADAS_FR.filter((c) => c.origen === 'hoja')
-  const otras = COMBINADAS_FR.filter((c) => c.origen !== 'hoja')
+  const mas = COMBINADAS_FR.filter((c) => c.origen === 'como-hoja')
+  const otras = COMBINADAS_FR.filter((c) => c.origen !== 'hoja' && c.origen !== 'como-hoja')
   const cuentas = (xs: { expr: string }[], k: number) => primeroPendientes(xs.map((x) => ({ ...x, id: 'c-' + x.expr }))).slice(0, k).map((x): Item => ({ k: 'cuenta', expr: x.expr }))
   if (modo === 'sumas') return cuentas(SUMAS_FR, 6)
   if (modo === 'productos') return cuentas(PRODUCTOS_FR, 8)
@@ -529,7 +531,8 @@ function nuevaTanda(modo: Modo): Item[] {
     const b = bienHechos()
     return mezcla(otras).sort((a, c) => Number(b.has(a.id)) - Number(b.has(c.id)) || Number(a.origen !== 'apuntes') - Number(c.origen !== 'apuntes')).slice(0, 2).map((c) => ({ k: 'comb', c }))
   }
-  if (modo === 'hoja') return primeroPendientes(hoja).slice(0, 2).map((c) => ({ k: 'comb', c }))
+  if (modo === 'hoja') return hoja.map((c) => ({ k: 'comb', c }))
+  if (modo === 'mas') return primeroPendientes(mas).slice(0, 3).map((c) => ({ k: 'comb', c }))
   if (modo === 'problemas') {
     const b = bienHechos()
     return mezcla(PROBLEMAS_FR).sort((a, c) => Number(b.has(a.id)) - Number(b.has(c.id)) || Number(a.origen !== 'hoja') - Number(c.origen !== 'hoja'))
@@ -537,14 +540,14 @@ function nuevaTanda(modo: Modo): Item[] {
   }
   return [
     ...mezcla(hoja).slice(0, 1).map((c): Item => ({ k: 'comb', c: { ...c, id: 's-' + c.id } })),
-    ...mezcla(otras).slice(0, 2).map((c): Item => ({ k: 'comb', c: { ...c, id: 's-' + c.id } })),
+    ...mezcla([...otras, ...mas]).slice(0, 2).map((c): Item => ({ k: 'comb', c: { ...c, id: 's-' + c.id } })),
     { k: 'prob', pb: { ...mezcla(PROBLEMAS_FR)[0] } },
   ]
 }
 
 function TandaFr({ modo, volver }: { modo: Modo; volver: () => void }) {
   return (
-    <Tanda clave={'fracciones/' + modo} nueva={() => nuevaTanda(modo)} volver={volver}
+    <Tanda clave={modo === 'hoja' ? 'fracciones/hoja-entera' : 'fracciones/' + modo} fija={modo === 'hoja'} nueva={() => nuevaTanda(modo)} volver={volver}
       guardado={(it) => [MODULO_FR, it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : 'c-' + it.expr]}
       idDe={(it) => it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : it.expr}
       pinta={(it, sigue) => it.k === 'cuenta' ? <UnaCuentaFr expr={it.expr} modo={modo === 'sumas' ? 'fr-sumas' : 'fr-productos'} alAcabar={sigue} />

@@ -35,6 +35,11 @@ describe('su hoja', () => {
       expect(js(c.expr), id).toBe(v)
     }
   })
+  it('las 16 parecidas: resultados sacados a mano', () => {
+    const mas = COMBINADAS.filter((c) => c.origen === 'como-hoja')
+    expect(mas.map((c) => resuelve(c.expr).valor)).toEqual([64, 59, 8, 7, 13, 7, 81, 72, 9, 52, 948, 396, 15, 20, 93, 51])
+    expect(new Set(COMBINADAS.map((c) => c.expr)).size).toBe(COMBINADAS.length)
+  })
   it('todas: cualquier orden permitido da naturales, divisiones exactas y el mismo resultado', () => {
     for (const c of COMBINADAS) {
       const v = js(c.expr)
