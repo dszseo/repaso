@@ -67,14 +67,15 @@ export function UnaCuentaEnt({ expr, alAcabar }: { expr: string; alAcabar: (f: n
 }
 
 // ======================= tandas y menú =======================
-type Modo = 'sumas' | 'productos' | 'paso-a-paso' | 'hoja' | 'problemas' | 'sin-ayuda'
+type Modo = 'sumas' | 'productos' | 'paso-a-paso' | 'hoja' | 'mas' | 'problemas' | 'sin-ayuda'
 export const MODOS_ENT: { id: Modo; titulo: string; texto: string }[] = [
   { id: 'sumas', titulo: '1. Sumar y restar con signos', texto: 'Diez cuentas, con dobles signos como − (−3).' },
   { id: 'productos', titulo: '2. Multiplicar, dividir y potencias', texto: 'La regla de los signos y las potencias de negativos.' },
   { id: 'paso-a-paso', titulo: '3. Operaciones combinadas, paso a paso', texto: 'Las de tu ficha «más, menos» (ahora sin apuntes) y otras parecidas. Tres cada vez.' },
-  { id: 'hoja', titulo: '4. Las de tu hoja', texto: 'Las once de tu hoja de recuperación, paso a paso. Cuatro cada vez.' },
-  { id: 'problemas', titulo: '5. Problemas', texto: 'Los cinco de tu hoja y otros parecidos: temperaturas, deudas, plantas…' },
-  { id: 'sin-ayuda', titulo: '6. Sin ayudas, como en el examen', texto: 'Lo haces en el cuaderno y escribes el resultado.' },
+  { id: 'hoja', titulo: '4. Las de tu hoja', texto: 'Las doce de tu hoja de recuperación, en su orden y paso a paso. En la última no se lee bien un número: aquí es 3².' },
+  { id: 'mas', titulo: '5. Más como las de tu hoja', texto: 'Veinticuatro nuevas del mismo estilo, paso a paso. Seis cada vez; primero, las que aún no tienes bien.' },
+  { id: 'problemas', titulo: '6. Problemas', texto: 'Los cinco de tu hoja y otros parecidos: temperaturas, deudas, plantas…' },
+  { id: 'sin-ayuda', titulo: '7. Sin ayudas, como en el examen', texto: 'Lo haces en el cuaderno y escribes el resultado.' },
 ]
 
 type Item = { k: 'cuenta'; expr: string } | { k: 'comb'; c: { id: string; expr: string } } | { k: 'prob'; pb: (typeof PROBLEMAS_ENT)[number] }
@@ -84,11 +85,13 @@ const primeroPendientes = <T extends { id: string }>(xs: T[]) => { const b = bie
 
 function nuevaTanda(modo: Modo): Item[] {
   const hoja = COMBINADAS_ENT.filter((c) => c.origen === 'hoja')
-  const otras = COMBINADAS_ENT.filter((c) => c.origen !== 'hoja')
+  const mas = COMBINADAS_ENT.filter((c) => c.origen === 'como-hoja')
+  const otras = COMBINADAS_ENT.filter((c) => c.origen !== 'hoja' && c.origen !== 'como-hoja')
   if (modo === 'sumas') return mezcla(SUMAS_ENT).slice(0, 10).map((expr) => ({ k: 'cuenta', expr }))
   if (modo === 'productos') return mezcla(PRODUCTOS_ENT).slice(0, 10).map((expr) => ({ k: 'cuenta', expr }))
   if (modo === 'paso-a-paso') return primeroPendientes(otras).slice(0, 3).map((c) => ({ k: 'comb', c }))
-  if (modo === 'hoja') return primeroPendientes(hoja).slice(0, 4).map((c) => ({ k: 'comb', c }))
+  if (modo === 'hoja') return hoja.map((c) => ({ k: 'comb', c }))
+  if (modo === 'mas') return primeroPendientes(mas).slice(0, 6).map((c) => ({ k: 'comb', c }))
   if (modo === 'problemas') {
     const b = bienHechos()
     return mezcla(PROBLEMAS_ENT).sort((a, c) => Number(b.has(a.id)) - Number(b.has(c.id)) || Number(a.origen !== 'hoja') - Number(c.origen !== 'hoja'))
@@ -96,7 +99,7 @@ function nuevaTanda(modo: Modo): Item[] {
   }
   return [
     ...mezcla(hoja).slice(0, 2).map((c): Item => ({ k: 'comb', c: { ...c, id: 's-' + c.id } })),
-    ...mezcla(otras).slice(0, 2).map((c): Item => ({ k: 'comb', c: { ...c, id: 's-' + c.id } })),
+    ...mezcla([...otras, ...mas]).slice(0, 2).map((c): Item => ({ k: 'comb', c: { ...c, id: 's-' + c.id } })),
     { k: 'prob', pb: mezcla(PROBLEMAS_ENT)[0] },
   ]
 }
@@ -104,7 +107,7 @@ function nuevaTanda(modo: Modo): Item[] {
 function TandaEnt({ modo, volver }: { modo: Modo; volver: () => void }) {
   const M = MODULO_ENT
   return (
-    <Tanda clave={'enteros/' + modo} nueva={() => nuevaTanda(modo)} volver={volver}
+    <Tanda clave={modo === 'hoja' ? 'enteros/hoja-entera' : 'enteros/' + modo} fija={modo === 'hoja'} nueva={() => nuevaTanda(modo)} volver={volver}
       guardado={(it) => [MODULO_ENT, it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : 'c-' + it.expr]}
       idDe={(it) => it.k === 'comb' ? it.c.id : it.k === 'prob' ? it.pb.id : it.expr}
       pinta={(it, sigue) => it.k === 'cuenta' ? <UnaCuentaEnt expr={it.expr} alAcabar={sigue} />

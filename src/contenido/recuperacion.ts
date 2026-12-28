@@ -38,7 +38,7 @@ export const SEMANAS: Semana[] = [
       { fecha: '2027-01-02', texto: 'Operaciones combinadas, paso a paso (tu ficha «más, menos»)', ruta: 'mates/enteros/paso-a-paso' },
       { fecha: '2027-01-03', texto: 'Las de tu hoja', ruta: 'mates/enteros/hoja' },
       { fecha: '2027-01-04', texto: 'Problemas', ruta: 'mates/enteros/problemas' },
-      { fecha: '2027-01-05', texto: 'Las de tu hoja otra vez', ruta: 'mates/enteros/hoja' },
+      { fecha: '2027-01-05', texto: 'Más como las de tu hoja', ruta: 'mates/enteros/mas' },
       { fecha: '2027-01-06', texto: 'Sin ayudas, como en el examen', ruta: 'mates/enteros/sin-ayuda' },
     ],
   },

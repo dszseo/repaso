@@ -32,7 +32,7 @@ export function useApuntaHecho() {
   return (e: Omit<Evento, 't'>) => { if (!ya.current) { ya.current = true; apunta(e) } }
 }
 
-export function Tanda<T>({ clave, nueva, idDe, pinta, guardado, volver, textoOtra = 'Otra vez', tituloFin = 'Terminado' }: {
+export function Tanda<T>({ clave, nueva, idDe, pinta, guardado, fija = false, volver, textoOtra = 'Otra vez', tituloFin = 'Terminado' }: {
   /** módulo y modo: con ella se guarda la tanda */
   clave: string
   nueva: () => T[]
@@ -40,6 +40,8 @@ export function Tanda<T>({ clave, nueva, idDe, pinta, guardado, volver, textoOtr
   pinta: (x: T, alAcabar: (fallos: number) => void) => ComponentChildren
   /** [módulo, id] con que se apunta en el registro: un ejercicio hecho se enseña con sus pasos (Mates, 22/12) */
   guardado?: (x: T) => [string, string]
+  /** siempre los mismos ejercicios (una hoja entera): los que ya hizo antes salen marcados la primera vez */
+  fija?: boolean
   volver: () => void
   textoOtra?: string
   tituloFin?: string
@@ -47,7 +49,10 @@ export function Tanda<T>({ clave, nueva, idDe, pinta, guardado, volver, textoOtr
   const [g, setG] = useState<Guardada<T>>(() => {
     const vieja = lee<T>(clave, !!guardado)
     if (vieja) return vieja
-    const n = { lista: nueva(), hechos: {}, t: Date.now() }
+    const lista = nueva()
+    const hechos: Record<number, number> = {}
+    if (fija && guardado) lista.forEach((x, i) => { const e = buscaHecho(guardado(x)); if (e) hechos[i] = e.fallos ?? 0 })
+    const n = { lista, hechos, t: Date.now() }
     guarda(clave, n)
     return n
   })
@@ -137,7 +142,7 @@ export function Tanda<T>({ clave, nueva, idDe, pinta, guardado, volver, textoOtr
 
       {k >= 0 && (
         <p class="pie-tanda">
-          <button type="button" class="enlace" onClick={() => { if (confirm('¿Empezar una tanda nueva? Los ejercicios de esta que no has hecho se cambian por otros.')) otra() }}>Empezar otra tanda</button>
+          <button type="button" class="enlace" onClick={() => { if (confirm(fija ? '¿Empezar todos desde el principio? Los que ya has hecho siguen en «Mis ejercicios hechos».' : '¿Empezar una tanda nueva? Los ejercicios de esta que no has hecho se cambian por otros.')) otra() }}>{fija ? 'Empezar todos desde el principio' : 'Empezar otra tanda'}</button>
         </p>
       )}
     </div>

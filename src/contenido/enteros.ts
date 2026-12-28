@@ -1,5 +1,6 @@
-// Números enteros (recuperación de la 1.ª evaluación). Las 11 operaciones de su hoja tal cual
-// (la última de la hoja, la del «32» que no se lee, NO se pone: decisión del usuario del 16/12),
+// Números enteros (recuperación de la 1.ª evaluación). Las 12 operaciones de su hoja, en su orden
+// (en la última la hoja no se lee bien, «32» o «3²»: va con 3², decidido el 28/12), 24 del mismo
+// tipo (dos por cada una de la hoja),
 // las 5 de su ficha «más, menos» (sus apuntes) y otras del mismo tipo; los 5 problemas de su
 // hoja y otros parecidos. Todo comprobado en tests/enteros.test.ts.
 import type { Combinada, ProblemaNat } from './naturales'
@@ -16,6 +17,32 @@ export const COMBINADAS_ENT: Combinada[] = [
   { id: 'hoja-e9', origen: 'hoja', expr: '[2−(−5)−10+(−6)+12]^3' },
   { id: 'hoja-e10', origen: 'hoja', expr: '(−2)^3+3(4−18:6)(6−2−(−5)·2·4)' },
   { id: 'hoja-e11', origen: 'hoja', expr: '2−3[5−4(4−6)]+8^2:4' },
+  { id: 'hoja-e12', origen: 'hoja', expr: '6:2:3+5·2·3^2−6(5−2+4−3^2·2)' },
+  // parecidas a las de la hoja (las pidió ella el 28/12): m-01 y m-02 como la e1, m-03 y m-04 como la e2…
+  { id: 'm-01', origen: 'como-hoja', expr: '20−36:[8−3·(4−2)+4]' },
+  { id: 'm-02', origen: 'como-hoja', expr: '9−40:[7−2·(6−4)+5]' },
+  { id: 'm-03', origen: 'como-hoja', expr: '[40+(−4)]:[10−4·(−2)]' },
+  { id: 'm-04', origen: 'como-hoja', expr: '[9+(−45)]:[3−3·(−3)]' },
+  { id: 'm-05', origen: 'como-hoja', expr: '[−20+(−22)]:(−7)+[60−(−12)]:(−8)' },
+  { id: 'm-06', origen: 'como-hoja', expr: '[−15+(−21)]:(−4)+[35−(−10)]:(−9)' },
+  { id: 'm-07', origen: 'como-hoja', expr: '[18−(−4)+(−2)]:[15+(−6)−4]' },
+  { id: 'm-08', origen: 'como-hoja', expr: '[10−(−9)+(−1)]:[4+(−8)−2]' },
+  { id: 'm-09', origen: 'como-hoja', expr: '−12:(−3)(−2)+(−5)' },
+  { id: 'm-10', origen: 'como-hoja', expr: '18:(−6)(−4)−(−3)' },
+  { id: 'm-11', origen: 'como-hoja', expr: '−7−(−2)^2+15' },
+  { id: 'm-12', origen: 'como-hoja', expr: '−1−(−4)^2+6' },
+  { id: 'm-13', origen: 'como-hoja', expr: '[4·(6−3)−14:2]·[3·(2−5)−(4−9)]' },
+  { id: 'm-14', origen: 'como-hoja', expr: '[2·(7−3)−15:3]·[4·(1−3)−(2−8)]' },
+  { id: 'm-15', origen: 'como-hoja', expr: '−6−2·4+15:5−3(6−4)' },
+  { id: 'm-16', origen: 'como-hoja', expr: '−3−4·2+20:4−5(7−9)' },
+  { id: 'm-17', origen: 'como-hoja', expr: '[4−(−3)−8+(−7)+6]^3' },
+  { id: 'm-18', origen: 'como-hoja', expr: '[1−(−6)−9+(−5)+3]^2' },
+  { id: 'm-19', origen: 'como-hoja', expr: '(−3)^3+2(5−12:4)(4−1−(−3)·2·2)' },
+  { id: 'm-20', origen: 'como-hoja', expr: '(−1)^3+2(6−16:4)(2−7−(−3)·2·2)' },
+  { id: 'm-21', origen: 'como-hoja', expr: '5−2[4−3(2−6)]+6^2:4' },
+  { id: 'm-22', origen: 'como-hoja', expr: '3−4[7−2(5−3)]+10^2:5' },
+  { id: 'm-23', origen: 'como-hoja', expr: '12:3:2+4·2·3^2−5(6−3+2−2^2·3)' },
+  { id: 'm-24', origen: 'como-hoja', expr: '18:3:2+2·5·2^2−3(8−6+1−3^2·2)' },
   // su ficha «más, menos» (la hizo bien con apuntes): ahora sin ellos
   { id: 'ficha-1', origen: 'apuntes', expr: '19−(−3)·[5−(+8)]' },
   { id: 'ficha-2', origen: 'apuntes', expr: '12−[13−(−7)]:(−5)' },

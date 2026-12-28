@@ -27,14 +27,21 @@ function rutas(a: Nodo, visto = new Set<string>()): number[] {
 }
 
 describe('su hoja de enteros', () => {
-  it('resultados comprobados el 16/12 (sin la del «32»)', () => {
-    const esperado = [10, 1, -23, 2, -4, -4, -44, -21, 27, 124, -21]
+  it('resultados comprobados el 16/12 y el 28/12 (la última, con 3²)', () => {
+    const esperado = [10, 1, -23, 2, -4, -4, -44, -21, 27, 124, -21, 157]
     esperado.forEach((v, i) => {
       const c = COMBINADAS_ENT.find((x) => x.id === `hoja-e${i + 1}`)!
       expect(js(c.expr), c.id).toBe(v)
       expect(resuelve(c.expr).valor, c.id).toBe(v)
       expect(resuelve(c.expr, true).valor, c.id).toBe(v)
     })
+  })
+  it('las 24 parecidas: resultados sacados a mano', () => {
+    const esperado = [14, 4, 2, -3, -3, 4, 4, -3, -13, 15, 4, -11, -20, -6, -17, 4, -8, 16, 33, 27, -18, 11, 109, 88]
+    const mas = COMBINADAS_ENT.filter((c) => c.origen === 'como-hoja')
+    expect(mas.map((c) => resuelve(c.expr).valor)).toEqual(esperado)
+    expect(mas.map((c) => js(c.expr))).toEqual(esperado)
+    expect(new Set(COMBINADAS_ENT.map((c) => c.expr)).size).toBe(COMBINADAS_ENT.length)
   })
   it('su ficha «más, menos» da lo que tiene en el cuaderno', () => {
     const r = (id: string) => resuelve(COMBINADAS_ENT.find((x) => x.id === id)!.expr).valor
