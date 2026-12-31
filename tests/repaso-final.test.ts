@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { loQueMasFalla } from '../src/lib/repaso-final'
+import { CONSEJOS, faltanDeHoja, paraRepetir } from '../src/lib/recomienda'
 import type { Evento } from '../src/lib/registro'
 import { itemDe } from '../src/pantallas/RepasoFinal'
 import { COMBINADAS, PROBLEMAS_NAT } from '../src/contenido/naturales'
@@ -25,6 +26,29 @@ describe('lo que más falla', () => {
   })
   it('lo de hace más de 45 días no cuenta', () => {
     expect(loQueMasFalla([ev(AHORA - 50 * 864e5, 'enteros', 'hoja-e2', 'signo_suma')], ['enteros'], AHORA)).toEqual([])
+  })
+})
+
+describe('recomendaciones de la portada', () => {
+  const DIA = 864e5, HOY = new Date(2026, 11, 31, 12).getTime()
+  it('primero los de la hoja; la tabla cuenta como su problema; lo de hoy descansa; lo que sale bien se quita', () => {
+    const evs = [
+      ev(HOY - 3 * DIA, 'enteros', 'c-6−14', 'signo_suma'), ev(HOY - 3 * DIA, 'enteros', 'c-6−14', 'signo_suma'),
+      ev(HOY - 5 * DIA, 'mcm', 'hoja-13-tabla', 'cociente'), ev(HOY - 5 * DIA + 1, 'mcm', 'hoja-13-tabla', 'hecho', 0),
+      ev(HOY - 3 * DIA, 'enteros', 'hoja-e7', 'signo_suma'), ev(HOY - 1000, 'enteros', 'hoja-e7', 'hecho', 1),
+      ev(HOY - 3 * DIA, 'enteros', 'hoja-e8', 'calculo_resta'), ev(HOY - DIA, 'enteros', 'hoja-e8', 'hecho', 0),
+    ]
+    const r = paraRepetir(evs, HOY)
+    expect(r.map((x) => x.id)).toEqual(['hoja-13', 'c-6−14'])
+    expect(r[1].consejo).toBe(CONSEJOS.signo_suma)
+    expect(paraRepetir(evs, new Date(2027, 0, 16, 12).getTime())).toEqual([])
+  })
+  it('lo que falta de la hoja: solo temas empezados y que el plan no traiga ya', () => {
+    const f = (d: Date) => [...new Set(faltanDeHoja([], d.getTime()).map((x) => x.modulo))]
+    expect(f(new Date(2026, 11, 31, 12))).toEqual(['mcm', 'naturales', 'enteros'])
+    expect(f(new Date(2027, 0, 8, 12))).toEqual(['mcm', 'naturales', 'enteros'])
+    expect(faltanDeHoja([], new Date(2027, 0, 11, 12).getTime()).filter((x) => x.modulo === 'fracciones')).toHaveLength(18)
+    expect(faltanDeHoja([ev(HOY, 'enteros', 's-hoja-e12', 'hecho', 1)], HOY).some((x) => x.id === 'hoja-e12')).toBe(false)
   })
 })
 

@@ -1,4 +1,5 @@
 // El plan de la recuperación de Mates, semana a semana, con lo de hoy marcado.
+import { Recomendados } from './Repite'
 import { EXAMEN, SEMANAS, fechaCorta, hoyISO, paraHoy } from '../contenido/recuperacion'
 
 export function Recuperacion() {
@@ -8,6 +9,7 @@ export function Recuperacion() {
     <div>
       <h2>Recuperación de Matemáticas</h2>
       <p class="suave">Examen el {fechaCorta(EXAMEN)}: MCD y mcm, números naturales, números enteros y fracciones. Unos 20-30 minutos al día.</p>
+      <Recomendados todos />
       {SEMANAS.map((s) => {
         const ahora = ph?.semana === s
         const contenido = (

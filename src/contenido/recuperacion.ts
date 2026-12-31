@@ -62,8 +62,7 @@ export const SEMANAS: Semana[] = [
   },
 ]
 
-export const hoyISO = () => {
-  const d = new Date()
+export const hoyISO = (d = new Date()) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 

@@ -14,6 +14,7 @@ import { Naturales } from './pantallas/Naturales'
 import { Enteros } from './pantallas/Enteros'
 import { Fracciones } from './pantallas/Fracciones'
 import { RepasoFinal } from './pantallas/RepasoFinal'
+import { Recomendados, Repite } from './pantallas/Repite'
 import { Recuperacion } from './pantallas/Recuperacion'
 import { Notas } from './pantallas/Notas'
 import { Palabra } from './pantallas/Palabra'
@@ -79,6 +80,7 @@ function Inicio() {
     <div>
       <h2 class="saludo">¿Qué repasamos hoy?</h2>
       <ParaHoy />
+      <Recomendados />
       <LenguaHoy />
       <InglesHoy />
       <Buscador />
@@ -198,6 +200,7 @@ export function App() {
   else if (r[0] === 'mates' && r[1] === 'enteros') cuerpo = <Enteros sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'fracciones') cuerpo = <Fracciones sub={r[2]} />
   else if (r[0] === 'mates' && r[1] === 'final') cuerpo = <RepasoFinal sub={r[2]} />
+  else if (r[0] === 'mates' && r[1] === 'repite' && r[3]) cuerpo = <Repite key={r[2] + r[3]} modulo={r[2]} id={decodeURIComponent(r[3])} />
   else if (r[0] === 'mates' && r[1] === 'recuperacion') cuerpo = <Recuperacion />
   else if (r[0] === 'lengua' && r[1] === 'palabra') cuerpo = <Palabra sub={r[2]} />
   else if (r[0] === 'lengua' && r[1] === 'literatura') cuerpo = <Literatura sub={r[2]} />
@@ -207,7 +210,7 @@ export function App() {
   else if (r[0] === 'mates' && r[1] === 'division') cuerpo = <Division sub={r[2]} nivel={r[3]} />
   else if (r[0]) cuerpo = <Asignatura id={r[0]} />
   else cuerpo = <Inicio />
-  const atras = r[0] === 'notas' ? '#/' + ultima.join('/') : r.length ? '#/' + r.slice(0, r[0] === 'mates' && r[2] === 'practica' ? 2 : r.length - 1).join('/') : null
+  const atras = r[0] === 'notas' ? '#/' + ultima.join('/') : r[1] === 'repite' ? '#/' : r.length ? '#/' + r.slice(0, r[0] === 'mates' && r[2] === 'practica' ? 2 : r.length - 1).join('/') : null
   return (
     <div class="app">
       <header>

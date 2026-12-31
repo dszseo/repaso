@@ -48,7 +48,15 @@ export function Tanda<T>({ clave, nueva, idDe, pinta, guardado, fija = false, vo
 }) {
   const [g, setG] = useState<Guardada<T>>(() => {
     const vieja = lee<T>(clave, !!guardado)
-    if (vieja) return vieja
+    if (vieja) {
+      // de una hoja entera, lo que haya hecho después en otro sitio (portada, otro portátil) sale también hecho
+      if (fija && guardado) {
+        const hechos = { ...vieja.hechos }
+        vieja.lista.forEach((x, i) => { const e = hechos[i] === undefined ? buscaHecho(guardado(x)) : undefined; if (e && e.t > vieja.t) hechos[i] = e.fallos ?? 0 })
+        if (Object.keys(hechos).length > Object.keys(vieja.hechos).length) { const n = { ...vieja, hechos }; guarda(clave, n); return n }
+      }
+      return vieja
+    }
     const lista = nueva()
     const hechos: Record<number, number> = {}
     if (fija && guardado) lista.forEach((x, i) => { const e = buscaHecho(guardado(x)); if (e) hechos[i] = e.fallos ?? 0 })

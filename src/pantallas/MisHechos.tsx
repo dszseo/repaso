@@ -20,7 +20,7 @@ export const MODULOS_DE: Record<string, string[]> = {
 }
 
 /** El mismo ejercicio, en blanco; null si no se puede rehacer desde su id. */
-function repetir(e: Evento, alAcabar: () => void) {
+export function repetir(e: Evento, alAcabar: (fallos?: number) => void) {
   const id = idBase(e.problema)
   if (MODULOS_DE.division.includes(e.modulo)) {
     const [a, b] = e.problema.split(':').map(leeDec)

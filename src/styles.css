@@ -389,3 +389,11 @@ details.trimestre > summary .nombre-trimestre { font-weight: 600; }
 .ver-texto { margin-top: 18px; color: var(--suave); }
 .ver-texto .lectura { color: var(--texto); margin-top: 8px; }
 @media (max-width: 640px) { .pizarra:has(.tabla-ing) { padding: 12px 6px; } .tabla-ing { font-size: .92rem; } }
+
+/* lo que conviene repetir (portada y plan) */
+.repite { gap: 0; }
+.repite .nombre:not(:first-child) { margin-top: 16px; }
+.repite-fila { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid var(--linea); color: inherit; text-decoration: none; }
+.repite .nombre + .repite-fila { border-top: 0; }
+.repite-fila:hover .repite-titulo { text-decoration: underline; }
+.repite-mas { padding-top: 10px; }
